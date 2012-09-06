@@ -29,7 +29,7 @@ Uploading changes to Gerrit is done through ssh. Gerrit needs to know your publi
 
 When you have git installed it might be easiest to follow the [instructions](https://help.github.com/articles/generating-ssh-keys) on GitHub. Be sure to click the appropriate tab for your OS before following the instructions.
 
-Afterwards open `git gui` (on the Windows Start Menu, choose Programs > Git > Git GUI, or run `git gui` in a terminal in Linux). Choose Help > Show SSH Key and click the _Copy To Clipboard_ button. Then log in to [Gerrit](https://gerrit.lsdev.sil.org), then go to `Settings`, `SSH Public Keys` tab. Click the `Add Key` button and paste your SSH key from the clipboard.
+Afterwards open `git gui` (on the Windows Start Menu, choose Programs > Git > Git GUI, or run `git gui` in a terminal in Linux). Choose Help > Show SSH Key and click the _Copy To Clipboard_ button. Then log in to [Gerrit](https://gerrit.lsdev.sil.org) and go to `Settings`, `SSH Public Keys` tab. Click the `Add Key` button and paste your SSH key from the clipboard.
 
 To verify your SSH key is working correctly, open a terminal window (on Windows: git bash window) and connect to Gerrit's SSHD port (replacing _firstname_lastname_ with your gerrit username):
 
