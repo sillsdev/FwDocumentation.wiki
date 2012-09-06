@@ -1,0 +1,41 @@
+The FieldWorks project consists of several git repos. To make setup easier we created several scripts in the fwmeta.git repo.
+
+# Requirements
+The following tools are required for FieldWorks development:
+* git
+* git-flow
+
+## Linux
+Please install a recent version of **git** (> 1.7.4) with your package manager.
+
+You can use your package manager to install **git-flow** as well if a package is provided. Otherwise you might be able to download the Precise package if you're on Ubuntu/Debian. Or you can follow the instructions on the [gitflow wiki](https://github.com/nvie/gitflow/wiki/Installation).
+
+## Windows
+### Installation of Git
+Download and install the latest version of [msysgit](http://code.google.com/p/msysgit/downloads/list) including the git-cheetah extension (in "Select Components" dialog select **"Windows Explorer integration"/"Advanced context menu (git-cheetah plugin)"**).
+
+On the dialog "Adjusting your PATH environment" you can select any option you want - "Use Git Bash only" is sufficient unless you want to run git commands from the windows command prompt.
+
+On the dialog "Configuring the line ending conversions" select **"Checkout Windows-style, commit Unix-style line endings"**.
+
+
+### Installation of git-flow
+
+Download the [zip file](https://github.com/downloads/sillsdev/fwmeta/git-flow.zip) and extract it into C:\Program Files\Git.
+
+Alternatively you can follow the instructions for msysgit on the [git-flow wiki](https://github.com/nvie/gitflow/wiki/Windows).
+
+# Getting the git repos
+
+Start by cloning the fwmeta.git repo and running the initrepo script. On Windows, open Git Bash window. Then run the following commands. It is assumed that you install the FieldWorks source code in subdirectories of c:\fwrepo. If you want to put it somewhere else or if you're running Linux you have to adjust the commands accordingly:
+
+    cd /c/
+    git clone git://github.com/sillsdev/fwmeta.git fwrepo
+    cd fwrepo
+    fwmeta/initrepo
+
+This will ask several questions and give the opportunity to specify the repos that you want to clone, as well as the branches you want to clone.
+
+The following two repos are essential if you make any changes to the FW source code: `FieldWorks` and `FwSampleProjects`.
+
+You need at least the branches `master` and `develop`.
