@@ -27,7 +27,7 @@ Alternatively you can follow the instructions for msysgit on the [git-flow wiki]
 
 # Getting the git repos
 
-Start by cloning the fwmeta.git repo and running the initrepo script. On Windows, open Git Bash window. Then run the following commands. It is assumed that you install the FieldWorks source code in subdirectories of c:\fwrepo. If you want to put it somewhere else or if you're running Linux you have to adjust the commands accordingly:
+Start by cloning the fwmeta.git repo and running the initrepo script. On Windows, open Git Bash window. Then run the following commands. It is assumed that you will install the FieldWorks source code in subdirectories of c:\fwrepo. If you want to put it somewhere else or if you're running Linux you will have to adjust the commands accordingly:
 
     cd /c/
     git clone git://github.com/sillsdev/fwmeta.git fwrepo
