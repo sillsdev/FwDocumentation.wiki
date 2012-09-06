@@ -29,9 +29,7 @@ Uploading changes to Gerrit is done through ssh. Gerrit needs to know your publi
 
 When you have git installed it might be easiest to follow the [instructions](https://help.github.com/articles/generating-ssh-keys) on GitHub. Be sure to click the appropriate tab for your OS before following the instructions.
 
-Afterwards log in to [Gerrit](https://gerrit.lsdev.sil.org), then go to `Settings`, `SSH Public Keys` tab. Click the `Add Key` button.
-
-Following the same steps you did on GitHub copy the content of the public key file (_id_rsa.pub_) onto your clipboard and paste it into Gerrit's web interface.
+Afterwards open `git gui` (on the Windows Start Menu, choose Programs > Git > Git GUI, or run `git gui` in a terminal in Linux). Choose Help > Show SSH Key and click the _Copy To Clipboard_ button. Then log in to [Gerrit](https://gerrit.lsdev.sil.org), then go to `Settings`, `SSH Public Keys` tab. Click the `Add Key` button and paste your SSH key from the clipboard.
 
 To verify your SSH key is working correctly, open a terminal window (on Windows: git bash window) and connect to Gerrit's SSHD port (replacing _firstname_lastname_ with your gerrit username):
 
@@ -47,3 +45,5 @@ To verify your SSH key is working correctly, open a terminal window (on Windows:
         git clone ssh://firstname_lastname@gerrit.lsdev.sil.org:59418/REPOSITORY_NAME.git
 
     Connection to gerrit.lsdev.sil.org closed.
+
+This might ask if you want to continue because it doesn't recognize Gerrit's public key. Answer yes to add the key to the list of authorized keys.
