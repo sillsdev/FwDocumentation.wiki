@@ -5,9 +5,11 @@
 When starting work on a new feature, branch off from the `develop` branch. This will create a new branch `feature/FWR-1234`.
 
 Open Git Gui, select Tools-->Feature-->Start. As argument pass the name of the feature: FWR-1234. Use the JIRA number of the task you're working on as name.
+
 ![Screenshot of starting a feature](https://github.com/downloads/sillsdev/FwDocumentation/screenshot-gitgui_featstart.jpg)
 
 If everything succeeds you get the following screen:
+
 ![Screenshot when starting a feature is done](https://github.com/downloads/sillsdev/FwDocumentation/screenshot-gitgui_featstart_done.jpg)
 
 Alternatively you can do it on the command line:
@@ -19,6 +21,7 @@ Alternatively you can do it on the command line:
 Then implement the feature or fix the bug and commit locally:
 
 On the context menu select “Git Commit Tool”. Review your changes in the diff pane, or by selecting Tools-->Visual Diff. Stage specific modified files to commit by clicking them and selecting Commit-->Stage To Commit, or stage all modified files for commit by selecting Commit-->Stage Changed Files To Commit. Enter a commit message (following the guidelines) and click Commit to commit the changes to your local repository.
+
 ![Screenshot of commit in git gui](https://github.com/downloads/sillsdev/FwDocumentation/screenshot-gitgui-commit.jpg)
 
 Alternatively on the command line:
@@ -30,6 +33,7 @@ Alternatively on the command line:
 When you finish fixing the bug or implementing the feature, you can push the changes to Gerrit for code review:
 
 Open Git Gui and select Tools-->Feature-->Submit for Code Review.
+
 ![Screenshot of submitting for review](https://github.com/downloads/sillsdev/FwDocumentation/screenshot-gitgui-review.jpg)
 
 Alternatively on the command line (as argument pass the name of the branch that these changes should eventually end up on, in the main repo):
