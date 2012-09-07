@@ -22,7 +22,7 @@ Then implement the feature or fix the bug and commit locally:
 
 On the context menu select “Git Commit Tool”. Review your changes in the diff pane, or by selecting Tools-->Visual Diff. Stage specific modified files to commit by clicking them and selecting Commit-->Stage To Commit, or stage all modified files for commit by selecting Commit-->Stage Changed Files To Commit. Enter a commit message (following the guidelines) and click Commit to commit the changes to your local repository.
 
-![Screenshot of commit in git gui](https://github.com/downloads/sillsdev/FwDocumentation/screenshot-gitgui-commit.jpg)
+![Screenshot of commit in git gui](pics/screenshot-gitgui-commit.jpg)
 
 Alternatively on the command line:
 
@@ -34,7 +34,7 @@ When you finish fixing the bug or implementing the feature, you can push the cha
 
 Open Git Gui and select Tools-->Feature-->Submit for Code Review.
 
-![Screenshot of submitting for review](https://github.com/downloads/sillsdev/FwDocumentation/screenshot-gitgui-review.jpg)
+![Screenshot of submitting for review](pics/screenshot-gitgui-review.jpg)
 
 Alternatively on the command line (as argument pass the name of the branch that these changes should eventually end up on, in the main repo):
 
