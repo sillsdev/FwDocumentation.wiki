@@ -12,7 +12,7 @@ You can use your package manager to install **git-flow** as well if a package is
 
 ## Windows
 ### Installation of Git
-Download and install the latest version of [msysgit](http://code.google.com/p/msysgit/downloads/list) including the git-cheetah extension (in "Select Components" dialog select **"Windows Explorer integration"/"Advanced context menu (git-cheetah plugin)"**).
+Download the latest version of [msysgit](http://code.google.com/p/msysgit/downloads/list) (something like [Git-1.7.11-preview20120710.exe](http://code.google.com/p/msysgit/downloads/detail?name=Git-1.7.11-preview20120710.exe&can=2&q=). Install it including the git-cheetah extension (in "Select Components" dialog select **"Windows Explorer integration"/"Advanced context menu (git-cheetah plugin)"**).
 
 On the dialog "Adjusting your PATH environment" you can select any option you want - "Use Git Bash only" is sufficient unless you want to run git commands from the windows command prompt.
 
