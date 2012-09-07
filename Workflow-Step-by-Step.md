@@ -6,11 +6,11 @@ When starting work on a new feature, branch off from the `develop` branch. This 
 
 Open Git Gui, select Tools-->Feature-->Start. As argument pass the name of the feature: FWR-1234. Use the JIRA number of the task you're working on as name.
 
-![Screenshot of starting a feature](https://github.com/downloads/sillsdev/FwDocumentation/screenshot-gitgui_featstart.jpg)
+![Screenshot of starting a feature](pics/screenshot-gitgui_featstart.jpg)
 
 If everything succeeds you get the following screen:
 
-![Screenshot when starting a feature is done](https://github.com/downloads/sillsdev/FwDocumentation/screenshot-gitgui_featstart_done.jpg)
+![Screenshot when starting a feature is done](pics/screenshot-gitgui_featstart_done.jpg)
 
 Alternatively you can do it on the command line:
 
