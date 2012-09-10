@@ -21,6 +21,8 @@ The central `origin` repo always holds two major branches:
 
 Occasionally (e.g. during preparation for a release) it might hold additional temporary branches that get deleted after the temporary branch got merged to `master` or `develop`.
 
+[JohnT: what is lost by 'deleting' a branch? Can we still tell who made a change and what task they were working on?]
+
 Besides the `master` and `develop` branch there are four other types of branches:
 
 * Feature branches
