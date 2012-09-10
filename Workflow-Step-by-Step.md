@@ -1,5 +1,7 @@
 # Working on Features
 
+[JohnT suggestion: most of us will probably use the GUI tool or the command line, but not both. Would it be worth having two versions of this page?]
+
 ## Creating a feature branch
 
 When starting work on a new feature, branch off from the `develop` branch. This will create a new branch `feature/FWR-1234`.
