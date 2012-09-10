@@ -37,16 +37,16 @@ Start by cloning the `fwmeta.git` repo and running the `initrepo` script. On Win
 This will ask several questions and give the opportunity to specify the repos that you want to clone, as well as the branches you want to clone.
 
 [JohnT: failed for me. After asking several questions this conversation followed:
-Initializing project fwmeta
-Reinitialized existing Git repository in c:/fwrepo/.git/
-Installing hooks:
-The authenticity of host '[gerrit.lsdev.sil.org]:59418 ([172.16.1.6]:59418)' can
-'t be established.
-RSA key fingerprint is 8c:66:e0:e9:f4:f2:ea:90:25:0e:05:76:2b:c1:03:6f.
-Are you sure you want to continue connecting (yes/no)? yes
-Warning: Permanently added '[gerrit.lsdev.sil.org]:59418,[172.16.1.6]:59418' (RS
-A) to the list of known hosts.
-Permission denied (publickey).
+> Initializing project fwmeta
+> Reinitialized existing Git repository in c:/fwrepo/.git/
+> Installing hooks:
+> The authenticity of host '[gerrit.lsdev.sil.org]:59418 ([172.16.1.6]:59418)' can
+> 't be established.
+> RSA key fingerprint is 8c:66:e0:e9:f4:f2:ea:90:25:0e:05:76:2b:c1:03:6f.
+> Are you sure you want to continue connecting (yes/no)? yes
+> Warning: Permanently added '[gerrit.lsdev.sil.org]:59418,[172.16.1.6]:59418' (RS
+> A) to the list of known hosts.
+> Permission denied (publickey).
 
 I have no idea what to try next.]
 
