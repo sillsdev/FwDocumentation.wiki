@@ -46,4 +46,4 @@ To verify your SSH key is working correctly, open a terminal window (on Windows:
 
     Connection to gerrit.lsdev.sil.org closed.
 
-This might ask if you want to continue because it doesn't recognize Gerrit's public key (fingerprint of Gerrit's public key is 8c:66:e0:e9:f4:f2:ea:90:25:0e:05:76:2b:c1:03:6f). Answer yes to add the key to the list of authorized keys.
+This might ask if you want to continue because it doesn't recognize Gerrit's public key (fingerprint of Gerrit's public key is `8c:66:e0:e9:f4:f2:ea:90:25:0e:05:76:2b:c1:03:6f`). Answer yes to add the key to the list of authorized keys.
