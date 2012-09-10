@@ -21,7 +21,7 @@ On the dialog "Configuring the line ending conversions" select **"Checkout Windo
 
 ### Installation of git-flow
 
-Download the [zip file](https://github.com/downloads/sillsdev/fwmeta/git-flow.zip) and extract it into C:\Program Files\Git.
+Download the [zip file](https://github.com/downloads/sillsdev/fwmeta/git-flow.zip) and extract it into C:\Program Files\Git. [Johnt: Did not work for me (on Windows 7 64 bit). Default zip program will not extract to Program files. Extracting elsewhere and copying also does not work. The files end up there but fwmeta/initrepo does not find them. Copying to program Files (x86) also did not work.]
 
 Alternatively you can follow the instructions for msysgit on the [git-flow wiki](https://github.com/nvie/gitflow/wiki/Windows).
 
