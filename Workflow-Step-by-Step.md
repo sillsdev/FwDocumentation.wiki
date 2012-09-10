@@ -26,6 +26,8 @@ On the context menu select “Git Commit Tool”. Review your changes in the dif
 
 ![Screenshot of commit in git gui](pics/screenshot-gitgui-commit.jpg)
 
+[JohnT: will this automatically show added files? Will it automatically include them by default? Consider a cross-ref to a page explaining how to tweak .gitignore(?) to suppress files that should never be added.]
+
 Alternatively on the command line:
 
     (feature/myfeature) $ git commit -a
