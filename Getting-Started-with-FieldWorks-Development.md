@@ -58,9 +58,7 @@ In general, anything in the instructions that mentions "Program Files" needs to 
 
 Uploading changes to Gerrit is done through ssh. Gerrit needs to know your public key for identification. This means that you have to create and upload an ssh key.
 
-When you have git installed it might be easiest to follow the [instructions](https://help.github.com/articles/generating-ssh-keys) on GitHub. Be sure to click the appropriate tab for your OS before following the instructions. (Need to check, but possibly git gui allows to create an ssh key as well (in Help menu) if one doesn't exist yet. If that's the case we don't need the github instructions). [JohnT: note that if you follow these instructions fully you will upload your key to GitHub. I'm not sure whether that's necessary or even helpful, but don't confuse it with the following step, where you upload it to GERRIT.]
-
-Afterwards open `git gui` (on the Windows Start Menu, choose Programs > Git > Git GUI, or run `git gui` in a terminal in Linux). Choose Help > Show SSH Key and click the _Copy To Clipboard_ button. Then log in to [Gerrit](https://gerrit.lsdev.sil.org) and go to `Settings`, `SSH Public Keys` tab. Click the `Add Key` button and paste your SSH key from the clipboard.
+When you have git installed run 'git gui' (on the Windows Start Menu, choose Programs > Git > Git GUI, or run `git gui` in a terminal in Linux). Choose Help > Show SSH Key and click on the click the _Generate Key_ button. When the key is generated click on the _Copy To Clipboard_ button. Then log in to [Gerrit](https://gerrit.lsdev.sil.org) and go to `Settings`, `SSH Public Keys` tab. Click the `Add Key` button and paste your SSH key from the clipboard.
 
 To verify your SSH key is working correctly, open a terminal window (on Windows: git bash window) and connect to Gerrit's SSHD port (replacing _firstname_lastname_ with your gerrit username):
 
