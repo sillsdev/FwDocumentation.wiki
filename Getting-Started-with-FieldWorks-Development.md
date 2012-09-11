@@ -29,6 +29,8 @@ Alternatively you can follow the instructions for msysgit on the [git-flow wiki]
 
 contrib\msysgit-install.cmd "c:\Program Files (x86)\Git"
 
+In general, anything in the instructions that mentions "Program Files" needs to be changed to "Program Files (x86)" for 64-bit Windows. I (JohnT) don't recall an exception to this, but I may have missed one.
+
 # Getting the git repos
 
 Important: before starting this step you MUST register your SSH key and obtain permission to be part of the project as described [in the Contribute page](https://github.com/sillsdev/FwDocumentation/wiki/Contribute).
