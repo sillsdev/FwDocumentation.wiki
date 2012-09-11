@@ -3,11 +3,11 @@ If you want to actively contribute to the FieldWorks projects you need to regist
 # Register with services
 ## Gerrit
 
-You should register with our [Code Review](https://gerrit.lsdev.sil.org) server. Gerrit uses OpenId for authentication; you can use your existing Google account for that, or use or create an account with another [OpenId](http://openid.net/get/) provider.
+You should register with our [Code Review](https://gerrit.lsdev.sil.org) server. Your Gerrit username should be **firstname_lastname** in all lowercase characters.
 
-If your OpenId provider supports it you should log in through https, otherwise you might get a warning.
+Gerrit uses OpenId for authentication; you can use your existing Google account for that, or use or create an account with another [OpenId](http://openid.net/get/) provider.
 
-Your Gerrit username should be **firstname_lastname** in all lowercase characters.
+If your OpenId provider supports it you should log in through https otherwise you might get a warning.
 
 ## GitHub
 
@@ -15,7 +15,7 @@ In order to be able to modify the documentation on the [wiki on GitHub](https://
 
 ## Jenkins
 
-You should also create an account on Jenkins. Instructions will be sent on request by sending an email to _gerrit at sil.org_.
+You should also create an account on Jenkins. Again, your username should be **firstname_lastname** in all lowercase characters. Further instructions will be sent on request by sending an email to _gerrit at sil.org_.
 
 # Request Permissions
 
