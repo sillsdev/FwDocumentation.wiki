@@ -19,7 +19,7 @@ Which approach is used is partly a matter of taste, and partly situational. If a
 
 Unfortunately, Gerrit's behavior when the Submit button is pressed has to be configured one way or the other. However, it is possible to customize it on a case-by-case basis.
 
- * If Gerrit is configured to use merges, but the developer rebases their change/feature and resubmits it as an updated patch set, and the Submit button is used before any other changes are submitted, the merge becomes a "fast-forward" and produces linear history with no merge commit.
- * If Gerrit is configured to use rebasing, but the developer merges their change/feature manually onto develop and resubmits it to Gerrit, it will produce a loop (I think — we need to test this).
+ * If Gerrit is configured to use _merges_, but the developer rebases their change/feature and resubmits it as an updated patch set, and the Submit button is used before any other changes are submitted, the merge becomes a "fast-forward" and produces linear history with no merge commit. However, if the change was already reviewed before the rebase, and Gerrit isn't able to detect that it's a "trivial rebase", the change will need to be reviewed and verified again.
+ * If Gerrit is configured to use _rebasing_, but the developer merges their change/feature manually onto develop and resubmits it to Gerrit, it will produce a loop (I think — we need to test this).
 
 So, since customization is possible (with a small amount of effort) we need to consider only what the default, convenience behaviour should be when pressing Submit. Since it's likely that developers will press this button without too much thought, and since this will typically produce a large number of small, redundant loops, Gerrit should be configured to use rebasing. When a feature genuinely should be delineated with a merge, this can still be achieved, but since this is less commonly needed, it should not be the default.
