@@ -181,7 +181,8 @@ Open Git Gui, select Tools-->Hotfix-->Submit for Code Review.
 Alternatively on the command line:
 
 (hotfix/1.1.1) $ git review master
-Releasing the Patched Version
+
+### Releasing the Patched Version
 When the hotfix is ready, the changes from the hotfix branch need to be merged into both master and develop:
 
 Gui:
@@ -193,9 +194,11 @@ Alternatively on the command line:
 (hotfix/1.1.1) $ git hotfin 1.1.1
 
 This syncs the develop and master branches with the remote repo, merges hotfix/1.1.1 into master and develop, creates a tag 1.1.1 on master and eventually pushes the branches and tag to the remote repo.
-Fixing Older Versions
+
+## Fixing Older Versions
 When it becomes necessary to fix a bug in an older released version, we can create a Support branch. For example, suppose we recently released version 1.1 but then it’s decided that we also have to re-release 1.0 with a bugfix. The re-release will be 1.0.1.
-Creating the Support Branch
+
+### Creating the Support Branch
 The support branch will be named after the base version we’re fixing, so in this case support/1.0. We base it on the tagged version 1.0.
 
 Gui:
@@ -209,7 +212,8 @@ $ git flow support start 1.0 1.0
 This will create a new branch support/1.0 based on the tag 1.0.
 
 We also need to create a new branch in Gerrit for the support branch support/1.0 (Branch Name: support/1.0; Initial Revision: 1.0)
-Fixing Bugs in the Support Branch
+
+### Fixing Bugs in the Support Branch
 Then work on the bug fixes in the support branch. When your changes are ready for code review push them to Gerrit:
 
 Gui:
@@ -219,7 +223,8 @@ Open Git Gui, select Tools-->Support-->Submit for Code Review.
 Alternatively on the command line:
 
 (support/1.0) $ git review support/1.0
-Releasing the Patched Version
+
+### Releasing the Patched Version
 When the bugs are fixed and we can release a new version of 1.0, we have to tag the support branch and merge the changes onto the develop branch.
 
 Gui:
