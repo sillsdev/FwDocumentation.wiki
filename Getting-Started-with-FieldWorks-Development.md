@@ -56,7 +56,7 @@ In general, anything in the instructions that mentions "Program Files" needs to 
 
 # 4. Upload ssh key
 
-Uploading changes to Gerrit is done through ssh. Gerrit needs to know your public key for identification. This means that you have to create and upload an ssh key. You might want to install git first by following the steps outlined in [Getting Started With FieldWorks Development](https://github.com/sillsdev/FwDocumentation/wiki/Getting-Started-with-FieldWorks-Development) document.
+Uploading changes to Gerrit is done through ssh. Gerrit needs to know your public key for identification. This means that you have to create and upload an ssh key.
 
 When you have git installed it might be easiest to follow the [instructions](https://help.github.com/articles/generating-ssh-keys) on GitHub. Be sure to click the appropriate tab for your OS before following the instructions.
 
