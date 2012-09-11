@@ -7,7 +7,7 @@ The only difference is in the way the history will look afterwards. Any conflict
 
 An example of what history will look like if merging is used can be seen in the test repo:
 
-[Screenshot]
+![Merge loops in history](pics/Screenshot-merge-loops.png)
 
 The history begins (at the bottom) with a linear series of commits such as would be produced by rebasing, or by changes/features that are created and submitted before anyone else has made changes. Then the history starts to contain loops. The changes on the gray branch were probably submitted directly onto `develop` (although it's impossible to tell) and the changes on the red and yellow branches were started before the gray changes and submitted afterwards, and most likely were features. You can see the merge commits that were used to submit them. Additional loops occur further up.
 
