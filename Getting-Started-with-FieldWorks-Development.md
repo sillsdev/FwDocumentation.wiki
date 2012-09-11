@@ -48,4 +48,4 @@ The following two repos are essential if you make any changes to the FW source c
 
 You need at least the branches `master` and `develop`.
 
-(If you get an immediate "permission denied" message you probably didn't upload your SSH key successfully. If you get one after it has done a lot of work, at the "Installing hooks" stage,...that's probably a problem, but I haven't solved it yet [JohnT])
+(If you get an immediate "permission denied" message you may not have uploaded your SSH key successfully. Another possibility is that the GitHub server has gone down, or your internet connection. Apparently "permission denied" is a generic message covering all cases where the server does not respond.)
