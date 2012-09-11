@@ -69,7 +69,8 @@ Open Git Gui. If necessary switch to the feature branch (Branch-->Checkout), the
 Alternatively on the command line:
 
 (feature/myfeature) $ git featfin myfeature
-Sharing a Feature
+
+## Sharing a Feature
 To share a feature so that others can contribute, you can publish the feature. This pushes the feature/myfeature branch to the remote repo.
 
 Gui:
