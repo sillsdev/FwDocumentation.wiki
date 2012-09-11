@@ -70,7 +70,7 @@ Alternatively on the command line:
 
 (feature/myfeature) $ git featfin myfeature
 
-## Sharing a Feature
+### Sharing a Feature
 To share a feature so that others can contribute, you can publish the feature. This pushes the feature/myfeature branch to the remote repo.
 
 Gui:
@@ -82,7 +82,8 @@ Alternatively on the command line:
 $ git flow feature publish myfeature
 
 Note: depending on the permissions in Gerrit, publishing a feature might not be possible until an administrator first creates the feature branch in Gerrit (Branch Name: feature/myfeature, Initial Revision: develop).
-Joining Work on a Feature
+
+### Joining Work on a Feature
 If someone else started work on a feature and you want to join working on it, the other person has to publish the feature first (see above). Then you can track the feature. Doing so will pull the feature/myfeature branch from the remote repo and set it up as tracking branch.
 
 Gui:
@@ -92,8 +93,10 @@ Open Git Gui. If necessary switch to the feature branch (Branch-->Checkout), the
 Alternatively on the command line:
 
 $ git flow feature track myfeature
-Cutting a Release
-Creating a Release Branch
+
+## Cutting a Release
+
+### Creating a Release Branch
 When it’s time to prepare a new release we create a new release branch. This creates a new branch release/1.1.
 
 Gui:
@@ -105,7 +108,8 @@ Alternatively on the command line:
 $ git flow release start 1.1
 
 Note: Before anyone can submit changes on this branch for code review on Gerrit, someone in Gerrit’s Administrator group needs to create the release/1.1 branch on Gerrit (Branch Name: release/1.1, Initial Revision: develop).
-Sharing a Release Branch
+
+### Sharing a Release Branch
 To share a release branch so that others can contribute, you can publish the release branch. This pushes the branch release/1.1 to the remote repo.
 
 Gui:
@@ -117,7 +121,8 @@ Alternatively on the command line:
 $ git flow release publish 1.1
 
 Note: Depending on the permissions in Gerrit publishing a release might not be possible until an administrator first creates the release branch in Gerrit (Branch Name: release/1.1, Initial Revision: develop).
-Joining work on a Release Branch
+
+### Joining work on a Release Branch
 If someone else already started a release branch and you want to join development on the release branch, you need to track the release branch on the remote repo. This pulls the branch release/1.1 from the remote repo and sets it up as tracking branch.
 
 Gui:
@@ -127,7 +132,8 @@ Open Git Gui, select Tools-->Release-->Track. As argument pass the name of the r
 Alternatively on the command line:
 
 $ git flow release track 1.1
-Fixing Bugs in Release Branch
+
+### Fixing Bugs in Release Branch
 Then work on any necessary bug fixes in the release branch. When your changes are ready for code review push them to Gerrit. (If you get an error message “remote rejected” then probably the release branch hasn’t been created in Gerrit.)
 
 Gui:
@@ -137,7 +143,8 @@ Open Git Gui, select Tools-->Release-->Submit for Code Review.
 Alternatively on the command line:
 
 (release/1.1) $ git review release/1.1
-Releasing the New Version
+
+### Releasing the New Version
 When you’re ready for release, the changes from the release branch need to be merged into the master and develop branches. First, make sure all pending changes for the release branch are either merged or abandoned in Gerrit. Then do the following:
 
 Gui:
@@ -149,9 +156,11 @@ Alternatively on the command line:
 (release/1.1) $ git release 1.1
 
 This syncs the develop and master branches with the remote repo, merges release/1.1 into master and develop, creates a tag 1.1 on master and eventually pushes the branches and tag to the remote repo.
-Hotfixes
+
+## Hotfixes
 Sometimes it is necessary to fix bugs for the latest already released version (1.1). The fixed version will be called 1.1.1. The expectation is that only few people work on this hotfix over a fairly short amount of time. Therefore we don’t create a separate branch on the remote repo. A hotfix is always for the latest released version.
-Creating a Hotfix Branch
+
+### Creating a Hotfix Branch
 
 Gui:
 
