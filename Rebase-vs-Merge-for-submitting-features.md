@@ -35,3 +35,5 @@ So, since customization is possible (with a small amount of effort) we need to c
 ### Caveats
 
 If a change was already reviewed before being rebased, the change may need to be reviewed and verified again. This is certainly the case if the developer rebases it on the local machine. However, when using the Rebase button in Gerrit the Approved status isn't cleared. Currently, the Verified status _is_ cleared, but we think it's possible to configure Gerrit not to clear it.
+
+JohnT: I tend to agree with your recommendation, but it seems the process for keeping the loop if you want it is MUCH more complex than the one for avoiding an unwanted loop. Definitely needs testing and documentation.
