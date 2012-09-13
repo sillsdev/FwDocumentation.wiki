@@ -12,13 +12,15 @@ Once you've registered an OpenID, you will be asked to choose a user name. It's 
 
 You can also register a preferred email address (eg `@sil.org`) that's different from the one that may be associated with your OpenID. If you have problems with the link that you are sent for validating your email address, try viewing the email in webmail since some email client programs may mangle the long, cryptic URLs that are sent.
 
-## GitHub
+## GitHub (optional)
 
 In order to be able to modify the documentation on the [wiki on GitHub](https://github.com/sillsdev/FwDocumentation/wiki) you need a GitHub account. 
 
-## Jenkins
+## Jenkins (optional)
 
-You should also create an account on Jenkins. Again, your username should be **firstname_lastname** in all lowercase characters. Further instructions will be sent on request by sending an email to _gerrit at sil.org_.
+In order to be able to restart or kill stuck builds, you need to create an account on our Jenkins continuous integration server. Again, your username should be **firstname_lastname** in all lowercase characters. Further instructions will be sent on request by sending an email to _gerrit at sil.org_.
+
+Alternatively, you can just contact a Jenkins administrator for help when the need arises. Build results can be viewed on our [public Jenkins server](http://jenkins.lsdev.sil.org) without being logged in.
 
 # 2. Request Permissions
 
