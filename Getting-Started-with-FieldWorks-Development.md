@@ -4,11 +4,13 @@ The FieldWorks project consists of several git repos. To make setup easier we cr
 
 ## Gerrit
 
-You should register with our [Code Review](https://gerrit.lsdev.sil.org) server. Your Gerrit username should be **firstname_lastname** in all lowercase characters.
+You should register with our Gerrit [code review server](https://gerrit.lsdev.sil.org).
 
-Gerrit uses OpenId for authentication; you can use your existing Google account for that, or use or create an account with another [OpenId](http://openid.net/get/) provider.
+Gerrit uses OpenID for authentication; you can use your existing Google account for that, or create an account with another [OpenID](http://openid.net/get/) provider and enter the URL of your OpenID. If your OpenID provider supports it you should enter an **https** version of the URL otherwise you might get a warning from your browser.
 
-If your OpenId provider supports it you should log in through https otherwise you might get a warning.
+Once you've registered an OpenID, you will be asked to choose a user name. It's preferable to use **firstname_lastname** in all lowercase characters. You should also set a real name, which is what other users will see in the UI.
+
+You can also register a preferred email address (eg `@sil.org`) that's different from the one that may be associated with your OpenID. If you have problems with the link that you are sent for validating your email address, try viewing the email in webmail since some email client programs may mangle the long, cryptic URLs that are sent.
 
 ## GitHub
 
