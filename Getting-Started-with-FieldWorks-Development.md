@@ -26,7 +26,7 @@ Alternatively, you can just contact a Jenkins administrator for help when the ne
 
 After creating accounts on Gerrit, GitHub, and Jenkins please send an email to _gerrit at sil.org_ telling your usernames on these three services so that you can be given the correct permissions.
 
-# 3. Install Requirements
+# 3. Install Required Software
 
 The following tools are required for FieldWorks development:
 * git
