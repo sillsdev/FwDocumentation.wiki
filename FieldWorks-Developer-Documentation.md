@@ -1,0 +1,11 @@
+# FieldWorks Development
+* [Getting Started with FieldWorks Development](https://github.com/sillsdev/FwDocumentation/wiki/Getting-Started-with-FieldWorks-Development)
+* [Coding Standard] (https://github.com/sillsdev/FwDocumentation/wiki/Coding-Standard)
+
+# Workflow with Git/Gerrit/Jenkins
+* [Workflow Overview](https://github.com/sillsdev/FwDocumentation/wiki/Workflow-Overview)
+* [Detailed Description of the Workflow](https://github.com/sillsdev/FwDocumentation/wiki/Detailed-Description-of-the-Workflow)
+* [Workflow Step by Step](https://github.com/sillsdev/FwDocumentation/wiki/Workflow-Step-by-Step)
+
+# Other
+* [Rebase vs Merge for submitting features](https://github.com/sillsdev/FwDocumentation/wiki/Rebase-vs-Merge-for-submitting-features)
