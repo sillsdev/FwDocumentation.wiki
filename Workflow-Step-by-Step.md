@@ -1,8 +1,13 @@
-# Working on Features
+* [Working on Features](#feature)
+* [Cutting a Release](#release)
+* [Hotfixes](#hotfix)
+* [Fixing Older Versions](#support)
 
 [JohnT suggestion: most of us will probably use the GUI tool or the command line, but not both. Would it be worth having two versions of this page?]
 
-## Creating a feature branch
+## Working on Features
+
+### Creating a feature branch
 
 When starting work on a new feature, branch off from the `develop` branch. This will create a new branch `feature/FWR-1234`.
 
@@ -18,7 +23,7 @@ Alternatively you can do it on the command line:
 
     $ git flow feature start myfeature
 
-## Implement Feature
+### Implement Feature
 
 After creating the feature branch you can implement the feature or fix the bug and commit locally:
 
@@ -32,7 +37,7 @@ Alternatively on the command line:
 
     (feature/myfeature) $ git commit -a
 
-## Incorporating a finished feature
+### Incorporating a finished feature
 
 When you finish fixing the bug or implementing the feature, you can push the changes to Gerrit for code review:
 
