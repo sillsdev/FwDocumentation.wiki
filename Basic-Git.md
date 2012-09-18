@@ -93,6 +93,8 @@ To get the latest changes for the branch you’re currently working on, open Git
 
     (develop) $ git pullrebase
 
+This fetches the latest changes from origin and rebases the current branch.
+
 ## Bypass Code Review
 
 It is possible to bypass code review and directly push to the remote repository.
