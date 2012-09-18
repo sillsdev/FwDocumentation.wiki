@@ -1,16 +1,10 @@
-[Looking at history](#gitlog)
-
-[Switching Branches](#gitbranch)
-
-[Looking at local changes](#gitdiff)
-
-[Rebasing a feature branch](#gitrebase)
-
-[Dealing with Merge Conflicts](#conflicts)
-
-[Getting the Latest Changes From the Main Repo](#pullrebase)
-
-[Bypass Code Review](#bypass)
+* [Looking at history](#gitlog)
+* [Switching Branches](#gitbranch)
+* [Looking at local changes](#gitdiff)
+* [Rebasing a feature branch](#gitrebase)
+* [Dealing with Merge Conflicts](#conflicts)
+* [Getting the Latest Changes From the Main Repo](#pullrebase)
+* [Bypass Code Review](#bypass)
 
 ## Looking at history<a id="gitlog"/>
 
