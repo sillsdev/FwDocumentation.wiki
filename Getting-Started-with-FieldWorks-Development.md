@@ -1,6 +1,14 @@
 The FieldWorks project consists of several git repos. To make setup easier we created several scripts in the `fwmeta.git` repo. Besides cloning the repos you'll also have to register with some services we use if you want to actively contribute to the project.
 
-# 1. Register with services
+The following steps are required for setting up for FieldWorks development:
+
+1. [Register with services](#register)
+2. [Request Permissions](#permissions)
+3. [Install Required Software](#installation)
+4. [Upload ssh key](#sshkey)
+5. [Get the git repos](#clone)
+
+# 1. Register with services <a id="register"/>
 
 ## Gerrit
 
@@ -22,11 +30,11 @@ In order to be able to restart or kill stuck builds, you need to create an accou
 
 Alternatively, you can just contact a Jenkins administrator for help when the need arises. Build results can be viewed on our [public Jenkins server](http://jenkins.lsdev.sil.org) without being logged in.
 
-# 2. Request Permissions
+# 2. Request Permissions <a id="permissions"/>
 
 After creating accounts on Gerrit, GitHub, and Jenkins please send an email to _gerrit at sil.org_ telling your usernames on these three services so that you can be given the correct permissions.
 
-# 3. Install Required Software
+# 3. Install Required Software <a id="installation"/>
 
 The following tools are required for FieldWorks development:
 * git
@@ -58,7 +66,7 @@ contrib\msysgit-install.cmd "c:\Program Files (x86)\Git"
 
 In general, anything in the instructions that mentions "Program Files" needs to be changed to "Program Files (x86)" for 64-bit Windows. I (JohnT) don't recall an exception to this, but I may have missed one.
 
-# 4. Upload ssh key
+# 4. Upload ssh key <a id="sshkey"/>
 
 Uploading changes to Gerrit is done through ssh. Gerrit needs to know your public key for identification. This means that you have to create and upload an ssh key.
 
@@ -81,7 +89,7 @@ To verify your SSH key is working correctly, open a terminal window (on Windows:
 
 This might ask if you want to continue because it doesn't recognize Gerrit's public key (fingerprint of Gerrit's public key is `8c:66:e0:e9:f4:f2:ea:90:25:0e:05:76:2b:c1:03:6f`). Answer yes to add the key to the list of authorized keys.
 
-# 5. Getting the git repos
+# 5. Getting the git repos <a id="clone"/>
 
 Important: before starting this step you MUST register your SSH key and obtain permission to be part of the project as described above.
 
