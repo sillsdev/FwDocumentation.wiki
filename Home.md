@@ -10,6 +10,7 @@
 * [Workflow Overview](https://github.com/sillsdev/FwDocumentation/wiki/Workflow-Overview)
 * [Detailed Description of the Workflow](https://github.com/sillsdev/FwDocumentation/wiki/Detailed-Description-of-the-Workflow)
 * [Workflow Step by Step](https://github.com/sillsdev/FwDocumentation/wiki/Workflow-Step-by-Step)
+* [Basic Git](https://github.com/sillsdev/FwDocumentation/wiki/Basic-Git)
 
 # Other
 * [Rebase vs Merge for submitting features](https://github.com/sillsdev/FwDocumentation/wiki/Rebase-vs-Merge-for-submitting-features)
