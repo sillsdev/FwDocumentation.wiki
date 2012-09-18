@@ -5,7 +5,7 @@
 
 [JohnT suggestion: most of us will probably use the GUI tool or the command line, but not both. Would it be worth having two versions of this page?]
 
-## Working on Features
+## Working on Features <a id="feature"/>
 
 ### Creating a feature branch
 
@@ -101,7 +101,7 @@ Alternatively on the command line:
 
     $ git flow feature track myfeature
 
-## Cutting a Release
+## Cutting a Release <a id="release"/>
 
 ### Creating a Release Branch
 
@@ -159,7 +159,7 @@ Alternatively on the command line:
 
 This syncs the `develop` and `master` branches with the remote repo, merges `release/1.1` into `master` and `develop`, creates a tag `1.1` on `master` and eventually pushes the branches and tag to the remote repo.
 
-## Hotfixes
+## Hotfixes <a id="hotfix"/>
 
 Sometimes it is necessary to fix bugs for the latest already released version (1.1). The fixed version will be called 1.1.1. The expectation is that only few people work on this hotfix over a fairly short amount of time. Therefore we don’t create a separate branch on the remote repo. A hotfix is always for the latest released version.
 
@@ -195,7 +195,7 @@ Alternatively on the command line:
 
 This syncs the `develop` and `master` branches with the remote repo, merges `hotfix/1.1.1` into `master` and `develop`, creates a tag `1.1.1` on `master` and eventually pushes the branches and tag to the remote repo.
 
-## Fixing Older Versions
+## Fixing Older Versions <a id="support"/>
 
 When it becomes necessary to fix a bug in an older released version, we can create a Support branch. For example, suppose we recently released version 1.1 but then it’s decided that we also have to re-release 1.0 with a bugfix. The re-release will be 1.0.1.
 
