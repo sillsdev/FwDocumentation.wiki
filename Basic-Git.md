@@ -1,4 +1,18 @@
-## Looking at history
+[Looking at history](#gitlog)
+
+[Switching Branches](#gitbranch)
+
+[Looking at local changes](#gitdiff)
+
+[Rebasing a feature branch](#gitrebase)
+
+[Dealing with Merge Conflicts](#conflicts)
+
+[Getting the Latest Changes From the Main Repo](#pullrebase)
+
+[Bypass Code Review](#bypass)
+
+## Looking at history<a id="gitlog"/>
 
 In Git Gui select Repository-->Visualize <branchname>’s History or Visualize All Branch History. The latter shows the history of all branches. It also shows the state of the different branches and visualizes merges between different branches.
 
@@ -10,7 +24,7 @@ It’s also possible to select Git History in the context menu of Windows Explor
 
     $ git log
 
-## Switching Branches
+## Switching Branches <a id="gitbranch"/>
 
 Open Git Gui and select Branch-->Checkout. Select the branch you want to switch to and press the Checkout button.
 
@@ -20,7 +34,7 @@ Open Git Gui and select Branch-->Checkout. Select the branch you want to switch 
 
     $ git checkout feature/F-010
 
-## Looking at local changes
+## Looking at local changes <a id="gitdiff"/>
 
 To see what code has changed locally, you can open Git Gui. The left side shows the modified files and files that are not in the repo yet. After selecting one, the differences are shown in the top right.
 To see the changes of a file side-by-side, select Tools-->Visual Diff. This will show the differences of the selected file in P4Merge or kdiff3 (depending on what you selected in the initrepo script).
@@ -44,7 +58,7 @@ _To see the differences in a UI tool:_
 
     $ git difftool
 
-## Rebasing a feature branch
+## Rebasing a feature branch <a id="gitrebase"/>
 
 If someone else submitted changes to the remote repo after you uploaded changes to Gerrit for review, Gerrit will add an error as comment when you try to submit your change. In this case you need to rebase your feature branch to the latest changes in the develop branch.
 
@@ -65,7 +79,7 @@ _or to abort:_
 
     (feature/myfeature)$ git rebase --abort
 
-## Dealing with Merge Conflicts
+## Dealing with Merge Conflicts <a id="conflicts"/>
 
 If a merge or rebase fails because there are conflicts, you can use the mergetool to resolve the conflicts.
 
@@ -85,7 +99,7 @@ _For a merge conflict happening during a feature/release/hotfix/support branch f
 
 _Afterwards you need to switch to the correct branch and issue the feature/release/hotfix/support finish command again._
 
-## Getting the Latest Changes From the Main Repo
+## Getting the Latest Changes From the Main Repo <a id="pullrebase"/>
 
 To get the latest changes for the branch you’re currently working on, open Git Gui and select Tools-->Rebase.
 
@@ -95,7 +109,7 @@ To get the latest changes for the branch you’re currently working on, open Git
 
 This fetches the latest changes from origin and rebases the current branch.
 
-## Bypass Code Review
+## Bypass Code Review <a id="bypass"/>
 
 It is possible to bypass code review and directly push to the remote repository.
 
