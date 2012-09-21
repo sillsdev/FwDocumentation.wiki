@@ -57,7 +57,7 @@ Start Git Gui, select Tools-->Interactive Rebase. In the “Interactive Rebase�
 
 ![Screenshot of rebase dialog](pics/Screenshot-gitguid-rebase.jpg)
 
-This brings up your favorite editor with the list of the commits. Leave the first commit as “pick” and change all others to “squash”. Save and close the editor window.
+This brings up your favorite editor with the list of the commits. Leave the first commit as “pick” and change all others to “squash” (or “fixup”). Save and close the editor window.
 
 ![Screenshot of editor after starting rebase](pics/Screenshot-gitgui-rebase2.jpg)
 
