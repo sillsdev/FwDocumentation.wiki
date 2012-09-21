@@ -27,11 +27,11 @@ Alternatively you can do it on the command line:
 
 After creating the feature branch you can implement the feature or fix the bug and commit locally:
 
-On the context menu select “Git Commit Tool”. Review your changes in the diff pane, or by selecting Tools-->Visual Diff. Stage specific modified files to commit by clicking them and selecting Commit-->Stage To Commit, or stage all modified files for commit by selecting Commit-->Stage Changed Files To Commit. Enter a commit message (following the [guidelines](https://github.com/sillsdev/FwDocumentation/wiki/Coding-Standard)) and click Commit to commit the changes to your local repository.
+On the context menu select “Git Commit Tool”. Review your changes in the diff pane, or by selecting Tools-->Visual Diff. Stage specific modified files to commit by clicking them and selecting Commit-->Stage To Commit, or stage all modified files for commit by selecting Commit-->Stage Changed Files To Commit. New files will also appear in the "Unstaged Changes" list an can be added similiarly. Enter a commit message (following the [guidelines](https://github.com/sillsdev/FwDocumentation/wiki/Coding-Standard)) and click Commit to commit the changes to your local repository.
 
 ![Screenshot of commit in git gui](pics/screenshot-gitgui-commit.jpg)
 
-[JohnT: will this automatically show added files? Will it automatically include them by default? Consider a cross-ref to a page explaining how to tweak .gitignore(?) to suppress files that should never be added.]
+It is possible to ignore certain files or directories by adding the names to a `.gitignore` file (which gets checked in) or `.git/info/exclude` (for files that only I have on my machine; not checked in). See [this page](https://help.github.com/articles/ignoring-files) or read the [git help](http://www.kernel.org/pub/software/scm/git/docs/gitignore.html) for details.
 
 Alternatively on the command line:
 
