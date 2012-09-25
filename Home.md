@@ -14,3 +14,4 @@
 
 # Other
 * [Rebase vs Merge for submitting features](https://github.com/sillsdev/FwDocumentation/wiki/Rebase-vs-Merge-for-submitting-features)
+* [Building with MSBuild](https://github.com/sillsdev/FwDocumentation/wiki/Building-with-MSBuild)
