@@ -12,44 +12,46 @@ The correct procedure is to add it almost as usual (right-click the project, cho
 
 You can verify that it was done right using a diff on the .csproj file. The addition should look like this:
 
-  <Compile Include="..\CommonAssemblyInfo.cs">
-     <Link>CommonAssemblyInfo.cs</Link>
-   </Compile>
+    <Compile Include="..\CommonAssemblyInfo.cs">
+        <Link>CommonAssemblyInfo.cs</Link>
+    </Compile>
 
 Also, there should NOT be a new CommonAssemblyInfo.cs file in your project folder.
 
 Do NOT do this for test assemblies...there is no reason for them to link to CommonAssemblyInfo, as it is there to insert information we want in shipping DLLs.
 
 # Custom build steps
-If your project needs some special build action that can't be set up with the VS UI, our preferred approach is to add a BuildIncude.targets file to the project containing the additional build steps. You can find many examples of these to work with. To get these targets to take effect:
+If your project needs some special build action that can't be set up with the VS UI, our preferred approach is to add a BuildIncude.targets file to the project containing the additional build steps. This is more portable than adding calls to DOS commands to the pre-build and post-build boxes in VS.
+
+You can find many examples of these to work with. To get these targets to take effect:
 
 - Right-click the project in solution explorer and choose "Unload project".
 - Right-click again and choose "Edit X.csproj".
 - Insert 
 
-<Import Project="BuildInclude.targets"/>
+    <Import Project="BuildInclude.targets"/>
 
  _after_ the line
 
-<Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+    <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 
 (If you put it earlier, your special targets like AfterBuild will be ignored in favor of the empty ones defined in the standard CSharp.targets.)
 
 - Put whatever you need in buildInclude.targets. Here's an outline:
 
-<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
-
-<Target Name="BeforeBuild">
+    <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+        <Target Name="BeforeBuild">
              <!-- whatever commands we need to run before the rest of the build-->
-    </Target>
-
-<Target Name="AfterBuild">
+        </Target>
+        <Target Name="AfterBuild">
              <!-- whatever commands we need to run after the rest of the build-->
-    </Target>
-</Project>
+        </Target>
+    </Project>
 
 - Right-click the project, select Reload project.
+
 - Exit Visual Studio and restart it
+
 - Build the project and verify your special steps work.
 
 Note that if you have to debug the script, typically you will have to restart Visual Studio every time you make a change in order to see the results. Alternatively you can build from a command line.
