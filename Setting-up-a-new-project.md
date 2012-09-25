@@ -11,9 +11,11 @@ The following should be done when creating a new project:
 The correct procedure is to add it almost as usual (right-click the project, choose Add/Existing Item, Navigate to the file and select it), but instead of double-clicking or just clicking Add, click the pull-down arrow on the Add button and select Add as Link.
 
 You can verify that it was done right using a diff on the .csproj file. The addition should look like this:
+
   <Compile Include="..\CommonAssemblyInfo.cs">
      <Link>CommonAssemblyInfo.cs</Link>
    </Compile>
+
 Also, there should NOT be a new CommonAssemblyInfo.cs file in your project folder.
 
 Do NOT do this for test assemblies...there is no reason for them to link to CommonAssemblyInfo, as it is there to insert information we want in shipping DLLs.
