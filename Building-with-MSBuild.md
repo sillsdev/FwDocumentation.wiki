@@ -1,0 +1,22 @@
+The basic process to build the entire FieldWorks system (everything a developer needs to run FieldWorks; all that is omitted is installers and localizations) is as follows:
+
+cd to the Build directory (under your root ww directory).
+**build /t:remakefw**
+
+If you don't want to discard everything and start from scratch, you can use
+
+**build /t:mkall**
+
+to build everything that needs it, based on dependencies.
+
+There are several additional command line arguments that may be helpful:
+
+**/property:action=test** will run unit tests. At least for everything that is built, possibly more (todo: find out exactly). Look for a section in the output headed "NUnit Summary report:" to see whether all the tests passed.
+
+**/m** causes the build to do as much as possible in parallel. I've once seen this fail, with different threads contending to write to the same file, but if it works it seems to work right. It can speed things up significantly.
+
+**/v:m** reduces the "verbosity" of the output, suppressing the many warnings our build generates and other stuff...unfortunately including the report of elapsed time for the whole build. A major advantage is that the NUnit summary ends up at the end of the build report.
+
+**/ds** is interesting to use with /m. It gives a detailed summary of how the different cores were applied to the build task. We can potentially use this to find bottlenecks and optimize the process to be able to use more cores more of the time. Instructions on interpreting it are at [here](http://blogs.msdn.com/b/msbuild/archive/2010/03/05/msbuild-4-detailed-build-summary.aspx). Gotcha: /v:m totally suppresses the output of /ds.
+
+I've found it quite helpful to redirect the output of the build to a file (>foo.txt). Especially without /v:m, the output is so verbose it can exceed the 9999 line limit of a dos box. Unfortunately you then can't see the progress. There's probably some version of redirection that puts it in both places...if you know please update this.
