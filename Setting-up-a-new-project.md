@@ -6,7 +6,7 @@ The following should be done when creating a new project:
 
 - Add a **link** to src/CommonAssemblyInfo.cs
 
-**IMPORTANT**: Adding a file line src/CommonAssemblyInfo.cs which is not in the project’s own folder must be done in a special way. If you just add it as you would normally add an existing file, VS will add a COPY of the file to the project’s own folder. The version info will then NOT be updated automatically, which will cause problems when building patch installers.
+**IMPORTANT**: Adding a file like src/CommonAssemblyInfo.cs which is not in the project’s own folder must be done in a special way. If you just add it as you would normally add an existing file, VS will add a COPY of the file to the project’s own folder. The version info will then NOT be updated automatically, which will cause problems when building patch installers.
 
 The correct procedure is to add it almost as usual (right-click the project, choose Add/Existing Item, Navigate to the file and select it), but instead of double-clicking or just clicking Add, click the pull-down arrow on the Add button and select Add as Link.
 
