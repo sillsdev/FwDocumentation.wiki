@@ -28,12 +28,12 @@ You can find many examples of these to work with. To get these targets to take e
 - Right-click the project in solution explorer and choose "Unload project".
 - Right-click again and choose "Edit X.csproj".
 - Insert 
-
-    <Import Project="BuildInclude.targets"/>
+`
+`        <Import Project="BuildInclude.targets"/>
 
  _after_ the line
 
-    <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+        <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 
 (If you put it earlier, your special targets like AfterBuild will be ignored in favor of the empty ones defined in the standard CSharp.targets.)
 
