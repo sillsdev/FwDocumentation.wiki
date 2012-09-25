@@ -39,14 +39,14 @@ You can find many examples of these to work with. To get these targets to take e
 
 - Put whatever you need in buildInclude.targets. Here's an outline:
 
-      <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
-          <Target Name="BeforeBuild">
-               <!-- whatever commands we need to run before the rest of the build-->
-          </Target>
-          <Target Name="AfterBuild">
-               <!-- whatever commands we need to run after the rest of the build-->
-          </Target>
-      </Project>
+        <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+            <Target Name="BeforeBuild">
+                 <!-- whatever commands we need to run before the rest of the build-->
+            </Target>
+            <Target Name="AfterBuild">
+                 <!-- whatever commands we need to run after the rest of the build-->
+            </Target>
+        </Project>
 
 - Right-click the project, select Reload project.
 
