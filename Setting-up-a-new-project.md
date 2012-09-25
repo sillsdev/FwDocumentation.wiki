@@ -55,3 +55,5 @@ You can find many examples of these to work with. To get these targets to take e
 - Build the project and verify your special steps work.
 
 Note that if you have to debug the script, typically you will have to restart Visual Studio every time you make a change in order to see the results. Alternatively you can build from a command line.
+
+If you can't accomplish what you need with one of the standard MSBuild tasks, you can add a custom task. We have a project for this in build/src/FwBuildTasks. (It isn't automatically built. If you change it, check in a new version of the result, build/FwBuildTasks.dll.)
