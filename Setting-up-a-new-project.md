@@ -1,8 +1,10 @@
 This page discusses various aspects of adding a new project to FieldWorks. Don't do this lightly...we have too many already! But if you need to...
 # Setting up AssemblyInfo
 The following should be done when creating a new project:
-    - Edit the default AssemblyInfo.cs, remove all but the AssemblyTitle and ComVisible lines. (You can keep AssemblyDescription if it is useful.) Generally change ComVisible to false.
-    - Add a **link **to src/CommonAssemblyInfo.cs
+
+- Edit the default AssemblyInfo.cs, remove all but the AssemblyTitle and ComVisible lines. (You can keep AssemblyDescription if it is useful.) Generally change ComVisible to false.
+
+- Add a **link **to src/CommonAssemblyInfo.cs
 
 **IMPORTANT**: Adding a file line src/CommonAssemblyInfo.cs which is not in the project’s own folder must be done in a special way. If you just add it as you would normally add an existing file, VS will add a COPY of the file to the project’s own folder. The version info will then NOT be updated automatically, which will cause problems when building patch installers.
 
