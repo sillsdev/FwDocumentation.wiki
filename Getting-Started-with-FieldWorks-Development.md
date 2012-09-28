@@ -56,13 +56,11 @@ On the dialog "Configuring the line ending conversions" select **"Checkout Windo
 
 ### Installation of git-flow
 
-Download the [zip file](https://github.com/downloads/sillsdev/fwmeta/git-flow.zip) and extract it into C:\Program Files\Git. 
-
-[JohnT: Did not work for me (on Windows 7 64 bit). Default zip program will not extract to Program files. Extracting elsewhere and copying also does not work. The files end up there but fwmeta/initrepo does not find them. Copying to program Files (x86) also did not work.]
+Download the [zip file](https://github.com/downloads/sillsdev/fwmeta/git-flow.zip) and extract it into `C:\Program Files\Git` (on Windows 7 64-bit: `C:\Program Files (x86)\Git`). **NOTE:** you might have to run the zip program as administrator.
 
 Alternatively you can follow the instructions for msysgit on the [git-flow wiki](https://github.com/nvie/gitflow/wiki/Windows). You want the instructions in the middle section of the linked document, under the heading MsysGit...ignore the following section that gives variations for GitHub. They are not terribly clear, especially about how to get the required getopt.exe and libintl3.dll or where to put them. One place to get them is the [git-flow.zip package](https://github.com/downloads/sillsdev/fwmeta/git-flow.zip) mentioned above. For 64-bit Windows, just put these two files in C:\Program Files (x86)\Git\bin. Also for 64-bit windows, you need to modify the contrib command: use 
 
-contrib\msysgit-install.cmd "c:\Program Files (x86)\Git"
+`contrib\msysgit-install.cmd "c:\Program Files (x86)\Git"`
 
 In general, anything in the instructions that mentions "Program Files" needs to be changed to "Program Files (x86)" for 64-bit Windows. I (JohnT) don't recall an exception to this, but I may have missed one.
 
@@ -70,7 +68,7 @@ In general, anything in the instructions that mentions "Program Files" needs to 
 
 Uploading changes to Gerrit is done through ssh. Gerrit needs to know your public key for identification. This means that you have to create and upload an ssh key.
 
-When you have git installed run 'git gui' (on the Windows Start Menu, choose Programs > Git > Git GUI, or run `git gui` in a terminal in Linux). Choose Help > Show SSH Key and click on the click the _Generate Key_ button. When the key is generated click on the _Copy To Clipboard_ button. Then log in to [Gerrit](https://gerrit.lsdev.sil.org) and go to `Settings`, `SSH Public Keys` tab. Click the `Add Key` button and paste your SSH key from the clipboard.
+When you have git installed run `git gui` (on the Windows Start Menu, choose Programs > Git > Git GUI, or run `git gui` in a terminal in Linux). Choose Help > Show SSH Key and click on the click the _Generate Key_ button. When the key is generated click on the _Copy To Clipboard_ button. Then log in to [Gerrit](https://gerrit.lsdev.sil.org) and go to `Settings`, `SSH Public Keys` tab. Click the `Add Key` button and paste your SSH key from the clipboard.
 
 To verify your SSH key is working correctly, open a terminal window (on Windows: git bash window) and connect to Gerrit's SSHD port (replacing _firstname_lastname_ with your gerrit username):
 
