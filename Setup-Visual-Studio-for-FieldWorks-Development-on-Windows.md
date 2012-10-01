@@ -2,13 +2,11 @@
 
 `$FWROOT` in the text below simply stands for the root directory of the FieldWorks source tree.
 
-... more to come here ...
-
 ## Visual Studio 2010 ##
 
 Install Visual Studio 2010.
 
-...
+Install the components you want. Definitely install Visual C++, Visual C# and the .NET Framework SDK.
 
 ### Install FwNAntVSPackage ###
 
@@ -43,3 +41,10 @@ Alternatively you can copy the file and give it the same name as your solution w
 Or you can import the settings (select "Resharper/Manage Options", Import/Export Settings/Import from file).
 
 However, the first option has the advantage that ReSharper will pick up any changes that might be made to the shared settings file.
+
+## Setup fonts needed for Non-Roman test data
+
+Install the piglatin font (by right-clicking on `$FWROOT/DistFiles/Graphite/pl/piglatin.ttf` and selecting _Install_).
+
+
+... more to come here ...
