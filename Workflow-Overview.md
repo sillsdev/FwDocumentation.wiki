@@ -8,7 +8,7 @@ The main git repo (also called the remote repo) has two major branches: The _mas
 
 The typical workflow for a developer looks like this:
 
-1. Developer clones the remote git repo (one-time setup).
+1. Developer clones the remote git repo ([one-time setup](https://github.com/sillsdev/FwDocumentation/wiki/Getting-Started-with-FieldWorks-Development#wiki-clone)).
 2. When starting on a new task the developer pulls the latest changes from the remote git repository.
 3. He creates a new feature branch based on the tip of the develop branch locally on his machine (e.g. feature/FWR-1234)
 4. He makes changes to the code
