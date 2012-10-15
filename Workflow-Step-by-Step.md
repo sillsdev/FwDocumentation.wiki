@@ -76,6 +76,19 @@ Alternatively on the command line:
 
 This brings up an editor with the list of the commits. Leave the first commit as “pick” and change all others to “squash”. After saving you get the commit editor where you can modify the commit message to your heart’s content. Be sure to leave exactly one Change-Id line in the commit message.
 
+#### The review process
+
+When you are appointed as the reviewer of a project, you should get an email with a link to the Gerrit page. The second-last block ("File Path...") lists the changes. Hot links offer ways to view the diffs. 
+Very non-obviously, when you click a line NUMBER in one of the diff windows, you have the opportunity to insert an in-line comment. Other reviewers and the author will then be able to see your comments on the code in context. This is usually a good way to comment on particular issues.
+
+When you have done commenting on code, click the Review button on the left just above the change list. The bottom block in the page that appears allows you to express your opinion of whether this change should proceed, be further reviewed, or be rejected (at least until problems are fixed). You should also write an overall comment if appropriate giving your reasons.
+
+Todo: might be helpful to describe how to submit a modified change after fixing a problem pointed out by a reviewer.
+
+Todo: what process do we follow if the reviewer and author disagree?
+
+Todo: might be helpful to describe the recommended procedure for working on another issue while waiting for review (a) if it depends on the change just submitted for review, (b) if it does not (does it make a difference?)
+
 #### Finishing feature
 
 Jenkins verifies that the changes build and the tests pass. Ask someone to do a code review of your changes, in person or via the Gerrit web page. [JohnT: under the second block of information listing reviewers, you should see a box with an Add Reviewer button. If not, make sure you are signed in.] When the review is complete, click the button in Gerrit to submit the changes to `develop` in the main repo. Submitting is only possible if building the changes succeeded and code was approved by the reviewer. Once the feature has been merged successfully into `develop`, you can finish the feature branch. This merges `feature/myfeature` into `develop`, deletes the `feature/myfeature` branch and syncs with the remote repo.
