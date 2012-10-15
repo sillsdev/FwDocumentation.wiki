@@ -11,7 +11,7 @@
 
 When starting work on a new feature, branch off from the `develop` branch. This will create a new branch `feature/FWR-1234`.
 
-Open Git Gui, select Tools-->Feature-->Start. As argument pass the name of the feature: FWR-1234. Use the JIRA number of the task you're working on as name.
+First make sure you are starting in the correct repository. The entire FieldWorks file set is split over several repositories. Open Git Gui. (One way to do this is to navigate in Windows Explorer to any file in your repository, right-click and select Git Gui.) In Git Gui, select Tools-->Feature-->Start. As argument pass the name of the feature: FWR-1234. Use the JIRA number of the task you're working on as name.
 
 ![Screenshot of starting a feature](pics/screenshot-gitgui_featstart.jpg)
 
