@@ -52,6 +52,8 @@ Alternatively on the command line (as argument pass the name of the branch that 
 
     (feature/myfeature) $ git review develop
 
+**IMPORTANT:** Once you have submitted code for review, you need to nominate a reviewer, or your changes will just sit there. 
+
 #### Squash commits by rebasing
 
 Multiple commits will appear as separate entries on the Gerrit page. It’s not uncommon for a feature to be implemented using a series of smaller, self-contained commits, since this helps in tracking down problems (eg with `git bisect`) and generally understanding the history. However, sometimes it’s more useful to “squash” all the commits into one big commit. This can be done with the following command before pushing to Gerrit:
