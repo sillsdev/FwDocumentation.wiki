@@ -78,7 +78,7 @@ This brings up an editor with the list of the commits. Leave the first commit as
 
 #### Finishing feature
 
-Jenkins verifies that the changes build and the tests pass. Ask someone to do a code review of your changes, in person or via the Gerrit web page. When the review is complete, click the button in Gerrit to submit the changes to `develop` in the main repo. Submitting is only possible if building the changes succeeded and code was approved by the reviewer. Once the feature has been merged successfully into `develop`, you can finish the feature branch. This merges `feature/myfeature` into `develop`, deletes the `feature/myfeature` branch and syncs with the remote repo.
+Jenkins verifies that the changes build and the tests pass. Ask someone to do a code review of your changes, in person or via the Gerrit web page. [JohnT: under the second block of information listing reviewers, you should see a box with an Add Reviewer button. If not, make sure you are signed in.] When the review is complete, click the button in Gerrit to submit the changes to `develop` in the main repo. Submitting is only possible if building the changes succeeded and code was approved by the reviewer. Once the feature has been merged successfully into `develop`, you can finish the feature branch. This merges `feature/myfeature` into `develop`, deletes the `feature/myfeature` branch and syncs with the remote repo.
 
 Open Git Gui. If necessary switch to the feature branch (Branch-->Checkout), then select Tools-->Feature-->Finish.
 
