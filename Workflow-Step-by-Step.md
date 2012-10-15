@@ -15,6 +15,9 @@ Open Git Gui, select Tools-->Feature-->Start. As argument pass the name of the f
 
 ![Screenshot of starting a feature](pics/screenshot-gitgui_featstart.jpg)
 
+JohnT: if you get a message something like this: "Branches 'develop' and 'origin/develop' have diverged.
+And branch 'develop' may be fast-forwarded." you are probably working with an old version of the repo and need to get it again.
+
 If everything succeeds you get the following screen:
 
 ![Screenshot when starting a feature is done](pics/screenshot-gitgui_featstart_done.jpg)
