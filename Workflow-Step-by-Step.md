@@ -79,7 +79,7 @@ This brings up an editor with the list of the commits. Leave the first commit as
 #### The review process
 
 When you are appointed as the reviewer of a project, you should get an email with a link to the Gerrit page. The second-last block ("File Path...") lists the changes. Hot links offer ways to view the diffs. 
-Very non-obviously, when you click a line NUMBER in one of the diff windows, you have the opportunity to insert an in-line comment. Other reviewers and the author will then be able to see your comments on the code in context. This is usually a good way to comment on particular issues.
+Very non-obviously, when you click a line NUMBER in one of the diff windows, you have the opportunity to insert an in-line comment. Other reviewers and the author will then be able to see your comments on the code in context. This is usually a good way to comment on particular issues. (Note that your comments are drafts until you publish them. This is done as part of the process of finalizing a review, as described below. If you want to publish comments without expressing a definite opinion on the change as a whole, the Review screen offers an option to just "Publish comments".)
 
 When you have done commenting on code, click the Review button on the left just above the change list. The bottom block in the page that appears allows you to express your opinion of whether this change should proceed, be further reviewed, or be rejected (at least until problems are fixed). You should also write an overall comment if appropriate giving your reasons.
 
