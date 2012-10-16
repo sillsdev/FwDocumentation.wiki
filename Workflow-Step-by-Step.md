@@ -52,7 +52,7 @@ Alternatively on the command line (as argument pass the name of the branch that 
 
     (feature/myfeature) $ git review develop
 
-**IMPORTANT:** Once you have submitted code for review, you need to nominate a reviewer, or your changes will just sit there. 
+**IMPORTANT:** Once you have submitted code for review, you need to appoint a reviewer, or your changes will just sit there.  Ask someone to do a code review of your changes, in person or via the Gerrit web page. [JohnT: under the second block of information listing reviewers, you should see a box with an Add Reviewer button. If not, make sure you are signed in.]
 
 #### Squash commits by rebasing
 
@@ -93,7 +93,7 @@ Todo: might be helpful to describe the recommended procedure for working on anot
 
 #### Finishing feature
 
-Jenkins verifies that the changes build and the tests pass. Ask someone to do a code review of your changes, in person or via the Gerrit web page. [JohnT: under the second block of information listing reviewers, you should see a box with an Add Reviewer button. If not, make sure you are signed in.] When the review is complete, click the button in Gerrit to submit the changes to `develop` in the main repo. Submitting is only possible if building the changes succeeded and code was approved by the reviewer. Once the feature has been merged successfully into `develop`, you can finish the feature branch. This merges `feature/myfeature` into `develop`, deletes the `feature/myfeature` branch and syncs with the remote repo.
+Jenkins verifies that the changes build and the tests pass. When the review is complete, click the button in Gerrit to submit the changes to `develop` in the main repo. Submitting is only possible if building the changes succeeded and code was approved by the reviewer. Once the feature has been merged successfully into `develop`, you can finish the feature branch. This merges `feature/myfeature` into `develop`, deletes the `feature/myfeature` branch and syncs with the remote repo.
 
 Open Git Gui. If necessary switch to the feature branch (Branch-->Checkout), then select Tools-->Feature-->Finish.
 
