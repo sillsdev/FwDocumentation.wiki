@@ -72,6 +72,8 @@ After a few moments the editor opens again and allows you to massage the commit 
 
 Interactive rebase is a very powerful feature of git, and allows you to make almost any change imaginable in your local branch before pushing to Gerrit or the main repo. This provides the confidence to commit things incrementally and early to your local branch, knowing that you can rearrange and restructure the commits later to provide a more sensible picture of your changes.
 
+**NOTE:** after squashing commits you need to re-submit your feature for code review.
+
 Alternatively on the command line:
 
     (feature/myfeature) $ git rebase -i develop
