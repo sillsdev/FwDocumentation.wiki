@@ -95,7 +95,7 @@ Todo: might be helpful to describe the recommended procedure for working on anot
 
 Jenkins verifies that the changes build and the tests pass. When the review is complete, click the button in Gerrit to submit the changes to `develop` in the main repo. Submitting is only possible if building the changes succeeded and code was approved by the reviewer. 
 
-TODO: Gerrit might say "Please rebase the change locally and upload again for review." How is that done?
+**Note:** Gerrit might say "Please rebase the change locally and upload again for review." This is typically because there is a conflict it cannot resolve automatically. In Git Gui, select Tools => Rebase. That will then highlight the conflict. You can resolve it in various ways; and if you right-click on the conflicting text the context menu should help. When you have resolved the conflict, in Git Gui select Tools => Interactive Rebase (Continue). Your submission will then need to be reviewed again.
 
 Once the feature has been merged successfully into `develop`, you can finish the feature branch. This merges `feature/myfeature` into `develop`, deletes the `feature/myfeature` branch and syncs with the remote repo.
 
