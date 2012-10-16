@@ -16,7 +16,7 @@ First make sure you are starting in the correct repository. The entire FieldWork
 ![Screenshot of starting a feature](pics/screenshot-gitgui_featstart.jpg)
 
 JohnT: if you get a message something like this: "Branches 'develop' and 'origin/develop' have diverged.
-And branch 'develop' may be fast-forwarded." you are probably working with an old version of the repo and need to get it again.
+And branch 'develop' may be fast-forwarded." you are probably working with an old version of the repo and need to get it again. AlistairI: To get it again, you may need to do all the following in Git Gui (or possibly a subset): Remote => Fetch from => origin; Branch => Checkout => develop; Merge => Local Merge => select Tracking Branch and origin/develop.
 
 If everything succeeds you get the following screen:
 
