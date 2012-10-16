@@ -93,7 +93,11 @@ Todo: might be helpful to describe the recommended procedure for working on anot
 
 #### Finishing feature
 
-Jenkins verifies that the changes build and the tests pass. When the review is complete, click the button in Gerrit to submit the changes to `develop` in the main repo. Submitting is only possible if building the changes succeeded and code was approved by the reviewer. Once the feature has been merged successfully into `develop`, you can finish the feature branch. This merges `feature/myfeature` into `develop`, deletes the `feature/myfeature` branch and syncs with the remote repo.
+Jenkins verifies that the changes build and the tests pass. When the review is complete, click the button in Gerrit to submit the changes to `develop` in the main repo. Submitting is only possible if building the changes succeeded and code was approved by the reviewer. 
+
+TODO: Gerrit might say "Please rebase the change locally and upload again for review." How is that done?
+
+Once the feature has been merged successfully into `develop`, you can finish the feature branch. This merges `feature/myfeature` into `develop`, deletes the `feature/myfeature` branch and syncs with the remote repo.
 
 Open Git Gui. If necessary switch to the feature branch (Branch-->Checkout), then select Tools-->Feature-->Finish.
 
