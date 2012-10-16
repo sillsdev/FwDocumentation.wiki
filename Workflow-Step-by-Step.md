@@ -99,7 +99,9 @@ Jenkins verifies that the changes build and the tests pass. When the review is c
 
 Questions:
 1. Is there a Command Line equivalent to the Gui Tools => Rebase?
+
 2. Is there a benefit to using the Gui Tools => Rebase (and Continue) over trying the Gerrit Rebase button?
+
 3. Once recently I had a 'hanging feature'. I submitted through Gerrit successfully, but when I did Finish, git didn't seem to recognize my feature branch name. I eventually had to do cmd line 'git branch -d {featurebranchname}'. Then that feature was no longer available in the Gui Branch => Checkout dialog (as expected). Any idea why that happened?
 
 Once the feature has been merged successfully into `develop`, you can finish the feature branch. This merges `feature/myfeature` into `develop`, deletes the `feature/myfeature` branch and syncs with the remote repo.
