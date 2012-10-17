@@ -26,14 +26,12 @@ I've found it quite helpful to redirect the output of the build to a file (>foo.
 ## Build parts  
 It is also possible to build just one or two projects (and their dependencies; we haven't found the equivalent of "-nodep" in MSBuild yet).
 
-**build /t:xworkstests /property:action=test**
-
-to build just the xWorksTests project and its dependencies and run the tests.
+**build /t:xworkstests /property:action=test /v:m**  
+to build just the xWorksTests project and its dependencies and run the tests at minimal verbosity.
 
 Then you'll probably want an NUnitReport to see how the tests went, since the test results are scattered through the build output. NUnitReport defaults to verbosity minimal.
 
-**nunitreport /a**
-
+**nunitreport /a**  
 will grab all the available nUnit output files and run the report, or alternatively you can do:
 
 **nunitreport {testproject}**  
