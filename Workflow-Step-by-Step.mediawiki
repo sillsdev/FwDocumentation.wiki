@@ -55,7 +55,11 @@ Alternatively on the command line (as argument pass the name of the branch that 
 
 ====Squash commits by rebasing====
 
-<a id="squash"/>Multiple commits will appear as separate entries on the Gerrit page. It’s not uncommon for a feature to be implemented using a series of smaller, self-contained commits, since this helps in tracking down problems (eg with <code>git bisect</code>) and generally understanding the history. However, sometimes it’s more useful to “squash” all the commits into one big commit. This can be done with the following command before pushing to Gerrit:
+<a id="squash"/>Multiple commits will appear as separate entries on the Gerrit page. It’s not uncommon for a feature to be implemented using a series of smaller, self-contained commits, since this helps in tracking down problems (eg with <code>git bisect</code>) and generally understanding the history. However, sometimes it’s more useful to “squash” all the commits into one big commit.
+
+Before attempting this you should do a get from origin and an ordinary rebase to make sure your changes are based on the lastest approved state of things. If you neglect to do this the interactive rebase will show other people's changes and become very confusing. Todo: (a) remind how to do get/rebase; (b) describe how to recover from starting the interactive rebase without this step.
+
+This can be done with the following command before pushing to Gerrit:
 
 Start Git Gui, select Tools-->Interactive Rebase. In the “Interactive Rebase” dialog select <code>Local Branch: develop</code> and press OK:
 
