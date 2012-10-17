@@ -1,7 +1,7 @@
 (If you want to play around with the workflow and git/Gerrit/Jenkins you can use the ''test'' project)
 
 ==Working on Features==
- <a id="feature"/>
+
 ===Creating a feature branch===
 
 <a id="CreateFeatureBranch"/>When starting work on a new feature, branch off from the <code>develop</code> branch. This will create a new branch <code>feature/FWR-1234</code>.
