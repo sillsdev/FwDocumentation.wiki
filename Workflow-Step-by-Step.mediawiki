@@ -25,7 +25,7 @@ Alternatively you can do it on the command line:
 
 <a id="Commit"/>After creating the feature branch you can implement the feature or fix the bug and commit locally:
 
-On the context menu select “Git Commit Tool”. Review your changes in the diff pane, or by selecting Tools-->Visual Diff. Stage specific modified files to commit by clicking them and selecting Commit-->Stage To Commit, or stage all modified files for commit by selecting Commit-->Stage Changed Files To Commit. New files will also appear in the "Unstaged Changes" list and can be added similiarly. Enter a commit message (following the [[guidelines|https://github.com/sillsdev/FwDocumentation/wiki/Coding-Standard]]) and click Commit to commit the changes to your local repository.
+On the context menu select “Git Commit Tool”. Review your changes in the diff pane, or by selecting Tools-->Visual Diff. Stage specific modified files to commit by clicking them and selecting Commit-->Stage To Commit (AlistairI: or simply click on the icon next to the file in the Unstaged Changes pane), or stage all modified files for commit by selecting Commit-->Stage Changed Files To Commit. New files will also appear in the "Unstaged Changes" list and can be added similiarly. Enter a commit message (following the [[guidelines|https://github.com/sillsdev/FwDocumentation/wiki/Coding-Standard]]) and click Commit to commit the changes to your local repository.
 
 [[pics/screenshot-gitgui-commit.jpg]]
 
