@@ -56,7 +56,7 @@ _To see the differences in a UI tool:_
 
 If someone else submitted changes to the remote repo after you uploaded changes to Gerrit for review, Gerrit will add an error as comment when you try to submit your change. In this case you need to rebase your feature branch to the latest changes in the develop branch.
 
-In Git Gui select Tools-->Feature-->Rebase while you’re on the feature branch. This will fetch the latest changes and rebase your feature branch to the latest develop branch. Afterwards you can re-upload your changes to Gerrit for code review. If it was a simple rebase without any conflicts, Gerrit will realize this and re-apply the verified and reviewed status to the new patch set.
+In Git Gui select Tools-->Rebase while you’re on the feature branch. This will fetch the latest changes and rebase your feature branch to the latest develop branch. Afterwards you can re-upload your changes to Gerrit for code review. If it was a simple rebase without any conflicts, Gerrit will realize this and re-apply the verified and reviewed status to the new patch set.
 
 If you get conflicts during the rebase the mergetool will be started automatically. To abort the rebase, exit the merge tool without making any changes. This will cause the rebase script to abort the rebase in process.
 
