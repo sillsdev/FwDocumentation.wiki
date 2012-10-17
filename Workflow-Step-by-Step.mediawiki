@@ -115,7 +115,7 @@ JohnT: how would I find previous discussion related to a block of code I'm worki
 
 The Verified and Verified-Linux columns get filled in automatically by Jenkins. However, you can override this, e.g. when the Jenkins build failed because of an intermittent problem that has nothing to do with your patch set. By setting the Verified column you testify that the patch set builds correctly.
 
-Todo: what process do we follow if the reviewer and author disagree? How about discuss (through comments) until agreement is reached, or add another reviewer?
+Any disagreement between the reviewer and author can be discussed in the comments on the change.
 
 ====Working on something else while the change gets reviewed====
 
