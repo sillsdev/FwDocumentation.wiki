@@ -15,7 +15,7 @@ The typical workflow for a developer looks like this:
 5. He commits the changes to his local git repository
 6. Repeat step 4 and 5 until the task is done
 7. Optionally he can squash multiple (local) commits into one to clean up the commit history
-8. He submits the changes to Gerrit for code review. Each commit appears as one code review task in Gerrit.
+8. He submits the changes to Gerrit for code review. *Each commit* appears as one code review task in Gerrit.
 9. As soon as a commit is pushed to Gerrit for review, Jenkins pulls the changes and triggers a build which will run all the tests.
 10. Someone else reviews the code changes on Gerrit. If the changes need to be improved the developer gets informed and continues with step 4)
 11. If Jenkins can’t build with the changes or tests fail the developer gets informed and continues with step 4)
