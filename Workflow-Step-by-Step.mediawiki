@@ -41,6 +41,8 @@ JohnT: presumably this commits everything git thinks is new or changed. Consider
 
 When you finish fixing the bug or implementing the feature, you can push the changes to Gerrit for code review. Before you do that you might want to polish the commits by modifying commit messages or squashing commits (see <a href="#squash">Squash commits by rebasing</a>).
 
+JohnT: Minimally you should make sure you have the latest from origin and that you have rebased your changes on that. This minimizes the chance of having to rebase after your changes are approved in Gerrit. Todo: describe how.
+
 To upload the changes for code review: Open Git Gui and select Tools-->Feature-->Submit for Code Review.
 
 [[pics/screenshot-gitgui-review.jpg]]
