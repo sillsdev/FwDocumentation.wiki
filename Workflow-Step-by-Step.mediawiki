@@ -1,6 +1,6 @@
 ==Working on Features <a id="feature"/>==
 
-===Creating a feature branch===
+===Creating a feature branch <a id="CreateFeatureBranch"/>===
 
 When starting work on a new feature, branch off from the <code>develop</code> branch. This will create a new branch <code>feature/FWR-1234</code>.
 
@@ -19,7 +19,7 @@ Alternatively you can do it on the command line:
 
     $ git flow feature start myfeature
 
-===Implement Feature===
+===Implement Feature <a id="Commit"/>===
 
 After creating the feature branch you can implement the feature or fix the bug and commit locally:
 
@@ -73,29 +73,51 @@ Alternatively on the command line:
 
 This brings up an editor with the list of the commits. Leave the first commit as “pick” and change all others to “squash”. After saving you get the commit editor where you can modify the commit message to your heart’s content. Be sure to leave exactly one Change-Id line in the commit message.
 
-====The review process====
+===The review process===
 
-When you are appointed as the reviewer of a project, you should get an email with a link to the Gerrit page. The second-last block ("File Path...") lists the changes. Hot links offer ways to view the diffs. 
-Very non-obviously, when you click a line NUMBER in one of the diff windows, you have the opportunity to insert an in-line comment, or you can double click a line for an in-line comment. Other reviewers and the author will then be able to see your comments on the code in context. This is usually a good way to comment on particular issues. (Note that your comments are drafts until you publish them. This is done as part of the process of finalizing a review, as described below. If you want to publish comments without expressing a definite opinion on the change as a whole, the Review screen offers an option to just "Publish comments".)
+When you are appointed as the reviewer of a project, you should get an email with a link to the Gerrit page. Alternatively you can log in to Gerrit and see a list of all open change sets that are waiting to be reviewed. If you click on one it displays this change set in detail. The second-last block ("File Path...") lists the changes. Hot links offer ways to view the diffs. 
 
-When you have done commenting on code, click the Review button on the left just above the change list. The bottom block in the page that appears allows you to express your opinion of whether this change should proceed (+2), be further reviewed (+1 or 0), or be rejected (at least until problems are fixed) (-1/-2). You should also write an overall comment if appropriate giving your reasons.
+It is possible to compare different versions of a change set. Consider the following scenario: the developer submitted code for review, you did the code review but discovered some things that need to be changed. The developer fixes the code and uploads the changes again. When you look at the new changes now you can compare them to the code in the remote repo or to the previous changes. To do that expand the “Patch History” button at the top of the page and select what you want to compare.
 
-Todo: might be helpful to describe how to submit a modified change after fixing a problem pointed out by a reviewer.
+[[pics/gerrit-2.png]]
 
-Todo: what process do we follow if the reviewer and author disagree?
+It is possible to ignore whitespace when showing the differences by choosing “Ignore Whitespace: All” and unchecking “Intraline Difference”. Unfortunately, there is currently a [[bug|http://code.google.com/p/gerrit/issues/detail?id=892]] that doesn’t allow one to ignore whitespace while showing intraline differences.
 
-Todo: might be helpful to describe the recommended procedure for working on another issue while waiting for review (a) if it depends on the change just submitted for review, (b) if it does not (does it make a difference?)
+[[pics/gerrit-1.png]]
 
-====Finishing feature====
+You can press the question mark key (<code>?</code>) to see a description of available keyboard shortcuts you can use for your current location in Gerrit. These can speed navigating through files and differences.
+
+You can add in-line comments by double clicking a line, or by clicking a line number in one of the diff windows. The Save button below the comment editing box allows you to save the comment as a draft (visible only to you). To make the comments publicly visible, press the Review button on the details page. Other reviewers and the author will then be able to see your comments on the code in context. This is usually a good way to comment on particular issues. (Note that your comments are drafts until you publish them. This is done as part of the process of finalizing a review, as described below. If you want to publish comments without expressing a definite opinion on the change as a whole, the Review screen offers an option to just "Publish comments".)
+
+To finish a code review press the Review button on the left just above the change list. The bottom block in the page that appears allows you to express your opinion of whether this change should proceed (+2), be further reviewed (+1 or 0), or be rejected (at least until problems are fixed) (-1/-2). You should also write an overall comment if appropriate giving your reasons. Then press the “Publish” or “Publish and Submit” (might not be visible, depending on permissions) button. By pressing the “Publish and Submit” button the changeset gets merged into the remote repo. Pressing “Publish” marks the changeset as reviewed but someone else needs to submit it to the remote repo later. You’ll get an error message if the submit fails, e.g. because the patches can’t be merged into the remote repo because of conflicting changes. In this case the developer needs to do the merge locally and re-submit the changes for code review.
+
+[[pics/gerrit-3.png]]
+
+Submit is only possible if the change set has a +2 for code review and a +1 in the Verified column.
+
+When you do a code review you would give a +2 if you’re satisfied with the changes and you want them to be submitted as is (Note that giving a +2 doesn’t automatically submit, it only marks it as being ready for submit). You would give a +1 if the changes look good to you but you’re not so familiar with that area of the code and would like someone else to have a look at these changes.
+
+You’d give a -1 if you found some small problems that you’d like to have changed but it would be OK if someone else decides that they’re good as is. A -2 says that this patch set has major problems and can/should not be checked in without some modifications.
+
+Note that it is possible to add a comment to the change set without giving any points in the code review column. It’s possible for the developer and the reviewer(s) to have a back-and-forth discussion in this way before the review result is determined. The advantage of doing it in Gerrit rather than purely by email is that the discussion is preserved for future reference and is visible by others.
+
+The Verified and Verified-Linux columns get filled in automatically by Jenkins. However, you can override this, e.g. when the Jenkins build failed because of an intermittent problem that has nothing to do with your patch set. By setting the Verified column you testify that the patch set builds correctly.
+
+Todo: what process do we follow if the reviewer and author disagree? How about discuss (through comments) until agreement is reached, or add another reviewer?
+
+====Working on something else while the change gets reviewed====
+
+After you uploaded the change for review you can work on another task. If it depends on the change submitted for review you can continue working in the same feature branch. If it is independent from the change submitted for review you simply <a href="#CreateFeatureBranch">create a new feature branch</a>.
+
+====Updating the change based on review comments====
+
+If the reviewer added comments to your change that requires some modifications, you can make the necessary changes locally. Make sure that you switch to the feature branch first. When you commit the changes you amend your previous commit (in Git Gui click the "Amend Last Commit" radio button; see also <a href="#Commit">Implement Feature</a>) and re-upload it for review. This will add a new patch set to the existing change set and sends a notification email to the reviewer.
+
+===Finishing feature===
 
 Jenkins verifies that the changes build and the tests pass. When the review is complete, click the button in Gerrit to submit the changes to <code>develop</code> in the main repo. Submitting is only possible if building the changes succeeded and code was approved by the reviewer. 
 
-**Note:** Gerrit might say "Please rebase the change locally and upload again for review." This may be because there is a conflict it cannot resolve automatically. In Git Gui, select Tools => Rebase. That will then highlight any conflict. If there is a conflict, you can resolve it in various ways; and if you right-click on the conflicting text the context menu should help. When you have resolved the conflict, in Git Gui select Tools => Interactive Rebase (Continue). Finally, you will have to resubmit your feature for code review again, even if there was no conflict.
-
-**Questions:**  
-1. Is there a Command Line equivalent to the Gui Tools => Rebase?  
-2. Is there a benefit to using the Gui Tools => Rebase (and Continue) over trying the Gerrit Rebase button?  
-3. Once recently I had a 'hanging feature'. I submitted through Gerrit successfully, but when I did Finish, git didn't seem to recognize my feature branch name. I eventually had to do cmd line 'git branch -d {featurebranchname}'. Then that feature was no longer available in the Gui Branch => Checkout dialog (as expected). Any idea why that happened?  
+'''Note:''' Gerrit might say "Please rebase the change locally and upload again for review." This may be because there is a conflict it cannot resolve automatically. In Git Gui, select Tools => Rebase. That will then highlight any conflict. If there is a conflict, you can resolve it in various ways; and if you right-click on the conflicting text the context menu should help. When you have resolved the conflict, in Git Gui select Tools => Interactive Rebase (Continue). Finally, you will have to resubmit your feature for code review again, even if there was no conflict.
 
 Once the feature has been merged successfully into <code>develop</code>, you can finish the feature branch. This merges <code>feature/myfeature</code> into <code>develop</code>, deletes the <code>feature/myfeature</code> branch and syncs with the remote repo.
 
@@ -104,6 +126,24 @@ Open Git Gui. If necessary switch to the feature branch (Branch-->Checkout), the
 Alternatively on the command line:
 
     (feature/myfeature) $ git featfin myfeature
+
+'''Questions:'''
+
+1. Is there a Command Line equivalent to the Gui Tools => Rebase?
+
+    (feature/myfeature) $ git fetch origin develop && git rebase origin/develop
+
+Or you can make use of the alias which does a little bit more and is what gets called when you do it from the GUI:
+
+    (feature/myfeature) $ git pullrebase
+
+2. Is there a benefit to using the Gui Tools => Rebase (and Continue) over trying the Gerrit Rebase button?
+
+No. Using the Gerrit Rebase button usually is easier, but it won't work if there are conflicts. In that case you'll have to do the rebase locally.
+
+3. Once recently I had a 'hanging feature'. I submitted through Gerrit successfully, but when I did Finish, git didn't seem to recognize my feature branch name. I eventually had to do cmd line 'git branch -d {featurebranchname}'. Then that feature was no longer available in the Gui Branch => Checkout dialog (as expected). Any idea why that happened?
+
+Unfortunately not. Were you on the feature branch? If this happens again send me the error message.
 
 ===Sharing a Feature===
 
@@ -115,7 +155,7 @@ Alternatively on the command line:
 
     $ git flow feature publish myfeature
 
-Note: depending on the permissions in Gerrit, publishing a feature might not be possible until an administrator first creates the feature branch in Gerrit (Branch Name: <code>feature/myfeature</code>, Initial Revision: <code>develop</code>).
+'''Note:''' depending on the permissions in Gerrit, publishing a feature might not be possible until an administrator first creates the feature branch in Gerrit (Branch Name: <code>feature/myfeature</code>, Initial Revision: <code>develop</code>).
 
 ===Joining Work on a Feature===
 
@@ -129,7 +169,7 @@ Alternatively on the command line:
 
 ==Cutting a Release==
 
-## Creating a Release Branch
+===Creating a Release Branch===
 
 When it’s time to prepare a new release we create a new release branch. This creates a new branch <code>release/1.1</code>.
 
@@ -139,7 +179,7 @@ Alternatively on the command line:
 
     $ git flow release start 1.1
 
-Note: Before anyone can submit changes on this branch for code review on Gerrit, someone in Gerrit’s Administrator group needs to create the <code>release/1.1</code> branch on Gerrit (Branch Name: <code>release/1.1</code>, Initial Revision: <code>develop</code>).
+'''Note:''' Before anyone can submit changes on this branch for code review on Gerrit, someone in Gerrit’s Administrator group needs to create the <code>release/1.1</code> branch on Gerrit (Branch Name: <code>release/1.1</code>, Initial Revision: <code>develop</code>).
 
 ===Sharing a Release Branch===
 
@@ -151,7 +191,7 @@ Alternatively on the command line:
 
     $ git flow release publish 1.1
 
-Note: Depending on the permissions in Gerrit publishing a release might not be possible until an administrator first creates the release branch in Gerrit (Branch Name: <code>release/1.1</code>, Initial Revision: <code>develop</code>).
+'''Note:''' Depending on the permissions in Gerrit publishing a release might not be possible until an administrator first creates the release branch in Gerrit (Branch Name: <code>release/1.1</code>, Initial Revision: <code>develop</code>).
 
 ===Joining work on a Release Branch===
 
@@ -189,7 +229,7 @@ This syncs the <code>develop</code> and <code>master</code> branches with the re
 
 Sometimes it is necessary to fix bugs for the latest already released version (1.1). The fixed version will be called 1.1.1. The expectation is that only few people work on this hotfix over a fairly short amount of time. Therefore we don’t create a separate branch on the remote repo. A hotfix is always for the latest released version.
 
-## Creating a Hotfix Branch
+===Creating a Hotfix Branch===
 
 Open Git Gui, select Tools-->Hotfix-->Start. As argument pass the name of the fixed version: 1.1.1
 
@@ -223,9 +263,9 @@ This syncs the <code>develop</code> and <code>master</code> branches with the re
 
 ==Fixing Older Versions==
 
-When it becomes necessary to fix a bug in an older released version, we can create a Support branch. For example, suppose we recently released version 1.1 but then it’s decided that we also have to re-release 1.0 with a bugfix. The re-release will be 1.0.1.
+When it becomes necessary to fix a bug in an older released version, we can create a Support branch. For example suppose we recently released version 1.1 but then it’s decided that we also have to re-release 1.0 with a bugfix. The re-release will be 1.0.1.
 
-## Creating the Support Branch
+===Creating the Support Branch===
 
 The support branch will be named after the base version we’re fixing, so in this case <code>support/1.0</code>. We base it on the tagged version <code>1.0</code>.
 
