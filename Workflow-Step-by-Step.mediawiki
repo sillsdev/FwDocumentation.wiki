@@ -111,7 +111,7 @@ You’d give a -1 if you found some small problems that you’d like to have cha
 
 Note that it is possible to add a comment to the change set without giving any points in the code review column. It’s possible for the developer and the reviewer(s) to have a back-and-forth discussion in this way before the review result is determined. The advantage of doing it in Gerrit rather than purely by email is that the discussion is preserved for future reference and is visible by others.
 
-[JohnT: how would I find previous discussion related to a block of code I'm working on?]
+JohnT: how would I find previous discussion related to a block of code I'm working on?
 
 The Verified and Verified-Linux columns get filled in automatically by Jenkins. However, you can override this, e.g. when the Jenkins build failed because of an intermittent problem that has nothing to do with your patch set. By setting the Verified column you testify that the patch set builds correctly.
 
