@@ -31,12 +31,6 @@ On the context menu select “Git Commit Tool”. Review your changes in the dif
 
 It is possible to ignore certain files or directories by adding the names to a <code>.gitignore</code> file (which gets checked in) or <code>.git/info/exclude</code> (for files that only I have on my machine; not checked in). See [[this page|https://help.github.com/articles/ignoring-files]] or read the [[git help|http://www.kernel.org/pub/software/scm/git/docs/gitignore.html]] for details.
 
-Alternatively on the command line:
-
-    (feature/myfeature) $ git commit -a
-
-JohnT: presumably this commits everything git thinks is new or changed. Considering how many junk files seem to get created either by me or by the build process, this seems very risky. I think this is one task better done using the gui to review exactly what will be committed.
-
 ===Incorporating a finished feature===
 
 When you finish fixing the bug or implementing the feature, you can push the changes to Gerrit for code review. Before you do that you might want to polish the commits by modifying commit messages or squashing commits (see <a href="#squash">Squash commits by rebasing</a>).
