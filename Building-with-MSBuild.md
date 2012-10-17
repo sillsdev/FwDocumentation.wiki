@@ -30,11 +30,15 @@ It is also possible to build just one or two projects (and their dependencies; w
 
 to build just the xWorksTests project and its dependencies and run the tests.
 
-Then you'll probably want an NUnitReport to see how the tests went, since the test results are scattered through the build output.
+Then you'll probably want an NUnitReport to see how the tests went, since the test results are scattered through the build output. NUnitReport defaults to verbosity minimal.
 
 **nunitreport /a**
 
 will grab all the available nUnit output files and run the report, or alternatively you can do:
 
 **nunitreport {testproject}**  
-in order to run a report just on one project's tests (e.g. '**nunitreport discoursetests**')
+in order to run a report just on one project's tests (e.g. '**nunitreport discoursetests**'), or:
+
+**nunitreport {testproject} /v:n**  
+**nunitreport {testproject} /v:d**  
+for *normal* and *detailed* verbosity.
