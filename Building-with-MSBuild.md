@@ -34,4 +34,7 @@ Then you'll probably want an NUnitReport to see how the tests went, since the te
 
 **nunitreport /a**
 
-will grab all the available nUnit output files and run the report.
+will grab all the available nUnit output files and run the report, or alternatively you can do:
+
+**nunitreport {testproject}**  
+in order to run a report just on one project's tests (e.g. '**nunitreport discoursetests**')
