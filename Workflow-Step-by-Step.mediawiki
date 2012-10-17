@@ -1,3 +1,5 @@
+(If you want to play around with the workflow and git/Gerrit/Jenkins you can use the ''test'' project)
+
 ==Working on Features <a id="feature"/>==
 
 ===Creating a feature branch <a id="CreateFeatureBranch"/>===
