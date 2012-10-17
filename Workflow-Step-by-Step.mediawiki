@@ -73,7 +73,7 @@ Alternatively on the command line:
 
 This brings up an editor with the list of the commits. Leave the first commit as “pick” and change all others to “squash”. After saving you get the commit editor where you can modify the commit message to your heart’s content. Be sure to leave exactly one Change-Id line in the commit message.
 
-====The review process
+====The review process====
 
 When you are appointed as the reviewer of a project, you should get an email with a link to the Gerrit page. The second-last block ("File Path...") lists the changes. Hot links offer ways to view the diffs. 
 Very non-obviously, when you click a line NUMBER in one of the diff windows, you have the opportunity to insert an in-line comment. Other reviewers and the author will then be able to see your comments on the code in context. This is usually a good way to comment on particular issues. (Note that your comments are drafts until you publish them. This is done as part of the process of finalizing a review, as described below. If you want to publish comments without expressing a definite opinion on the change as a whole, the Review screen offers an option to just "Publish comments".)
