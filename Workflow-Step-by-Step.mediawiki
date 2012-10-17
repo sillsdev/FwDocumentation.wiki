@@ -1,10 +1,10 @@
 (If you want to play around with the workflow and git/Gerrit/Jenkins you can use the ''test'' project)
 
-==Working on Features <a id="feature"/>==
+==Working on Features==
+ <a id="feature"/>
+===Creating a feature branch===
 
-===Creating a feature branch <a id="CreateFeatureBranch"/>===
-
-When starting work on a new feature, branch off from the <code>develop</code> branch. This will create a new branch <code>feature/FWR-1234</code>.
+<a id="CreateFeatureBranch"/>When starting work on a new feature, branch off from the <code>develop</code> branch. This will create a new branch <code>feature/FWR-1234</code>.
 
 First make sure you are starting in the correct repository. The entire FieldWorks file set is split over several repositories. Open Git Gui. (One way to do this is to navigate in Windows Explorer to any file in your repository, right-click and select Git Gui.) In Git Gui, select Tools-->Feature-->Start. As argument pass the name of the feature: FWR-1234. Use the JIRA number of the task you're working on as name.
 
@@ -21,9 +21,9 @@ Alternatively you can do it on the command line:
 
     $ git flow feature start myfeature
 
-===Implement Feature <a id="Commit"/>===
+===Implement Feature===
 
-After creating the feature branch you can implement the feature or fix the bug and commit locally:
+<a id="Commit"/>After creating the feature branch you can implement the feature or fix the bug and commit locally:
 
 On the context menu select “Git Commit Tool”. Review your changes in the diff pane, or by selecting Tools-->Visual Diff. Stage specific modified files to commit by clicking them and selecting Commit-->Stage To Commit, or stage all modified files for commit by selecting Commit-->Stage Changed Files To Commit. New files will also appear in the "Unstaged Changes" list and can be added similiarly. Enter a commit message (following the [[guidelines|https://github.com/sillsdev/FwDocumentation/wiki/Coding-Standard]]) and click Commit to commit the changes to your local repository.
 
@@ -49,9 +49,9 @@ Alternatively on the command line (as argument pass the name of the branch that 
 
 '''IMPORTANT:''' Once you have submitted code for review, you need to appoint a reviewer, or your changes will just sit there.  Ask someone to do a code review of your changes, in person or via the Gerrit web page. (JohnT: under the second block of information listing reviewers, you should see a box with an Add Reviewer button. If not, make sure you are signed in.)
 
-====Squash commits by rebasing <a id="squash"/>====
+====Squash commits by rebasing====
 
-Multiple commits will appear as separate entries on the Gerrit page. It’s not uncommon for a feature to be implemented using a series of smaller, self-contained commits, since this helps in tracking down problems (eg with <code>git bisect</code>) and generally understanding the history. However, sometimes it’s more useful to “squash” all the commits into one big commit. This can be done with the following command before pushing to Gerrit:
+<a id="squash"/>Multiple commits will appear as separate entries on the Gerrit page. It’s not uncommon for a feature to be implemented using a series of smaller, self-contained commits, since this helps in tracking down problems (eg with <code>git bisect</code>) and generally understanding the history. However, sometimes it’s more useful to “squash” all the commits into one big commit. This can be done with the following command before pushing to Gerrit:
 
 Start Git Gui, select Tools-->Interactive Rebase. In the “Interactive Rebase” dialog select <code>Local Branch: develop</code> and press OK:
 
