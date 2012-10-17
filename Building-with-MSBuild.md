@@ -1,3 +1,4 @@
+## Building Everything  
 The basic process to build the entire FieldWorks system (everything a developer needs to run FieldWorks; all that is omitted is installers and localizations) is as follows:
 
 cd to the Build directory (under your root ww directory).
@@ -21,3 +22,16 @@ There are several additional command line arguments that may be helpful:
 **/ds** is interesting to use with /m. It gives a detailed summary of how the different cores were applied to the build task. We can potentially use this to find bottlenecks and optimize the process to be able to use more cores more of the time. Instructions on interpreting it are at [here](http://blogs.msdn.com/b/msbuild/archive/2010/03/05/msbuild-4-detailed-build-summary.aspx). Gotcha: /v:m totally suppresses the output of /ds.
 
 I've found it quite helpful to redirect the output of the build to a file (>foo.txt). Especially without /v:m, the output is so verbose it can exceed the 9999 line limit of a dos box. Unfortunately you then can't see the progress. There's probably some version of redirection that puts it in both places...if you know please update this.
+
+## Build parts  
+It is also possible to build just one or two projects (and their dependencies; we haven't found the equivalent of "-nodep" in MSBuild yet).
+
+**build /t:xworkstests /property:action=test**
+
+to build just the xWorksTests project and its dependencies and run the tests.
+
+Then you'll probably want an NUnitReport to see how the tests went, since the test results are scattered through the build output.
+
+**nunitreport /a**
+
+will grab all the available nUnit output files and run the report.
