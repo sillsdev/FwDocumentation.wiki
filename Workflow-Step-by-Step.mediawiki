@@ -10,7 +10,7 @@ First make sure you are starting in the correct repository. The entire FieldWork
 
 [[pics/screenshot-gitgui_featstart.jpg]]
 
-[[TroubleShooting#CreateFeatureBranch1|TroubleShooting:if you get a message something like this: "Branches 'develop'... ]]
+[TroubleShooting:if you get a message something like this: "Branches 'develop'... [https://github.com/sillsdev/FwDocumentation/wiki/Troubleshooting#CreateFeatureBranch1]]
 
 If everything succeeds you get the following screen:
 
@@ -34,7 +34,7 @@ It is possible to ignore certain files or directories by adding the names to a <
 
 When you finish fixing the bug or implementing the feature, you can push the changes to Gerrit for code review. Before you do that you might want to polish the commits by modifying commit messages or squashing commits (see <a href="#squash">Squash commits by rebasing</a>).
 
-[[TroubleShooting#IncorporatingFinishedFeature1|TroubleShooting:Minimally you should make sure you have ... ]]
+[TroubleShooting:Minimally you should make sure you have ... [https://github.com/sillsdev/FwDocumentation/wiki/Troubleshooting#IncorporatingFinishedFeature1]]
 
 To upload the changes for code review: Open Git Gui and select Tools-->Feature-->Submit for Code Review.
 
