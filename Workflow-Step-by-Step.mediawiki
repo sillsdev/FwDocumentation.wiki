@@ -34,7 +34,6 @@ It is possible to ignore certain files or directories by adding the names to a <
 
 When you finish fixing the bug or implementing the feature, you can push the changes to Gerrit for code review. Before you do that you might want to polish the commits by modifying commit messages or squashing commits (see <a href="#squash">Squash commits by rebasing</a>).
 
-IncorporatingFinishedFeature1
 [[TroubleShooting#IncorporatingFinishedFeature1|TroubleShooting:Minimally you should make sure you have ... ]]
 
 To upload the changes for code review: Open Git Gui and select Tools-->Feature-->Submit for Code Review.
