@@ -16,19 +16,8 @@ Trouble shooting tips for this section of the Workflow Step by Step should be pu
 
 ===Incorporating a finished feature===
 
-When you finish fixing the bug or implementing the feature, you can push the changes to Gerrit for code review. Before you do that you might want to polish the commits by modifying commit messages or squashing commits (see <a href="#squash">Squash commits by rebasing</a>).
-
+<a id="IncorporatingFinishedFeature1"/>
 JohnT: Minimally you should make sure you have the latest from origin and that you have rebased your changes on that. This minimizes the chance of having to rebase after your changes are approved in Gerrit. Todo: describe how.
-
-To upload the changes for code review: Open Git Gui and select Tools-->Feature-->Submit for Code Review.
-
-[[pics/screenshot-gitgui-review.jpg]]
-
-Alternatively on the command line (as argument pass the name of the branch that these changes should eventually end up on, in the main repo):
-
-    (feature/myfeature) $ git review develop
-
-'''Note:''' If you know someone specific who should review the change you made you can login to gerrit and appoint them a reviewer for this change.
 
 ====Squash commits by rebasing====
 
