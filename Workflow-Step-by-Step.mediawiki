@@ -10,7 +10,7 @@ First make sure you are starting in the correct repository. The entire FieldWork
 
 [[pics/screenshot-gitgui_featstart.jpg]]
 
-[[TroubleShooting: If you get a message something like this: "Branches 'develop'...| https://github.com/sillsdev/FwDocumentation/wiki/Troubleshooting#wiki-CreateFeatureBranch1]]
+[[TroubleShooting Tip: If you get a message something like this: "Branches 'develop'...| https://github.com/sillsdev/FwDocumentation/wiki/Troubleshooting#wiki-CreateFeatureBranch1]]
 
 If everything succeeds you get the following screen:
 
@@ -34,7 +34,7 @@ It is possible to ignore certain files or directories by adding the names to a <
 
 When you finish fixing the bug or implementing the feature, you can push the changes to Gerrit for code review. Before you do that you might want to polish the commits by modifying commit messages or squashing commits (see <a href="#squash">Squash commits by rebasing</a>).
 
-[[TroubleShooting: Minimally you should make sure you have ...|https://github.com/sillsdev/FwDocumentation/wiki/Troubleshooting#wiki-IncorporatingFinishedFeature1]]
+[[TroubleShooting Tip: Minimally you should make sure you have ...|https://github.com/sillsdev/FwDocumentation/wiki/Troubleshooting#wiki-IncorporatingFinishedFeature1]]
 
 To upload the changes for code review: Open Git Gui and select Tools-->Feature-->Submit for Code Review.
 
@@ -112,7 +112,7 @@ Any disagreement between the reviewer and author can be discussed in the comment
 
 After you uploaded the change for review you can work on another task. If it depends on the change submitted for review you can continue working in the same feature branch. If it is independent from the change submitted for review you simply <a href="#CreateFeatureBranch">create a new feature branch</a>.
 
-[[TroubleShooting: What if the new task is a distinct Jira issue, yet depends ...| https://github.com/sillsdev/FwDocumentation/wiki/Troubleshooting#wiki-ContinueWorkWhileReviewed]]
+[[TroubleShooting Tip: What if the new task is a distinct Jira issue, yet depends ...| https://github.com/sillsdev/FwDocumentation/wiki/Troubleshooting#wiki-ContinueWorkWhileReviewed]]
 
 ====Updating the change based on review comments====
 
