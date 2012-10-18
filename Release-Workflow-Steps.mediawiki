@@ -1,5 +1,3 @@
-##Cutting a Release
-
 ==Creating a Release Branch===
 When it’s time to prepare a new release we create a new release branch. This creates a new branch <code>release/1.1</code>.
 
