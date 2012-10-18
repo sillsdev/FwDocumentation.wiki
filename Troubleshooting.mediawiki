@@ -3,7 +3,7 @@
 ===Creating a feature branch===
 
 <a name="CreateFeatureBranch1"/>
-TIP
+
 JohnT: If you get a message something like this: "Branches 'develop' and 'origin/develop' have diverged.
 And branch 'develop' may be fast-forwarded." you are probably working with an old version of the repo and need to get it again. EberhardB: To get it again, you can call Tools-->Rebase in Git Gui. (AlistairI: To get it again, you may need to do all the following in Git Gui (or possibly a subset): Remote => Fetch from => origin; Branch => Checkout => develop; Merge => Local Merge => select Tracking Branch and origin/develop.)
 
@@ -12,7 +12,7 @@ And branch 'develop' may be fast-forwarded." you are probably working with an ol
 ===Incorporating a finished feature===
 
 <a name="IncorporatingFinishedFeature1"/>
-TIP
+
 JohnT: Minimally you should make sure you have the latest from origin and that you have rebased your changes on that. This minimizes the chance of having to rebase after your changes are approved in Gerrit. Todo: describe how.
 
 ====Squash commits by rebasing====
@@ -22,7 +22,7 @@ JohnT: Minimally you should make sure you have the latest from origin and that y
 ====Working on something else while the change gets reviewed====
 
 <a name="ContinueWorkWhileReviewed"/>
-TIP
+
 JohnT: What if the new task is a distinct Jira issue, yet depends on the pending change? How can I create a new feature branch based on the pending one? Or should I do something else?
 
 ====Updating the change based on review comments====
