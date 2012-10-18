@@ -25,10 +25,6 @@ JohnT: Minimally you should make sure you have the latest from origin and that y
 TIP
 JohnT: What if the new task is a distinct Jira issue, yet depends on the pending change? How can I create a new feature branch based on the pending one? Or should I do something else?
 
-====Working on something else while the change gets reviewed====
-
-JohnT: What if the new task is a distinct Jira issue, yet depends on the pending change? How can I create a new feature branch based on the pending one? Or should I do something else?
-
 ====Updating the change based on review comments====
 
 ===Finishing feature===
