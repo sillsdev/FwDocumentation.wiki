@@ -31,65 +31,11 @@ JohnT: What if the new task is a distinct Jira issue, yet depends on the pending
 
 JohnT: What if the new task is a distinct Jira issue, yet depends on the pending change? How can I create a new feature branch based on the pending one? Or should I do something else?
 
-===DIVIDER===
-
-
 ====Updating the change based on review comments====
-
-If the reviewer added comments to your change that requires some modifications, you can make the necessary changes locally. Make sure that you switch to the feature branch first. When you commit the changes you amend your previous commit (in Git Gui click the "Amend Last Commit" radio button; see also <a href="#Commit">Implement Feature</a>) and re-upload it for review. This will add a new patch set to the existing change set and sends a notification email to the reviewer.
 
 ===Finishing feature===
 
-Jenkins verifies that the changes build and the tests pass. When the review is complete, click the button in Gerrit to submit the changes to <code>develop</code> in the main repo. Submitting is only possible if building the changes succeeded and code was approved by the reviewer. 
-
-'''Note:''' Gerrit might say "Please rebase the change locally and upload again for review." This may be because there is a conflict it cannot resolve automatically. In Git Gui, select Tools => Rebase. That will then highlight any conflict. If there is a conflict, you can resolve it in various ways; and if you right-click on the conflicting text the context menu should help. When you have resolved the conflict, in Git Gui select Tools => Interactive Rebase (Continue). Finally, you will have to resubmit your feature for code review again, even if there was no conflict.
-
-Once the feature has been merged successfully into <code>develop</code>, you can finish the feature branch. This merges <code>feature/myfeature</code> into <code>develop</code>, deletes the <code>feature/myfeature</code> branch and syncs with the remote repo.
-
-Open Git Gui. If necessary switch to the feature branch (Branch-->Checkout), then select Tools-->Feature-->Finish.
-
-Alternatively on the command line:
-
-    (feature/myfeature) $ git featfin myfeature
-
-'''Questions:'''
-
-''1. Is there a Command Line equivalent to the Gui Tools => Rebase?''
-
-    (feature/myfeature) $ git fetch origin develop && git rebase origin/develop
-
-Or you can make use of the alias which does a little bit more and is what gets called when you do it from the GUI:
-
-    (feature/myfeature) $ git pullrebase
-
-''2. Is there a benefit to using the Gui Tools => Rebase (and Continue) over trying the Gerrit Rebase button?''
-
-No. Using the Gerrit Rebase button usually is easier, but it won't work if there are conflicts. In that case you'll have to do the rebase locally.
-
-''3. Once recently I had a 'hanging feature'. I submitted through Gerrit successfully, but when I did Finish, git didn't seem to recognize my feature branch name. I eventually had to do cmd line 'git branch -d {featurebranchname}'. Then that feature was no longer available in the Gui Branch => Checkout dialog (as expected). Any idea why that happened?''
-
-Unfortunately not. Were you on the feature branch? If this happens again send me the error message.
-
 ===Sharing a Feature===
-
-To share a feature so that others can contribute, you can publish the feature. This pushes the <code>feature/myfeature</code> branch to the remote repo.
-
-Open Git Gui. If necessary switch to the feature branch (Branch-->Checkout), then select Tools-->Feature-->Publish.
-
-Alternatively on the command line:
-
-    $ git flow feature publish myfeature
-
-'''Note:''' depending on the permissions in Gerrit, publishing a feature might not be possible until an administrator first creates the feature branch in Gerrit (Branch Name: <code>feature/myfeature</code>, Initial Revision: <code>develop</code>).
 
 ===Joining Work on a Feature===
 
-If someone else started work on a feature and you want to join working on it, the other person has to publish the feature first (see above). Then you can track the feature. Doing so will pull the <code>feature/myfeature</code> branch from the remote repo and set it up as tracking branch.
-
-Open Git Gui. If necessary switch to the feature branch (Branch-->Checkout), then select Tools-->Feature-->Track and enter the name of the feature as argument.
-
-Alternatively on the command line:
-
-    $ git flow feature track myfeature
-
-Further instructions about releases, hotfixes, and support branches can be found on the [[ReleasesAndSupportWorkflow|releases workflow page]]
