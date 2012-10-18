@@ -11,7 +11,7 @@ And branch 'develop' may be fast-forwarded." you are probably working with an ol
 
 Trouble shooting tips for this section of the Workflow Step by Step should be put here.
 
-==============================DIVIDER=========================================
+===DIVIDER===
 
 
 ===Incorporating a finished feature===
