@@ -16,9 +16,7 @@ And branch 'develop' may be fast-forwarded." you are probably working with an ol
 JohnT: Minimally you should make sure you have the latest from origin and that you have rebased your changes on that. This minimizes the chance of having to rebase after your changes are approved in Gerrit. Todo: describe how.
 
 RickM: I would like someone to verify if these are the correct steps...
-
 1) In the Git Gui tool select Branch: Checkout : develop
-
 2) Tools: Rebase
 
 ====Squash commits by rebasing====
