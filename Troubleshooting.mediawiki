@@ -16,7 +16,7 @@ Trouble shooting tips for this section of the Workflow Step by Step should be pu
 
 ===Incorporating a finished feature===
 
-<a id="IncorporatingFinishedFeature1"/>
+<a name="IncorporatingFinishedFeature1"/>
 JohnT: Minimally you should make sure you have the latest from origin and that you have rebased your changes on that. This minimizes the chance of having to rebase after your changes are approved in Gerrit. Todo: describe how.
 
 ====Squash commits by rebasing====
