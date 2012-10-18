@@ -137,7 +137,7 @@ Alternatively on the command line:
 
 '''Questions:'''
 
-1. Is there a Command Line equivalent to the Gui Tools => Rebase?
+''1. Is there a Command Line equivalent to the Gui Tools => Rebase?''
 
     (feature/myfeature) $ git fetch origin develop && git rebase origin/develop
 
@@ -145,11 +145,11 @@ Or you can make use of the alias which does a little bit more and is what gets c
 
     (feature/myfeature) $ git pullrebase
 
-2. Is there a benefit to using the Gui Tools => Rebase (and Continue) over trying the Gerrit Rebase button?
+''2. Is there a benefit to using the Gui Tools => Rebase (and Continue) over trying the Gerrit Rebase button?''
 
 No. Using the Gerrit Rebase button usually is easier, but it won't work if there are conflicts. In that case you'll have to do the rebase locally.
 
-3. Once recently I had a 'hanging feature'. I submitted through Gerrit successfully, but when I did Finish, git didn't seem to recognize my feature branch name. I eventually had to do cmd line 'git branch -d {featurebranchname}'. Then that feature was no longer available in the Gui Branch => Checkout dialog (as expected). Any idea why that happened?
+''3. Once recently I had a 'hanging feature'. I submitted through Gerrit successfully, but when I did Finish, git didn't seem to recognize my feature branch name. I eventually had to do cmd line 'git branch -d {featurebranchname}'. Then that feature was no longer available in the Gui Branch => Checkout dialog (as expected). Any idea why that happened?''
 
 Unfortunately not. Were you on the feature branch? If this happens again send me the error message.
 
