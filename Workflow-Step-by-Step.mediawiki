@@ -10,7 +10,7 @@ First make sure you are starting in the correct repository. The entire FieldWork
 
 [[pics/screenshot-gitgui_featstart.jpg]]
 
-[TroubleShooting:if you get a message something like this: "Branches 'develop'... [https://github.com/sillsdev/FwDocumentation/wiki/Troubleshooting#CreateFeatureBranch1]]
+[[TroubleShooting:if you get a message something like this: "Branches 'develop'...| https://github.com/sillsdev/FwDocumentation/wiki/Troubleshooting#CreateFeatureBranch1]]
 
 If everything succeeds you get the following screen:
 
