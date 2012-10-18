@@ -112,7 +112,8 @@ Any disagreement between the reviewer and author can be discussed in the comment
 
 After you uploaded the change for review you can work on another task. If it depends on the change submitted for review you can continue working in the same feature branch. If it is independent from the change submitted for review you simply <a href="#CreateFeatureBranch">create a new feature branch</a>.
 
-JohnT: What if the new task is a distinct Jira issue, yet depends on the pending change? How can I create a new feature branch based on the pending one? Or should I do something else?
+ContinueWorkWhileReviewed
+[[TroubleShooting: What if the new task is a distinct Jira issue, yet depends ...| https://github.com/sillsdev/FwDocumentation/wiki/Troubleshooting#wiki-ContinueWorkWhileReviewed]]
 
 ====Updating the change based on review comments====
 
