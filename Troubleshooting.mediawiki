@@ -2,88 +2,35 @@
 
 ===Creating a feature branch===
 
-
 <a name="CreateFeatureBranch1"/>
-If you get a message something like this: "Branches 'develop' and 'origin/develop' have diverged.
+TIP
+JohnT: If you get a message something like this: "Branches 'develop' and 'origin/develop' have diverged.
 And branch 'develop' may be fast-forwarded." you are probably working with an old version of the repo and need to get it again. EberhardB: To get it again, you can call Tools-->Rebase in Git Gui. (AlistairI: To get it again, you may need to do all the following in Git Gui (or possibly a subset): Remote => Fetch from => origin; Branch => Checkout => develop; Merge => Local Merge => select Tracking Branch and origin/develop.)
 
 ===Implement Feature===
 
-Trouble shooting tips for this section of the Workflow Step by Step should be put here.
-
-===DIVIDER===
-
-
 ===Incorporating a finished feature===
 
 <a name="IncorporatingFinishedFeature1"/>
+TIP
 JohnT: Minimally you should make sure you have the latest from origin and that you have rebased your changes on that. This minimizes the chance of having to rebase after your changes are approved in Gerrit. Todo: describe how.
 
 ====Squash commits by rebasing====
 
-<a id="squash"/>Multiple commits will appear as separate entries on the Gerrit page. It’s not uncommon for a feature to be implemented using a series of smaller, self-contained commits, since this helps in tracking down problems (eg with <code>git bisect</code>) and generally understanding the history. However, sometimes it’s more useful to “squash” all the commits into one big commit.
-
-Before attempting this you should do a get from origin and an ordinary rebase to make sure your changes are based on the lastest approved state of things. If you neglect to do this the interactive rebase will show other people's changes and become very confusing. Todo: (a) remind how to do get/rebase; (b) describe how to recover from starting the interactive rebase without this step.
-
-This can be done with the following command before pushing to Gerrit:
-
-Start Git Gui, select Tools-->Interactive Rebase. In the “Interactive Rebase” dialog select <code>Local Branch: develop</code> and press OK:
-
-[[pics/Screenshot-gitguid-rebase.jpg]]
-
-This brings up your favorite editor with the list of the commits. Leave the first commit as “pick” and change all others to “squash” (or “fixup”). Save and close the editor window.
-
-[[pics/Screenshot-gitgui-rebase2.jpg]]
-
-After a few moments the editor opens again and allows you to massage the commit message to your heart’s content. Be sure to leave exactly one Change-Id line in the commit message:
-
-[[pics/Screenshot-gitgui-rebase3.jpg]]
-
-Interactive rebase is a very powerful feature of git, and allows you to make almost any change imaginable in your local branch before pushing to Gerrit or the main repo. This provides the confidence to commit things incrementally and early to your local branch, knowing that you can rearrange and restructure the commits later to provide a more sensible picture of your changes.
-
-'''NOTE:''' after squashing commits you need to re-submit your feature for code review.
-
-Alternatively on the command line:
-
-    (feature/myfeature) $ git rebase -i develop
-
-This brings up an editor with the list of the commits. Leave the first commit as “pick” and change all others to “squash”. After saving you get the commit editor where you can modify the commit message to your heart’s content. Be sure to leave exactly one Change-Id line in the commit message.
-
 ===The review process===
-
-When you are appointed as the reviewer of a project, you should get an email with a link to the Gerrit page. Alternatively you can log in to Gerrit and see a list of all open change sets that are waiting to be reviewed. If you click on one it displays this change set in detail. The second-last block ("File Path...") lists the changes. Hot links offer ways to view the diffs. 
-
-It is possible to compare different versions of a change set. Consider the following scenario: the developer submitted code for review, you did the code review but discovered some things that need to be changed. The developer fixes the code and uploads the changes again. When you look at the new changes now you can compare them to the code in the remote repo or to the previous changes. To do that expand the “Patch History” button at the top of the page and select what you want to compare.
-
-[[pics/gerrit-2.png]]
-
-It is possible to ignore whitespace when showing the differences by choosing “Ignore Whitespace: All” and unchecking “Intraline Difference”. Unfortunately, there is currently a [[bug|http://code.google.com/p/gerrit/issues/detail?id=892]] that doesn’t allow one to ignore whitespace while showing intraline differences.
-
-[[pics/gerrit-1.png]]
-
-You can press the question mark key (<code>?</code>) to see a description of available keyboard shortcuts you can use for your current location in Gerrit. These can speed navigating through files and differences.
-
-You can add in-line comments by double clicking a line, or by clicking a line number in one of the diff windows. The Save button below the comment editing box allows you to save the comment as a draft (visible only to you). To make the comments publicly visible, press the Review button on the details page. Other reviewers and the author will then be able to see your comments on the code in context. This is usually a good way to comment on particular issues. (Note that your comments are drafts until you publish them. This is done as part of the process of finalizing a review, as described below. If you want to publish comments without expressing a definite opinion on the change as a whole, the Review screen offers an option to just "Publish comments".)
-
-To finish a code review press the Review button on the left just above the change list. The bottom block in the page that appears allows you to express your opinion of whether this change should proceed (+2), be further reviewed (+1 or 0), or be rejected (at least until problems are fixed) (-1/-2). You should also write an overall comment if appropriate giving your reasons. Then press the “Publish” or “Publish and Submit” (might not be visible, depending on permissions) button. By pressing the “Publish and Submit” button the changeset gets merged into the remote repo. Pressing “Publish” marks the changeset as reviewed but someone else needs to submit it to the remote repo later. You’ll get an error message if the submit fails, e.g. because the patches can’t be merged into the remote repo because of conflicting changes. In this case the developer needs to do the merge locally and re-submit the changes for code review.
-
-[[pics/gerrit-3.png]]
-
-Submit is only possible if the change set has a +2 for code review and a +1 in the Verified column.
-
-When you do a code review you would give a +2 if you’re satisfied with the changes and you want them to be submitted as is (Note that giving a +2 doesn’t automatically submit, it only marks it as being ready for submit). You would give a +1 if the changes look good to you but you’re not so familiar with that area of the code and would like someone else to have a look at these changes.
-
-You’d give a -1 if you found some small problems that you’d like to have changed but it would be OK if someone else decides that they’re good as is. A -2 says that this patch set has major problems and can/should not be checked in without some modifications.
-
-Note that it is possible to add a comment to the change set without giving any points in the code review column. It’s possible for the developer and the reviewer(s) to have a back-and-forth discussion in this way before the review result is determined. The advantage of doing it in Gerrit rather than purely by email is that the discussion is preserved for future reference and is visible by others.
-
-The Verified and Verified-Linux columns get filled in automatically by Jenkins. However, you can override this, e.g. when the Jenkins build failed because of an intermittent problem that has nothing to do with your patch set. By setting the Verified column you testify that the patch set builds correctly.
-
-Any disagreement between the reviewer and author can be discussed in the comments on the change.
 
 ====Working on something else while the change gets reviewed====
 
-After you uploaded the change for review you can work on another task. If it depends on the change submitted for review you can continue working in the same feature branch. If it is independent from the change submitted for review you simply <a href="#CreateFeatureBranch">create a new feature branch</a>.
+====Working on something else while the change gets reviewed====
+
+<a name="ContinueWorkWhileReviewed"/>
+TIP
+JohnT: What if the new task is a distinct Jira issue, yet depends on the pending change? How can I create a new feature branch based on the pending one? Or should I do something else?
+
+===DIVIDER===
+
+
+====Working on something else while the change gets reviewed====
 
 JohnT: What if the new task is a distinct Jira issue, yet depends on the pending change? How can I create a new feature branch based on the pending one? Or should I do something else?
 
