@@ -89,7 +89,7 @@ This might ask if you want to continue because it doesn't recognize Gerrit's pub
 
 # 5. Getting the git repos <a id="clone"/>
 
-Important: before starting this step you MUST register your SSH key and obtain permission to be part of the project as described above.
+**Important:** before starting this step you MUST register your SSH key and obtain permission to be part of the project as described above.
 
 Start by cloning the `fwmeta.git` repo and running the `initrepo` script. On Windows, open a Git Bash window. Then run the following commands. It is assumed that you will install the FieldWorks source code in subdirectories of `c:\fwrepo`. If you want to put it somewhere else or if you're running Linux you will have to adjust the commands accordingly:
 
