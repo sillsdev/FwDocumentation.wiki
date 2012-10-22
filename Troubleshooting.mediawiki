@@ -29,7 +29,7 @@ RickM: these are the steps...
 
 JohnT: What if the new task is a distinct Jira issue, yet depends on the pending change? How can I create a new feature branch based on the pending one? Or should I do something else?
 
-EberhardB: When you create the feature branch you can add another parameter what the feature is based upon. So if you previously worked on ABC-123 and your new feature ABC-244 depends on your changes for ABC-123 you'd enter the following in the feature start dialog: ABC-244 feature/ABC-123. Note that rebasing the new feature gets a little trickier, especially if you make changes to ABC-123 and resubmit that for review again.
+EberhardB: When you create the feature branch you can add another parameter what the feature is based upon. So if you previously worked on ABC-123 and your new feature ABC-244 depends on your changes for ABC-123 you'd enter the following in the feature start dialog: <code>ABC-244 feature/ABC-123</code>. Note that rebasing the new feature gets a little trickier, especially if you make changes to ABC-123 and resubmit that for review again.
 
 ====Updating the change based on review comments====
 
