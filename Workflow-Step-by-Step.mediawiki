@@ -54,7 +54,7 @@ Before attempting this you should do a get from origin and an ordinary rebase to
 
 This can be done with the following command before pushing to Gerrit:
 
-Start Git Gui, select Tools-->Interactive Rebase. In the “Interactive Rebase” dialog select <code>Local Branch: develop</code> and press OK:
+Start Git Gui, select Tools-->Rebase-->Interactive. In the “Interactive Rebase” dialog select <code>Local Branch: develop</code> and press OK:
 
 [[pics/Screenshot-gitguid-rebase.jpg]]
 
@@ -122,7 +122,7 @@ If the reviewer added comments to your change that requires some modifications, 
 
 Jenkins verifies that the changes build and the tests pass. When the review is complete, click the button in Gerrit to submit the changes to <code>develop</code> in the main repo. Submitting is only possible if building the changes succeeded and code was approved by the reviewer. 
 
-'''Note:''' Gerrit might say "Please rebase the change locally and upload again for review." This may be because there is a conflict it cannot resolve automatically. In Git Gui, select Tools => Rebase. That will then highlight any conflict. If there is a conflict, you can resolve it in various ways; and if you right-click on the conflicting text the context menu should help. When you have resolved the conflict, in Git Gui select Tools => Interactive Rebase (Continue). Finally, you will have to resubmit your feature for code review again, even if there was no conflict.
+'''Note:''' Gerrit might say "Please rebase the change locally and upload again for review." This may be because there is a conflict it cannot resolve automatically. In Git Gui, select Tools-->Rebase-->Update. That will then highlight any conflict. If there is a conflict, you can resolve it in various ways; and if you right-click on the conflicting text the context menu should help. When you have resolved the conflict, in Git Gui select Tools-->Rebase-->Continue. Finally, you will have to resubmit your feature for code review again, even if there was no conflict.
 
 Once the feature has been merged successfully into <code>develop</code>, you can finish the feature branch. This merges <code>feature/myfeature</code> into <code>develop</code>, deletes the <code>feature/myfeature</code> branch and syncs with the remote repo.
 
@@ -134,7 +134,7 @@ Alternatively on the command line:
 
 '''Questions:'''
 
-''1. Is there a Command Line equivalent to the Gui Tools => Rebase?''
+''1. Is there a Command Line equivalent to the Gui Tools-->Rebase-->Update?''
 
     (feature/myfeature) $ git fetch origin develop && git rebase origin/develop
 
@@ -142,7 +142,7 @@ Or you can make use of the alias which does a little bit more and is what gets c
 
     (feature/myfeature) $ git pullrebase
 
-''2. Is there a benefit to using the Gui Tools => Rebase (and Continue) over trying the Gerrit Rebase button?''
+''2. Is there a benefit to using the Gui Tools-->Rebase-->Update (and Continue) over trying the Gerrit Rebase button?''
 
 No. Using the Gerrit Rebase button usually is easier, but it won't work if there are conflicts. In that case you'll have to do the rebase locally.
 
