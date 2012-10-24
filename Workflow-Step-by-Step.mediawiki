@@ -62,7 +62,7 @@ This brings up your favorite editor with the list of the commits. Leave the firs
 
 [[pics/Screenshot-gitgui-rebase2.jpg]]
 
-After a few moments the editor opens again and allows you to massage the commit message to your heart’s content. Be sure to leave exactly one Change-Id line in the commit message:
+After a few moments the editor opens again and allows you to massage the commit message to your heart’s content. Be sure to leave exactly one Change-Id line in the commit message (AlistairI: does it matter which one?):
 
 [[pics/Screenshot-gitgui-rebase3.jpg]]
 
