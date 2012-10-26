@@ -1,0 +1,15 @@
+## Using the Gerrit Sandbox
+
+It is possible to upload changes to a personal sandbox on Gerrit. This way a change can be shared between machines and developers before it is ready for code review.
+
+To upload a change to the personal sandbox:
+
+    $ git push origin HEAD:refs/sandbox/mygerritusername/branchname
+
+To list available sandboxes for user mygerritusername:
+
+    $ git ls-remote origin 'refs/sandbox/mygerritusername/*'
+
+To delete a branch in the personal sandbox:
+
+    $ git push origin :refs/sandbox/mygerritusername/branchname
