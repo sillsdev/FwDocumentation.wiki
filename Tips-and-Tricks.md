@@ -6,9 +6,9 @@ To upload a change to the personal sandbox:
 
     $ git push origin HEAD:refs/sandbox/mygerritusername/branchname
 
-To list available sandboxes for user _mygerritusername_:
+To list available sandboxes in _project_ for user _mygerritusername_:
 
-    $ git ls-remote origin 'refs/sandbox/mygerritusername/*'
+    $ git ls-remote git://gerrit.lsdev.sil.org/project.git 'refs/sandbox/mygerritusername/*'
 
 To delete a branch in the personal sandbox:
 
