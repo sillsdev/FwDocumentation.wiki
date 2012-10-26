@@ -13,3 +13,11 @@ To list available sandboxes in _project_ for user _mygerritusername_:
 To delete a branch in the personal sandbox:
 
     $ git push origin :refs/sandbox/mygerritusername/branchname
+
+To fetch a _branch_ from the personal sandbox of user _mygerritusername_ in _project_:
+
+    $ git fetch git://gerrit.lsdev.sil.org/project.git refs/sandbox/mygerritusername/branch && git checkout FETCH_HEAD
+
+If you want to create a local _branch_ from the fetched sandbox:
+
+    $ git checkout -b branch FETCH_HEAD
