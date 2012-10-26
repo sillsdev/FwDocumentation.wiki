@@ -6,7 +6,7 @@ To upload a change to the personal sandbox:
 
     $ git push origin HEAD:refs/sandbox/mygerritusername/branchname
 
-To list available sandboxes for user mygerritusername:
+To list available sandboxes for user _mygerritusername_:
 
     $ git ls-remote origin 'refs/sandbox/mygerritusername/*'
 
