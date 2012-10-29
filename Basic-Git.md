@@ -8,8 +8,7 @@
 * [Bypass Code Review](#bypass)
 
 ## Resources on the Web<a id="gitWeb"/>
-http://progit.org
-http://git-scm.com/book
+[ProGit book  http://git-scm.com/book](http://git-scm.com/book)
 
 ## Looking at history<a id="gitlog"/>
 
