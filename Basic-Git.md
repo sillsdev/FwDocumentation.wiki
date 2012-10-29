@@ -1,3 +1,4 @@
+* [Resources on the Web](#gitWeb)
 * [Looking at history](#gitlog)
 * [Switching Branches](#gitbranch)
 * [Looking at local changes](#gitdiff)
@@ -5,6 +6,10 @@
 * [Dealing with Merge Conflicts](#conflicts)
 * [Getting the Latest Changes From the Main Repo](#pullrebase)
 * [Bypass Code Review](#bypass)
+
+## Resources on the Web<a id="gitWeb"/>
+http://progit.org
+http://git-scm.com/book
 
 ## Looking at history<a id="gitlog"/>
 
