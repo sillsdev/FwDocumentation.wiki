@@ -128,6 +128,8 @@ Once the feature has been merged successfully into <code>develop</code>, you can
 
 Open Git Gui. If necessary switch to the feature branch (Branch-->Checkout), then select Tools-->Feature-->Finish.
 
+'''Note:''' Git Gui might say something like "Error - feature not merged", and then leave you on the develop branch. This can be fixed by selecting (while on the develop branch) Tools => 4_Rebase => Update. Once that completes you can retry Tools-->Feature-->Finish and it should work.
+
 Alternatively on the command line:
 
     (feature/myfeature) $ git featfin myfeature
