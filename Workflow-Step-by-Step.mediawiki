@@ -62,7 +62,7 @@ This brings up your favorite editor with the list of the commits. Leave the firs
 
 [[pics/Screenshot-gitgui-rebase2.jpg]]
 
-After a few moments the editor opens again and allows you to massage the commit message to your heart’s content. Be sure to leave exactly one Change-Id line in the commit message (AlistairI: does it matter which one?):
+After a few moments the editor opens again and allows you to massage the commit message to your heart’s content. Be sure to leave exactly one Change-Id line in the commit message (AlistairI: does it matter which one? MarkS replies: It doesn't matter if you haven't sent your commits to gerrit yet. But it DOES matter if you have already sent your commits to gerrit, because gerrit needs to know which change to update with a new commit. So if you have commits A, B, and C, and you interactively rebase here and there and now have commits D and E, you will want to preserve whatever Change-Id for commits D and E that would make sense as sensible revisions from what gerrit knew about of commits A, B, and C. So maybe D will have the Change-Id of commit A, and E will have the Change-Id of commit B or C, for example.):
 
 [[pics/Screenshot-gitgui-rebase3.jpg]]
 
