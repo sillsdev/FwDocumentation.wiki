@@ -78,7 +78,7 @@ This brings up an editor with the list of the commits. Leave the first commit as
 
 ===The review process===
 
-When you are appointed as the reviewer of a project, you should get an email with a link to the Gerrit page. Alternatively you can log in to [Gerrit code review server](https://gerrit.lsdev.sil.org).
+When you are appointed as the reviewer of a project, you should get an email with a link to the Gerrit page. Alternatively you can log in to the [[Gerrit code review server|https://gerrit.lsdev.sil.org]].
 and see a list of all open change sets that are waiting to be reviewed. If you click on one it displays this change set in detail. The second-last block ("File Path...") lists the changes. Hot links offer ways to view the diffs. 
 
 It is possible to compare different versions of a change set. Consider the following scenario: the developer submitted code for review, you did the code review but discovered some things that need to be changed. The developer fixes the code and uploads the changes again. When you look at the new changes now you can compare them to the code in the remote repo or to the previous changes. To do that expand the “Patch History” button at the top of the page and select what you want to compare.
