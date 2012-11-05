@@ -21,3 +21,11 @@ To fetch a _branch_ from the personal sandbox of user _mygerritusername_ in _pro
 If you want to create a local _branch_ from the fetched sandbox:
 
     $ git checkout -b branch FETCH_HEAD
+
+## Getting the older history
+
+The `fwmeta` repo contains a script `gethistory` which allows to get the older history of the repos (contained in the *-antique.git repos). The script asks for the names of the repos and branches for which it should get the older history and then downloads the commits from Gerrit and ties them into the current history. Afterwards a `git log` shows the history back to the beginning.
+
+Since downloading from Gerrit is pretty slow, `gethistory` can take an additional parameter `--alternate-url` that allows to specify the location of local copies of the `*-antique.git` repos. Those can be on the local hard drive, a shared network drive, or on a CD/DVD. However, the script expects to find a complete repo, i.e. a FieldWorks.git repo that had the gethistory script run before isn't sufficient, instead it expects to find the FieldWorks-antique.git repo.
+
+If you call `gethistory` with parameter `--help` it'll show the possible parameters and an example.
