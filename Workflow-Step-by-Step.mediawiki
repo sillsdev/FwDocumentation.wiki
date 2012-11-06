@@ -175,4 +175,5 @@ Alternatively on the command line:
 
     $ git flow feature track myfeature
 
-Further instructions about releases, hotfixes, and support branches can be found on the [[Release-Workflow-Steps|releases workflow page]]
+==Working on releases, hotfixes and support branches==
+Further instructions about releases, hotfixes, and support branches can be found on the [[Release-Workflow-Steps|releases workflow page]].
