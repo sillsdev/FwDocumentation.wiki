@@ -31,7 +31,7 @@ Alternatively on the command line:
 
     $ git flow release track 1.1
 
-==Fixing Bugs in Release Branch==
+===Fixing Bugs in Release Branch===
 
 Then work on any necessary bug fixes in the release branch. When your changes are ready for code review push them to Gerrit. (If you get an error message “remote rejected” then probably the release branch hasn’t been created in Gerrit.)
 
