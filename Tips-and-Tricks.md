@@ -22,6 +22,8 @@ If you want to create a local _branch_ from the fetched sandbox:
 
     $ git checkout -b branch FETCH_HEAD
 
+**NOTE:** You can fetch sandboxes from other users, but you can push only to your own sandbox!
+
 ## Getting the older history
 
 The `fwmeta` repo contains a script `gethistory` which allows to get the older history of the repos (contained in the *-antique.git repos). The script asks for the names of the repos and branches for which it should get the older history and then downloads the commits from Gerrit and ties them into the current history. Afterwards a `git log` shows the history back to the beginning.
