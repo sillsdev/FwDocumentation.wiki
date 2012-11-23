@@ -3,11 +3,11 @@ The basic process to build the entire FieldWorks system (everything a developer 
 
 cd to the Build directory (under your root ww directory).
 
-**build /t:remakefw**
+    build /t:remakefw
 
 If you don't want to discard everything and start from scratch, you can use
 
-**build /t:mkall**
+    build /t:mkall
 
 to build everything that needs it, based on dependencies.
 
@@ -26,19 +26,23 @@ I've found it quite helpful to redirect the output of the build to a file (>foo.
 ## Build parts  
 It is also possible to build just one or two projects (and their dependencies; we haven't found the equivalent of "-nodep" in MSBuild yet).
 
-**build /t:xworkstests /property:action=test /v:m**  
+    build /t:xworkstests /property:action=test /v:m
+
 to build just the xWorksTests project and its dependencies and run the tests at *minimal* verbosity.
 
 Then you'll probably want an NUnitReport to see how the tests went, since the test results are scattered through the build output. NUnitReport defaults to *minimal* verbosity.
 
-**nunitreport /a**  
+    nunitreport /a
+
 will grab all the available nUnit output files and run the report, or alternatively you can do:
 
-**nunitreport {testproject}**  
+    nunitreport {testproject}
+
 in order to run a report just on one project's tests (e.g. **nunitreport discoursetests**), or:
 
-**nunitreport {testproject} /v:n**  
-**nunitreport {testproject} /v:d**  
+    nunitreport {testproject} /v:n
+    nunitreport {testproject} /v:d
+
 for *normal* and *detailed* verbosity.
 
 ## Building on Linux
