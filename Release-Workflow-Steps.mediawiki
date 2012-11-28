@@ -1,3 +1,5 @@
+If you're not working on a release-related branch you might rather want to look at the [[Workflow-Step-by-Step|workflow step by step]] page.
+
 ==Creating a Release Branch===
 When it’s time to prepare a new release we create a new release branch. This creates a new branch <code>release/1.1</code>.
 
