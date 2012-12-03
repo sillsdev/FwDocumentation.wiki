@@ -12,6 +12,7 @@
 * [Workflow Step by Step](https://github.com/sillsdev/FwDocumentation/wiki/Workflow-Step-by-Step)
 * [Basic Git](https://github.com/sillsdev/FwDocumentation/wiki/Basic-Git)
 * [Troubleshooting](https://github.com/sillsdev/FwDocumentation/wiki/Troubleshooting)
+* [What to look for in Code Reviews](https://github.com/sillsdev/FwDocumentation/wiki/Code-Reviews)
 
 # Other
 * [Rebase vs Merge for submitting features](https://github.com/sillsdev/FwDocumentation/wiki/Rebase-vs-Merge-for-submitting-features)
