@@ -4,18 +4,18 @@
 
 * Push the new repo to gerrit: 
 
-    git push ssh://_gerritusername_@gerrit.lsdev.sil.org:59418/_newproject_.git refs/heads/master:refs/heads/master
-    git push ssh://_gerritusername_@gerrit.lsdev.sil.org:59418/_newproject_.git refs/heads/develop:refs/heads/develop
+        git push ssh://gerritusername@gerrit.lsdev.sil.org:59418/newproject.git refs/heads/master:refs/heads/master
+        git push ssh://gerritusername@gerrit.lsdev.sil.org:59418/newproject.git refs/heads/develop:refs/heads/develop
 
-* Add the new repo to the definitions for the `initrepo` script: `fwmeta/repodefs.config`. If the repo isn't mirrored on github you have to add the URL where the project can be fetched (`git://gerrit.lsdev.sil.org/_newproject_`).
+* Add the new repo to the definitions for the initrepo script to `fwmeta/repodefs.config`. If the repo isn't mirrored on github you have to add the URL where the project can be fetched (`git://gerrit.lsdev.sil.org/newproject`).
 
 * test the initrepo script with the new definitions:
 
-     cd /c/fwrepo/
-     fwmeta/initrepo --modify
+         cd /c/fwrepo/
+         fwmeta/initrepo --modify
 
-   and then specify the new repo along with the other repos you had before.
+    and then specify the new repo along with the other repos you had before.
 
-* commit the change to repodefs.config and upload for review.
+* commit the change to `repodefs.config` and upload for review.
 
 * If applicable set up two Jenkins build jobs for the changes submitted to the repo as well as the changes uploaded for review.
