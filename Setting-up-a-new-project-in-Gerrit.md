@@ -2,7 +2,9 @@
 
     **NOTE:** Mirroring to github is recommended since that gives much better performance and also doesn't clog the bandwidth of the Gerrit server.
 
-* In the Gerrit UI set the Project Options for the newly created project: Fast Forward Only, and activate the "Require Change-Id" checkbox.
+* In the Gerrit UI set the Project Options for the newly created project: Fast Forward Only, and activate the "Require Change-Id" checkbox. Enter a project description.
+
+* Don't forget to change the `All-FieldWorks-Projects(-Mirrored)` back to `hidden` if you changed it before.
 
 * Create the new repo locally on your machine. Create at least a `master` and a `develop` branch.
 
