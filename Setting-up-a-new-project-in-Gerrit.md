@@ -1,6 +1,8 @@
-* Create a new project in Gerrit (in Gerrit UI: Projects->Create New Project). Inherit from `All-FieldWorks-Projects-Mirrored` if you want the repo to appear on github, otherwise from `All-FieldWorks-Projects`. 
+* Create a new project in Gerrit (in Gerrit UI: Projects->Create New Project). Inherit from `All-FieldWorks-Projects-Mirrored` if you want the repo to appear on github, otherwise from `All-FieldWorks-Projects` (You might have to temporarily change the `All-FieldWorks-Projects(-Mirrored)` and set it to `read-only` instead of `hidden`).  
 
     **NOTE:** Mirroring to github is recommended since that gives much better performance and also doesn't clog the bandwidth of the Gerrit server.
+
+* In the Gerrit UI set the Project Options for the newly created project: Fast Forward Only, and activate the "Require Change-Id" checkbox.
 
 * Create the new repo locally on your machine. Create at least a `master` and a `develop` branch.
 
