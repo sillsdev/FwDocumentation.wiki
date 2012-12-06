@@ -55,7 +55,7 @@ On the dialog "Configuring the line ending conversions" select **"Checkout Windo
 
 #### Set Git Bash options
 
-The first time you start Git Bash, you will want to enable paste. Click the icon in the upper-left corner of the window and choose Properties. In the Options tab, make sure the checkbox on the right side labeled QuickEdit mode is checked. Then when you are using Gerrit and you use the little clipboard icon to copy a git command to the Windows clipboard, you can enter it in Git Bash by right-clicking in the window.
+The first time you start Git Bash, you will want to enable paste. Click the icon in the upper-left corner of the window and choose Properties. In the Options tab, make sure the Edit Options checkbox on the right side labeled _QuickEdit Mode_ is checked. Then when you are using Gerrit and you use the little clipboard icon to copy a git command to the Windows clipboard, you can enter it in Git Bash by right-clicking in the window.
 
 ### Installation of git-flow
 
