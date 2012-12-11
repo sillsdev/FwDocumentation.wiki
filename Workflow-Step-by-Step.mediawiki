@@ -56,7 +56,7 @@ The actual squashing can then be done with the following command (before pushing
 
 Start Git Gui, select Tools => Rebase => Interactive. In the “Interactive Rebase” dialog select <code>Tracking Branch: origin/develop</code> and press OK:
 
-[[pics/Screenshot-gitguid-rebase.jpg]]
+[[pics/Screenshot-gitgui-rebase.jpg]]
 
 This brings up your favorite editor with the list of the commits. Leave the first commit as “pick” and change all others to “squash” (or “fixup”). Save and close the editor window.
 
