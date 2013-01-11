@@ -9,6 +9,20 @@ And branch 'develop' may be fast-forwarded." you are probably working with an ol
 
 Another way to get this message is if you are still on another feature branch. After submitting a feature you should check out the main develop branch (Git gui: Branch/Checkout).
 
+===When you committed some changes to the wrong feature===
+
+It's very easy to forget to make a new feature branch for a new problem. If you realize you made some changes before committing them, I think you can stash them, then make the proper new feature and unstash them. (Someone please describe this.) If you realize it after you commit, but before submitting, you can do this:
+
+- make the new feature branch (and check it out...in git gui Tools/Feature/Start automatically does this).
+- in git bash: git cherry-pick feature/oldBranch  (where oldbranch is the one where you accidentally made the change)
+- check out the old branch.
+- in git bash: git reset --hard HEAD^
+(or: in gitk right click on the previous commit and select "Reset  feature/oldbranch to here", then in the "Confirm reset" dialog choose "Hard")
+
+This assumes there's only one unwanted commit on the wrong branch. I'm not sure how to modify if for more than one...if you figure it out please update this!
+
+If you submitted it for code review on the wrong branch...any ideas? Maybe you can abandon the change on Gerrit and then use the process above? Haven't had to try this yet...
+
 ===Implement Feature===
 
 ===Incorporating a finished feature===
