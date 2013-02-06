@@ -21,7 +21,9 @@ There are several additional command line arguments that may be helpful:
 
 **/ds** is interesting to use with /m. It gives a detailed summary of how the different cores were applied to the build task. We can potentially use this to find bottlenecks and optimize the process to be able to use more cores more of the time. Instructions on interpreting it are at [here](http://blogs.msdn.com/b/msbuild/archive/2010/03/05/msbuild-4-detailed-build-summary.aspx). Gotcha: /v:m totally suppresses the output of /ds.
 
-I've found it quite helpful to redirect the output of the build to a file (>foo.txt). Especially without /v:m, the output is so verbose it can exceed the 9999 line limit of a dos box. Unfortunately you then can't see the progress. There's probably some version of redirection that puts it in both places...if you know please update this.
+I've found it quite helpful to redirect the output of the build to a file (>foo.txt). Especially without /v:m, the output is so verbose it can exceed the 9999 line limit of a dos box. Unfortunately you then can't see the progress. To see the progress you can pipe the output to tee (there's also a [Windows implementation](http://code.google.com/p/wintee/) of a similar tool):
+
+    build /t:remakefw /p:action=test | tee foo.txt
 
 ## Release builds
 
