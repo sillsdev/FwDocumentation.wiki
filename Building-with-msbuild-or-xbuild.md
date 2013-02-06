@@ -23,6 +23,14 @@ There are several additional command line arguments that may be helpful:
 
 I've found it quite helpful to redirect the output of the build to a file (>foo.txt). Especially without /v:m, the output is so verbose it can exceed the 9999 line limit of a dos box. Unfortunately you then can't see the progress. There's probably some version of redirection that puts it in both places...if you know please update this.
 
+## Release builds
+
+To do a release build, add `/property:config=release` to the command line.
+
+**NOTE:** On Linux be careful when you combine the properties into a single argument because the semicolon is interpreted as the start of a new command. You probably would have to use quotes around the argument. It's easier to set the properties using multiple arguments:
+
+    build /t:remakefw /p:action=test /p:config=release
+
 ## Build parts  
 It is also possible to build just one or two projects (and their dependencies; we haven't found the equivalent of "-nodep" in MSBuild yet).
 
