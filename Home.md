@@ -20,6 +20,7 @@
 * [Setting up a new project](https://github.com/sillsdev/FwDocumentation/wiki/Setting-up-a-new-project)
 * [Tips and Tricks](https://github.com/sillsdev/FwDocumentation/wiki/Tips-and-Tricks)
 * [[Gendarme]]
+* Dealing with [[Dispose]] issues
 
 # Administration
 * [Adding a new repo](https://github.com/sillsdev/FwDocumentation/wiki/Setting-up-a-new-project-in-Gerrit)
