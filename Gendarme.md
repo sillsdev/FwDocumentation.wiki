@@ -1,4 +1,4 @@
-== What is Gendarme ==
+== What is Gendarme
 
 '''Gendarme''' [http://www.mono-project.com/Gendarme] is part of the Mono project but also runs on Microsoft's .NET code. It's a "extensible rule-based tool to find problems in .NET applications and libraries." It analyses the compiled (binary) code, therefore it is possible that it will produce different results on Windows (.NET) than on Linux (Mono).
 
