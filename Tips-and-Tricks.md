@@ -31,3 +31,9 @@ The `fwmeta` repo contains a script `gethistory` which allows to get the older h
 Since downloading from Gerrit is pretty slow, `gethistory` can take an additional parameter `--alternate-url` that allows to specify the location of local copies of the `*-antique.git` repos. Those can be on the local hard drive, a shared network drive, or on a CD/DVD. However, the script expects to find a complete repo, i.e. a FieldWorks.git repo that had the gethistory script run before isn't sufficient, instead it expects to find the FieldWorks-antique.git repo.
 
 If you call `gethistory` with parameter `--help` it'll show the possible parameters and an example.
+
+## Autosubmit changes
+
+When a change is ready to be submitted often times you have to rebase the change and then wait some more time until Jenkins built with the rebased change. Depending on how many people try to submit another change might have been submitted in the meantime, requiring another rebase.
+
+You can add _"autosubmit"_ as reviewer in Gerrit. This causes the change to be rebased and submitted automatically when it's reviewed and verified. If the rebase fails because of conflicts the change author gets an email.
