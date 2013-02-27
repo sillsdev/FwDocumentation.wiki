@@ -44,7 +44,7 @@ public string SomeMethod(EncodingInfo info)
 }
 </pre>
 
-The advantage of putting it in the source code is that it puts it close to the problem location. The justification comment servers as documentation.
+The advantage of putting it in the source code is that it puts it close to the problem location. The justification comment serves as documentation.
 
 ### 2. Gendarme exceptions in an external file
 
