@@ -39,7 +39,7 @@ to
 In here change the version number for example from 7000028 to 7000029 (at the top of the file)
 Don't forget to do this. You will regret it!
 
-###`C:\FwRepo\fw\Src\FDO\DomainServices\DataMigration\IDataMigrationManager.cs(167)`
+###`C:\FwRepo\fw\Src\FDO\DomainServices\DataMigration\FdoDataMigrationManager.cs(167)`
 
 In here just make an addition like the following:
 
