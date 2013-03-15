@@ -5,7 +5,7 @@
 * [Getting Started with FieldWorks Development](https://github.com/sillsdev/FwDocumentation/wiki/Getting-Started-with-FieldWorks-Development)
 * [Setup Visual Studio for FieldWorks Development on Windows](https://github.com/sillsdev/FwDocumentation/wiki/Setup-Visual-Studio-for-FieldWorks-Development-on-Windows)
 * [Coding Standards] (https://github.com/sillsdev/FwDocumentation/wiki/Coding-Standard)
-* [The Care and Feeding of Data Migrations] (https://github.com/sillsdev/FwDocumentation/wiki/DataMigrations)
+* [The Care and Feeding of Data Migrations] (https://github.com/sillsdev/FwDocumentation/wiki/Data-Migrations)
 
 # Workflow with Git/Gerrit/Jenkins
 * [Workflow Overview](https://github.com/sillsdev/FwDocumentation/wiki/Workflow-Overview)
