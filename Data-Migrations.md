@@ -8,7 +8,7 @@ Or, *Data Migrations*, the care and feeding of
 `xsi:noNamespaceSchemaLocation="MasterFieldWorksModel.xsd">`
 
 ###b) Add a change history comment near the top
-   The comment should contain information, such as the date of the change, the same model version number as above, and a short description of what is changed in the model.
+   RBR: The comment should contain information, such as the date of the change, the same model version number as above, and a short description of what is changed in the model.
 
 ###c) If the model has changed (and not just data) then make an additional change to this file to add to the model or change it:
   e.g. `<basic num="42" id="ExtLinkRootDir" sig="Unicode">`
@@ -40,7 +40,7 @@ to
 In here change the version number for example from 7000028 to 7000029 (at the top of the file)
 Don't forget to do this. You will regret it!
 
-RBR: I'm not sure only changing only the version number is adequate, or particularly dangerous to not do it. My practice was to simply fire up Flex in VS and put a breakpoint in a strategic location in the xml startup code. Then, create a new Lang Proj, but only let the code run to the point right after the DM was done, but before anything was done. Then, I would see that the fwdata file was saved with any model changes done and the version number updated. I would then stop the debugging session, before anything else was added to the new lang proj file.
+RBR: I'm not sure only changing only the version number is adequate, or is particularly dangerous to not do it. My practice was to simply fire up Flex in VS and put a breakpoint in a strategic location in the xml startup code. Then, create a new Lang Proj, but only let the code run to the point right after the DM was done, but before anything was done. Then, I would see that the fwdata file was saved with any model changes done and the version number updated. I would then stop the debugging session, before anything else was added to the new lang proj file.
 
 ###`C:\FwRepo\fw\Src\FDO\DomainServices\DataMigration\FdoDataMigrationManager.cs(>115)`
 
