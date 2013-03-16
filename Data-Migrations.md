@@ -7,7 +7,8 @@ Or, *Data Migrations*, the care and feeding of
    `<EntireModel xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="7000029"`
 `xsi:noNamespaceSchemaLocation="MasterFieldWorksModel.xsd">`
 
-###b) Add a comment near the top
+###b) Add a change history comment near the top
+   The comment should contain information, such as the date of the change, the same model version number as above, and a short description of what is changed in the model.
 
 ###c) If the model has changed (and not just data) then make an additional change to this file to add to the model or change it:
   e.g. `<basic num="42" id="ExtLinkRootDir" sig="Unicode">`
@@ -21,7 +22,7 @@ C:\FwRepo\fw\Src\FDO\FDOGenerate\HandGenerated.xml
 so the change was needed there also.
 (What sort of special cases? Really?)
 
-##3. Make whatever other changes to the code are required by the model change.
+##3. Make whatever other changes to the code are required by the model change, where not part of the generated code.
 e.g. `LangProjectTags.kflidExtLinkRootDir`
 
 to
@@ -39,11 +40,15 @@ to
 In here change the version number for example from 7000028 to 7000029 (at the top of the file)
 Don't forget to do this. You will regret it!
 
+RBR: I'm not sure only changing only the version number is adequate, or particularly dangerous to not do it. My practice was to simply fire up Flex in VS and put a breakpoint in a strategic location in the xml startup code. Then, create a new Lang Proj, but only let the code run to the point right after the DM was done, but before anything was done. Then, I would see that the fwdata file was saved with any model changes done and the version number updated. I would then stop the debugging session, before anything else was added to the new lang proj file.
+
 ###`C:\FwRepo\fw\Src\FDO\DomainServices\DataMigration\FdoDataMigrationManager.cs(>115)`
 
 In here just make an addition like the following:
 
 `m_individualMigrations.Add(7000065, new DataMigration7000065());`
+
+RBR: Some DMs are 'do-nothing' deals that serve some purpose other than doing an actual migration of the data. Those share a common instance of a special implementation of that DM interface, that only increments the number by one.
 
 ###Once the migration is ready to check in
  
@@ -69,12 +74,16 @@ This is a stripped down version of a project which contains the pertinent object
 used to test that the migration is working correctly.
 Look at other test data to see what might be required for your test.
 
+RBR: There is no need to use a maximal projection of the all the properties for a given class in these test data files. They dont; need to be loaded to create real FDO objects, since they really only need the minimum amount of data in the to make the tests pass. Leave out all other elements and attributes. Some bits of xml that are not germane to the test may be required in order to be loaded into the DTO repository.
+
 ###b) `C:\FwRepo\fw\Src\FDO\FDOTests\DataMigrationTests\DataMigration7000029Tests.cs`
 This is the test which demonstrates that the project in `DataMigration7000029Tests.xml` actually migrates correctly.
 
 ###c) `C:\FwRepo\fw\Src\FDO\DomainServices\DataMigration\DataMigration7000029.cs`
 This is the code that actually does the migration.
 Look at other migrations for examples of how things are done.
+
+RBR: The first step in all of the DM code files is to check the then current version number. Such code must never be applied to the data out of order, so 'choke' if the number is not 1 less than the current DM class is prepared to deal with. The second step is to do the actual DM. The last step must be to increment the current model number, so the next DM code will be able to do its work.
 
 ##6. Tips for writing the actual Migration Code
 
