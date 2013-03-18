@@ -1,4 +1,7 @@
 Or, *Data Migrations*, the care and feeding of
+##0. Every DM in FW *must have* a similar one in FLEx Bridge
+
+(Read *must have* as: It is imperative that there be)
 
 ##1. In `C:\FwRepo\fw\Src\FDO\MasterFieldWorksModel.xml`
 
