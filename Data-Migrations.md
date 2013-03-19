@@ -1,5 +1,5 @@
 Or, *Data Migrations*, the care and feeding of
-##0. Every DM in FW *must have* a similar one in FLEx Bridge
+##0. Every DM in FW *must have* a corresponding metadata cache migration in FLEx Bridge
 
 Read *must have* as: "it is imperative that there be", or you won't like yourself, when you try FB the next time. If in doubt on how to do that in FB, check with RandyR.
 
