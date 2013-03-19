@@ -1,7 +1,15 @@
 Or, *Data Migrations*, the care and feeding of
-##0. Every DM in FW *must have* a corresponding metadata cache migration in FLEx Bridge
+##0. For every Every DM in FW
 
-Read *must have* as: "it is imperative that there be", or you won't like yourself, when you try FB the next time. If in doubt on how to do that in FB, check with RandyR.
+###a) There *must be* a corresponding metadata cache migration in FLEx Bridge
+
+Read *must be* as: "it is imperative that there be", or you won't like yourself, when you try FB the next time. If in doubt on how to do that in FB, check with RandyR.
+
+###b) Any new CmObjects *must have* all C# value type data properties added for the new instance for that class and any of its superclasses.
+
+Read *must be* as: "it is imperative that there be", or you won't like yourself, when you try the FB S/R the next time on the full data set.
+
+The current data types that must have explicit property elements are: int, bool, Guid, DateTime, and GenDate (int).
 
 ##1. In `C:\FwRepo\fw\Src\FDO\MasterFieldWorksModel.xml`
 
