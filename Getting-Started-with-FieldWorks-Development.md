@@ -38,12 +38,9 @@ After creating accounts on Gerrit, GitHub, and Jenkins please send an email to _
 
 The following tools are required for FieldWorks development:
 * git
-* git-flow
 
 ## Linux
 Please install a recent version of **git** (> 1.7.4) with your package manager.
-
-You can use your package manager to install **git-flow** as well if a package is provided. Otherwise you might be able to download the Precise package if you're on Ubuntu/Debian. Or you can follow the instructions on the [gitflow wiki](https://github.com/nvie/gitflow/wiki/Installation).
 
 ## Windows
 ### Installation of Git
@@ -55,16 +52,6 @@ On the dialog "Configuring the line ending conversions" select **"Checkout Windo
 
 #### Set Git Bash options
 The first time you start Git Bash, you will want to enable paste. Click the icon in the upper-left corner of the window and choose **Properties**. In the **Options** tab, make sure the **Edit Options** checkbox on the right side labeled **QuickEdit Mode** is checked. Then when you are using Gerrit and you use the little clipboard icon to copy a git command to the Windows clipboard, you can enter it in Git Bash by _right-clicking_ in the window.
-
-### Installation of git-flow
-
-Download the [zip file](https://github.com/downloads/sillsdev/fwmeta/git-flow.zip) and extract it into `C:\Program Files\Git` (on Windows 7 64-bit: `C:\Program Files (x86)\Git`). **NOTE:** you might have to run the zip program as administrator.
-
-Alternatively you can follow the instructions for msysgit on the [git-flow wiki](https://github.com/nvie/gitflow/wiki/Windows). You want the instructions in the middle section of the linked document, under the heading MsysGit...ignore the following section that gives variations for GitHub. They are not terribly clear, especially about how to get the required getopt.exe and libintl3.dll or where to put them. One place to get them is the [git-flow.zip package](https://github.com/downloads/sillsdev/fwmeta/git-flow.zip) mentioned above. For 64-bit Windows, just put these two files in C:\Program Files (x86)\Git\bin. Also for 64-bit windows, you need to modify the contrib command: use 
-
-`contrib\msysgit-install.cmd "c:\Program Files (x86)\Git"`
-
-In general, anything in the instructions that mentions "Program Files" needs to be changed to "Program Files (x86)" for 64-bit Windows. I (JohnT) don't recall an exception to this, but I may have missed one.
 
 # 4. Upload ssh key <a id="sshkey"/>
 
