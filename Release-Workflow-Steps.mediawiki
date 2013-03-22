@@ -224,3 +224,9 @@ When you get merge failures when trying to release a version because the <code>d
     $ git finish --continue
 
 This will pick up the release procedure after the merge.
+
+==Alpha, Beta, Test Releases and Release Candidates==
+
+(more to come here...)
+
+[[pics/screenshot-gitgui-release-testversion.jpg]]
