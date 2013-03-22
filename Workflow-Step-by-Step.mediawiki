@@ -18,13 +18,13 @@ If everything succeeds you get the following screen:
 
 Alternatively you can do it on the command line:
 
-    $ git flow feature start myfeature
+    $ git start task develop myfeature
 
 ===Implement Feature===
 
 <a id="Commit"/>After creating the feature branch you can implement the feature or fix the bug and commit locally:
 
-On the context menu select “Git Commit Tool”. Review your changes in the diff pane, or by selecting Tools-->Visual Diff. Stage specific modified files to commit by clicking them and selecting Commit-->Stage To Commit (AlistairI: or simply click on the icon next to the file in the Unstaged Changes pane), or stage all modified files for commit by selecting Commit-->Stage Changed Files To Commit. New files will also appear in the "Unstaged Changes" list and can be added similiarly. Enter a commit message (following the [[guidelines|https://github.com/sillsdev/FwDocumentation/wiki/Coding-Standard]]) and click Commit to commit the changes to your local repository.
+On the context menu select “Git Commit Tool”. Review your changes in the diff pane, or by selecting Tools-->Visual Diff. Stage specific modified files to commit by clicking them and selecting Commit-->Stage To Commit (AlistairI: or simply click on the icon next to the file in the Unstaged Changes pane), or stage all modified files for commit by selecting Commit-->Stage Changed Files To Commit. It is also possible to add specific lines or hunks only by selecting the lines and right-clicking on them. New files will appear in the "Unstaged Changes" list and can be added similiarly. Enter a commit message (following the [[guidelines|https://github.com/sillsdev/FwDocumentation/wiki/Coding-Standard]]) and click Commit to commit the changes to your local repository.
 
 [[pics/screenshot-gitgui-commit.jpg]]
 
@@ -40,9 +40,9 @@ To upload the changes for code review: Open Git Gui and select Tools-->Feature--
 
 [[pics/screenshot-gitgui-review.jpg]]
 
-Alternatively on the command line (as argument pass the name of the branch that these changes should eventually end up on, in the main repo):
+Alternatively on the command line:
 
-    (feature/myfeature) $ git review develop
+    (feature/myfeature) $ git review
 
 '''Note:''' If you know someone specific who should review the change you made you can login to gerrit and appoint them a reviewer for this change.
 
@@ -81,11 +81,11 @@ This brings up an editor with the list of the commits. Leave the first commit as
 When you are appointed as the reviewer of a project, you should get an email with a link to the Gerrit page. Alternatively you can log in to the [[Gerrit code review server|https://gerrit.lsdev.sil.org]].
 and see a list of all open change sets that are waiting to be reviewed. If you click on one it displays this change set in detail. The second-last block ("File Path...") lists the changes. Hot links offer ways to view the diffs. 
 
-It is possible to compare different versions of a change set. Consider the following scenario: the developer submitted code for review, you did the code review but discovered some things that need to be changed. The developer fixes the code and uploads the changes again. When you look at the new changes now you can compare them to the code in the remote repo or to the previous changes. To do that expand the “Patch History” button at the top of the page and select what you want to compare.
+It is possible to compare different versions of a change set. Consider the following scenario: the developer submitted code for review, you did the code review but discovered some things that need to be changed. The developer fixes the code and uploads the changes again. When you look at the new changes now you can compare them to the code in the remote repo or to the previous changes. To do that select a different patch set when displaying a file side-by-side.
 
 [[pics/gerrit-2.png]]
 
-It is possible to ignore whitespace when showing the differences by choosing “Ignore Whitespace: All” and unchecking “Intraline Difference”. Unfortunately, there is currently a [[bug|http://code.google.com/p/gerrit/issues/detail?id=892]] that doesn’t allow one to ignore whitespace while showing intraline differences.
+It is possible to ignore whitespace when showing the differences by clicking on “Preferences“ and choosing “Ignore Whitespace: All” and unchecking “Intraline Difference”. Unfortunately, there is currently a [[bug|http://code.google.com/p/gerrit/issues/detail?id=892]] that doesn’t allow one to ignore whitespace while showing intraline differences.
 
 [[pics/gerrit-1.png]]
 
@@ -97,7 +97,7 @@ To finish a code review press the Review button on the left just above the chang
 
 [[pics/gerrit-3.png]]
 
-Submit is only possible if the change set has a +2 for code review and a +1 in the Verified column.
+Submit is only possible if the change set has a +2 for code review and a +1 in the Verified and Verified-Linux columns.
 
 When you do a code review you would give a +2 if you’re satisfied with the changes and you want them to be submitted as is (Note that giving a +2 doesn’t automatically submit, it only marks it as being ready for submit). You would give a +1 if the changes look good to you but you’re not so familiar with that area of the code and would like someone else to have a look at these changes.
 
@@ -123,9 +123,11 @@ If the reviewer added comments to your change that requires some modifications, 
 
 Jenkins verifies that the changes build and the tests pass. When the review is complete, click the button in Gerrit to submit the changes to <code>develop</code> in the main repo. Submitting is only possible if building the changes succeeded and code was approved by the reviewer. 
 
-'''Note:''' Gerrit might say "Please rebase the change locally and upload again for review." This may be because there is a conflict it cannot resolve automatically. In Git Gui, select Tools-->Rebase-->Update. That will then highlight any conflict. If there is a conflict, you can resolve it in various ways; and if you right-click on the conflicting text the context menu should help. When you have resolved the conflict, in Git Gui select Tools-->Rebase-->Continue. Finally, you will have to resubmit your feature for code review again, even if there was no conflict.
+'''Note:''' Gerrit might say "Please rebase the change locally and upload again for review." In that case you can press the "Rebase Change" button in the Gerrit UI and be done. If that fails it may be because there is a conflict Gerrit cannot resolve automatically. In Git Gui, select Tools-->Rebase-->Update. That will then highlight any conflict. If there is a conflict, you can resolve it in various ways; and if you right-click on the conflicting text the context menu should help. When you have resolved the conflict, in Git Gui select Tools-->Rebase-->Continue. Finally, you will have to resubmit your feature for code review again, even if there was no conflict.
 
-Once the feature has been merged successfully into <code>develop</code>, you can finish the feature branch. This merges <code>feature/myfeature</code> into <code>develop</code>, deletes the <code>feature/myfeature</code> branch and syncs with the remote repo.
+If you had to rebase your change you'll have to wait for Jenkins to do another verification build. It is possible to add the special reviewer "autosubmit" to have Gerrit submit the change when it's ready. See [[autosubmit changes|https://github.com/sillsdev/FwDocumentation/wiki/Tips-and-Tricks#autosubmit-changes]].
+
+Once the feature has been merged successfully into <code>develop</code>, you can finish the feature branch. This syncs with the remote repo and deletes the local <code>feature/myfeature</code> branch.
 
 Open Git Gui. If necessary switch to the feature branch (Branch-->Checkout), then select Tools-->Feature-->Finish.
 
@@ -133,7 +135,7 @@ Open Git Gui. If necessary switch to the feature branch (Branch-->Checkout), the
 
 Alternatively on the command line:
 
-    (feature/myfeature) $ git featfin myfeature
+    (feature/myfeature) $ git finish task
 
 '''Questions:'''
 
@@ -153,27 +155,41 @@ No. Using the Gerrit Rebase button usually is easier, but it won't work if there
 
 Unfortunately not. Were you on the feature branch? If this happens again send me the error message.
 
-===Sharing a Feature===
+==Long-lived Features==
 
-To share a feature so that others can contribute, you can publish the feature. This pushes the <code>feature/myfeature</code> branch to the remote repo.
+===Creating a long-lived feature branch===
 
-Open Git Gui. If necessary switch to the feature branch (Branch-->Checkout), then select Tools-->Feature-->Publish.
+To create a long-lived feature branch, open Git Gui. If necessary switch to the feature branch (Branch-->Checkout), then select Tools-->Feature-->Create. This will create the feature branch locally and push it to origin.
+
+[[pics/screenshot-gitgui-create-feature.jpg]]
 
 Alternatively on the command line:
 
-    $ git flow feature publish myfeature
-
-'''Note:''' depending on the permissions in Gerrit, publishing a feature might not be possible until an administrator first creates the feature branch in Gerrit (Branch Name: <code>feature/myfeature</code>, Initial Revision: <code>develop</code>).
+    $ git start feature myfeature
 
 ===Joining Work on a Feature===
 
-If someone else started work on a feature and you want to join working on it, the other person has to publish the feature first (see above). Then you can track the feature. Doing so will pull the <code>feature/myfeature</code> branch from the remote repo and set it up as tracking branch.
+If someone else started work on a feature and you want to join working on it, the other person has to create the long-lived feature branch first (see above). Then you can track the feature. Doing so will pull the <code>feature/myfeature</code> branch from the remote repo and set it up as tracking branch.
 
 Open Git Gui. If necessary switch to the feature branch (Branch-->Checkout), then select Tools-->Feature-->Track and enter the name of the feature as argument.
 
+[[pics/screenshot-gitgui-track-feature.jpg]]
+
 Alternatively on the command line:
 
-    $ git flow feature track myfeature
+    $ git track feature/myfeature
+
+===Finishing Work on a Feature===
+
+When the work on the long-lived feature branch is finished you can release the long-lived feature branch.
+
+Open Git Gui. If necessary switch to the feature branch (Branch-->Checkout), then select Tools-->Feature-->Release and enter the name of the feature as argument. This will merge the long-lived feature branch into develop, delete the long-lived feature branch and push the results to origin.
+
+[[pics/screenshot-gitgui-finish-feature.jpg]]
+
+Alternatively on the command line:
+
+    $ git finish feature
 
 ==Working on releases, hotfixes and support branches==
 Further instructions about releases, hotfixes, and support branches can be found on the [[Release-Workflow-Steps|releases workflow page]].
