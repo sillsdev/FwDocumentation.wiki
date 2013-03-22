@@ -65,9 +65,14 @@ Alternatively on the command line:
 
     (release/1.1) $ git finish release 1.1
 
-This syncs the <code>develop</code> and <code>master</code> branches with the remote repo, merges <code>release/1.1</code> into <code>master</code> and <code>develop</code>, creates a tag <code>1.1</code> on <code>master</code> and eventually pushes the branches and tag to the remote repo.
+This syncs the <code>develop</code> and <code>master</code> branches with the remote repo, merges <code>release/1.1</code> into <code>master</code> and <code>develop</code>, creates a tag <code>1.1</code> on <code>master</code>, delete the release branch and eventually pushes the branches and tag to the remote repo.
 
 '''Note:''' You need to be in the Gerrit group "FW Release Manager" in order to be able to create or release a release branch.
+
+You can add the argument <code>--no-push</code> to the command line or in git gui if you want to inspect the merge locally before it gets pushed to the remote repo. Afterwards you can continue by running
+
+    $ git finish --continue
+
 
 ==Hotfixes==
 
@@ -140,6 +145,11 @@ This syncs the <code>develop</code> and <code>master</code> branches with the re
 
 '''Note:''' You need to be in the Gerrit group "FW Release Manager" in order to be able to create or release a hotfix branch.
 
+You can add the argument <code>--no-push</code> to the command line or in git gui if you want to inspect the merge locally before it gets pushed to the remote repo. Afterwards you can continue by running
+
+    $ git finish --continue
+
+
 ==Fixing Older Versions==
 
 When it becomes necessary to fix a bug in an older released version, we can create a Support branch. For example suppose we recently released version 1.1 but then it’s decided that we also have to re-release 1.0 with a bugfix. The re-release will be 1.0.1.
@@ -201,6 +211,11 @@ Alternatively on the command line:
 This syncs the <code>develop</code> and <code>support/1.0</code> branches with the remote repo, merges <code>hotfix/1.0.1</code> into <code>support/1.0</code> and <code>develop</code>, creates a tag <code>1.0.1</code> on <code>support/1.0</code>, deletes the hotfix branch and finally pushes the branches and tag to the remote repo.
 
 '''Note:''' You need to be in the Gerrit group "FW Release Manager" in order to be able to create or release a hotfix branch.
+
+You can add the argument <code>--no-push</code> to the command line or in git gui if you want to inspect the merge locally before it gets pushed to the remote repo. Afterwards you can continue by running
+
+    $ git finish --continue
+
 
 ==Merge Failures==
 
