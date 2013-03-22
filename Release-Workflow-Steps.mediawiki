@@ -1,27 +1,19 @@
 If you're not working on a release-related branch you might rather want to look at the [[Workflow-Step-by-Step|workflow step by step]] page.
 
-==Creating a Release Branch===
-When it’s time to prepare a new release we create a new release branch. This creates a new branch <code>release/1.1</code>.
+==Release Branches==
 
-Open Git Gui, select Tools-->Release-->Start. As argument pass the name of the release: 1.1
+===Creating a Release Branch===
+When it’s time to prepare a new release we create a new release branch named after the upcoming release.
 
-Alternatively on the command line:
+Open Git Gui, select Tools-->Release-->Create. As argument pass the name of the release: 1.1
 
-    $ git flow release start 1.1
-
-'''Note:''' Before anyone can submit changes on this branch for code review on Gerrit, someone in Gerrit’s Administrator group needs to create the <code>release/1.1</code> branch on Gerrit (Branch Name: <code>release/1.1</code>, Initial Revision: <code>develop</code>).
-
-===Sharing a Release Branch===
-
-To share a release branch so that others can contribute, you can publish the release branch. This pushes the branch <code>release/1.1</code> to the remote repo.
-
-Open Git Gui. If necessary switch to the release branch (Branch-->Checkout), then select Tools-->Release-->Publish.
+[[pics/screenshot-gitgui-rel-create.jpg]]
 
 Alternatively on the command line:
 
-    $ git flow release publish 1.1
+    $ git start release 1.1
 
-'''Note:''' Depending on the permissions in Gerrit publishing a release might not be possible until an administrator first creates the release branch in Gerrit (Branch Name: <code>release/1.1</code>, Initial Revision: <code>develop</code>).
+'''Note:''' You need to be in the Gerrit group "FW Release Manager" in order to be able to create or release a release branch.
 
 ===Joining work on a Release Branch===
 
@@ -31,65 +23,122 @@ Open Git Gui, select Tools-->Release-->Track. As argument pass the name of the r
 
 Alternatively on the command line:
 
-    $ git flow release track 1.1
+    $ git track release/1.1
 
 ===Fixing Bugs in Release Branch===
 
-Then work on any necessary bug fixes in the release branch. When your changes are ready for code review push them to Gerrit. (If you get an error message “remote rejected” then probably the release branch hasn’t been created in Gerrit.)
+Then work on any necessary bug fixes in the release branch. When your changes are ready for code review push them to Gerrit.
 
-Open Git Gui, select Tools-->Release-->Submit for Code Review.
+====Starting work on a bugfix in the release branch====
+
+To start work on a bugfix in the release branch, open Git Gui, select Tools->Release-->Start Bugfix and provide the JIRA number of the bug. This will create a local topic branch.
+
+'''NOTE:''' If this fails you should check that you're tracking the release branch.
 
 Alternatively on the command line:
 
-    (release/1.1) $ git review release/1.1
+    $ git start task release LT-93854
+
+====Upload change for review====
+
+To upload the change for code review to Gerrit, open Git Gui, select Tools-->Release-->Submit for Code Review.
+
+Alternatively on the command line:
+
+    (feature/LT-93854) $ git review
+
+====Finishing change====
+
+To finish work on the bugfix after the change has been submitted in Gerrit, open Git Gui, select Tools->Release->Finish Bugfix. This will fetch the latest changes from the remote repo and delete the local topic branch.
+
+Alternatively on the command line:
+
+    (feature/LT-93854) $ git finish task
 
 ===Releasing the New Version===
 
 When you’re ready for release, the changes from the release branch need to be merged into the <code>master</code> and <code>develop</code> branches. First, make sure all pending changes for the release branch are either merged or abandoned in Gerrit. Then do the following:
 
-Open Git Gui. If necessary switch to the Release branch (Branch-->Checkout), then select Tools-->Release-->Finish.
+Open Git Gui. If necessary switch to the Release branch (Branch-->Checkout), then select Tools-->Release-->Release and enter the name of the release as argument. After a short while an editor window will open up and allow you to enter a description of the release. The description entered here will be visible e.g. when displaying the tags on Github.
 
 Alternatively on the command line:
 
-    (release/1.1) $ git release 1.1
+    (release/1.1) $ git finish release 1.1
 
 This syncs the <code>develop</code> and <code>master</code> branches with the remote repo, merges <code>release/1.1</code> into <code>master</code> and <code>develop</code>, creates a tag <code>1.1</code> on <code>master</code> and eventually pushes the branches and tag to the remote repo.
 
+'''Note:''' You need to be in the Gerrit group "FW Release Manager" in order to be able to create or release a release branch.
+
 ==Hotfixes==
 
-Sometimes it is necessary to fix bugs for the latest already released version (1.1). The fixed version will be called 1.1.1. The expectation is that only few people work on this hotfix over a fairly short amount of time. Therefore we don’t create a separate branch on the remote repo. A hotfix is always for the latest released version.
+Sometimes it is necessary to fix bugs for the latest already released version (1.1). The fixed version will be called 1.1.1. A hotfix branch is similar to a release branch - the only difference is that it is based off of <code>master</code> or a support branch instead of <code>develop</code>.
 
 ===Creating a Hotfix Branch===
 
-Open Git Gui, select Tools-->Hotfix-->Start. As argument pass the name of the fixed version: 1.1.1
+Open Git Gui, select Tools-->Hotfix-->Create. As argument pass the name of the fixed version: 1.1.1 and select the parent branch (in this case <code>master</code>).
 
 Alternatively on the command line:
 
-    $ git flow hotfix start 1.1.1
+    $ git start hotfix 1.1.1
 
-This will create a new branch <code>hotfix/1.1.1</code> based on <code>master</code>.
+This will create a new branch <code>hotfix/1.1.1</code> based on <code>master</code> and push it to the remote repo.
+
+'''Note:''' You need to be in the Gerrit group "FW Release Manager" in order to be able to create or release a hotfix branch.
+
+===Joining work on a Hotfix Branch===
+
+If someone else already started a hotfix branch and you want to join development on the hotfix branch, you need to track the hotfix branch on the remote repo. This pulls the branch <code>hotfix/1.1.1</code> from the remote repo and sets it up as tracking branch.
+
+Open Git Gui, select Tools-->Hotfix-->Track. As argument pass the name of the hotfix: 1.1.1
+
+Alternatively on the command line:
+
+    $ git track hotfix/1.1.1
 
 ===Fixing Bugs in Hotfix Branch===
 
-Then work on the bug fixes in the hotfix branch. When your changes are ready for code review push them to Gerrit:
+Then work on the bug fixes in the hotfix branch. When your changes are ready for code review push them to Gerrit.
 
-Open Git Gui, select Tools-->Hotfix-->Submit for Code Review.
+====Starting work on a bugfix in the hotfix branch====
+
+To start work on a bugfix in the hotfix branch, open Git Gui, select Tools->Hotfix-->Start Bugfix and provide the JIRA number of the bug. This will create a local topic branch.
+
+'''NOTE:''' If this fails you should check that you're tracking the hotfix branch.
 
 Alternatively on the command line:
 
-    (hotfix/1.1.1) $ git review master
+    $ git start task hotfix LT-12984
+
+====Upload change for review====
+
+To upload the change for code review to Gerrit, open Git Gui, select Tools-->Hotfix-->Submit for Code Review.
+
+Alternatively on the command line:
+
+    (feature/LT-12984) $ git review
+
+====Finishing change====
+
+To finish work on the bugfix after the change has been submitted in Gerrit, open Git Gui, select Tools->Hotfix->Finish Bugfix. This will fetch the latest changes from the remote repo and delete the local topic branch.
+
+Alternatively on the command line:
+
+    (feature/LT-12984) $ git finish task
+
 
 ===Releasing the Patched Version===
 
 When the hotfix is ready, the changes from the hotfix branch need to be merged into both <code>master</code> and <code>develop</code>:
 
-Open Git Gui. If necessary switch to the Hotfix branch (Branch-->Checkout), then select Tools-->Hotfix-->Finish.
+Open Git Gui. If necessary switch to the Hotfix branch (Branch-->Checkout), then select Tools-->Hotfix-->Release. As argument provide the name of the hotfix release and select <code>master</code> as parent branch. After a short while an editor window will open up and allow you to enter a description of the release. The description entered here will be visible e.g. when displaying the tags on Github.
 
 Alternatively on the command line:
 
-    (hotfix/1.1.1) $ git hotfin 1.1.1
+    (hotfix/1.1.1) $ git finish hotfix 1.1.1 master
 
-This syncs the <code>develop</code> and <code>master</code> branches with the remote repo, merges <code>hotfix/1.1.1</code> into <code>master</code> and <code>develop</code>, creates a tag <code>1.1.1</code> on <code>master</code> and eventually pushes the branches and tag to the remote repo.
+This syncs the <code>develop</code> and <code>master</code> branches with the remote repo, merges <code>hotfix/1.1.1</code> into <code>master</code> and <code>develop</code>, creates a tag <code>1.1.1</code> on <code>master</code>, deletes the hotfix branch and finally pushes the branches and tag to the remote repo.
+
+'''Note:''' You need to be in the Gerrit group "FW Release Manager" in order to be able to create or release a hotfix branch.
 
 ==Fixing Older Versions==
 
@@ -99,34 +148,64 @@ When it becomes necessary to fix a bug in an older released version, we can crea
 
 The support branch will be named after the base version we’re fixing, so in this case <code>support/1.0</code>. We base it on the tagged version <code>1.0</code>.
 
-Open Git Gui, select Tools-->Support-->Start. As argument pass the name of the support branch (1.0) and the tag it is based on (1.0)
+Open Git Gui, select Tools-->Support-->Create. As argument pass the name of the support branch (1.0) and the tag it is based on (1.0).
+
+[[pics/screenshot-gitgui-support-create.jpg]]
 
 Alternatively on the command line:
 
-    $ git flow support start 1.0 1.0
+    $ git start support 1.0 1.0
 
-This will create a new branch <code>support/1.0</code> based on the tag <code>1.0</code>.
+This will create a new branch <code>support/1.0</code> based on the tag <code>1.0</code> and push it to the remote repo.
 
-We also need to create a new branch in Gerrit for the support branch <code>support/1.0</code> (Branch Name: <code>support/1.0</code>; Initial Revision: <code>1.0</code>)
+'''Note:''' You need to be in the Gerrit group "FW Release Manager" in order to be able to create a support branch.
 
-===Fixing Bugs in the Support Branch===
+===Joining work on a Support Branch===
 
-Then work on the bug fixes in the support branch. When your changes are ready for code review push them to Gerrit:
+If someone else already started a support branch and you want to join development on the hotfix branch, you need to track the support branch on the remote repo. This pulls the branch <code>support/1.0</code> from the remote repo and sets it up as tracking branch.
 
-Open Git Gui, select Tools-->Support-->Submit for Code Review.
+Open Git Gui, select Tools-->Support-->Track. As argument pass the name of the support branch: 1.0
 
 Alternatively on the command line:
 
-    (support/1.0) $ git review support/1.0
+    $ git track support/1.0
+
+===Creating a Hotfix Branch===
+
+The actual bugfixes will be done in a hotfix branch, so we need to create one based on our new support branch.
+
+Open Git Gui, select Tools-->Hotfix-->Create. As argument pass the name of the fixed version: 1.0.1 and select the parent branch (in this case <code>support/1.0</code>).
+
+Alternatively on the command line:
+
+    $ git start hotfix 1.0.1 support/1.0
+
+This will create a new branch <code>hotfix/1.0.1</code> based on <code>support/1.0</code> and push it to the remote repo.
+
+'''Note:''' You need to be in the Gerrit group "FW Release Manager" in order to be able to create or release a hotfix branch.
+
+===Working on a Hotfix Branch===
+
+The work on the hotfix branch is identical to [[above|https://github.com/sillsdev/FwDocumentation/wiki/_preview#wiki-Joining_work_on_a_Hotfix_Branch]]: tracking the hotfix branch and then commiting changes and uploading for review.
 
 ===Releasing the Patched Version===
 
-When the bugs are fixed and we can release a new version of 1.0, we have to tag the support branch and merge the changes onto the <code>develop</code> branch.
+When the hotfix is ready, the changes from the hotfix branch need to be merged into both the support branch and <code>develop</code>:
 
-Open Git Gui. If necessary switch to the Support branch (Branch-->Checkout), then select Tools-->Support-->Finish. Pass the name of the new version (1.0.1) as argument.
+Open Git Gui. If necessary switch to the Hotfix branch (Branch-->Checkout), then select Tools-->Hotfix-->Release. As argument provide the name of the hotfix release and select <code>support/1.0</code> as parent branch. After a short while an editor window will open up and allow you to enter a description of the release. The description entered here will be visible e.g. when displaying the tags on Github.
 
 Alternatively on the command line:
 
-    (support/1.0) $ git supfin 1.0.1
+    (hotfix/1.0.1) $ git finish hotfix 1.0.1 support/1.0
 
-This syncs the <code>develop</code> branch with the remote repo, creates a tag <code>1.0.1</code> on the <code>support/1.0</code> branch, merges <code>support/1.0</code> into <code>develop</code>, and eventually pushes the branches and tag to the remote repo.
+This syncs the <code>develop</code> and <code>support/1.0</code> branches with the remote repo, merges <code>hotfix/1.0.1</code> into <code>support/1.0</code> and <code>develop</code>, creates a tag <code>1.0.1</code> on <code>support/1.0</code>, deletes the hotfix branch and finally pushes the branches and tag to the remote repo.
+
+'''Note:''' You need to be in the Gerrit group "FW Release Manager" in order to be able to create or release a hotfix branch.
+
+==Merge Failures==
+
+When you get merge failures when trying to release a version because the <code>develop</code> has diverged, you can solve those merge failures and commit the change locally. Then open git bash and run:
+
+    $ git finish --continue
+
+This will pick up the release procedure after the merge.
