@@ -46,13 +46,25 @@ The `develop` branch contains the latest development code for the next release. 
 
 ## Feature Branches
 
+Feature branches (also known as “topic branches” in the git community) are used to develop new features for the upcoming or a distant future release. When starting development of a feature, the target release in which this feature will be incorporated may well be unknown at that point. The essence of a feature branch is that it exists as long as the feature is in development, but will eventually be merged back into `develop` (to definitely add the new feature to the upcoming release) or discarded (in case of a disappointing experiment).
+
+We distinguish beetween _regular_ feature branches that exist only locally but not on `origin`, and _long-lived_ feature branches that exist on `origin`. 
+
+### Regular feature branches
+
+May branch off from: `develop`, `release`, or long-lived feature branch  
+Must merge back into: same branch it got branched off  
+Branch naming convention: JIRA task number or descriptive name of branch, e.g. `feature/FWR-9876` or `feature/PalasoWs`  
+
+A _regular feature branch_ is used for a bugfix or to develop one aspect of a new feature. When the bug is fixed the change is uploaded to Gerrit and eventually merged onto the destination branch. 
+
+### Long-lived feature branches
+
 May branch off from: `develop`  
 Must merge back into: `develop`  
 Branch naming convention: JIRA task number or descriptive name of branch, e.g. `feature/FWR-9876` or `feature/PalasoWs`
 
-Feature branches (also known as “topic branches” in the git community) are used to develop new features for the upcoming or a distant future release. When starting development of a feature, the target release in which this feature will be incorporated may well be unknown at that point. The essence of a feature branch is that it exists as long as the feature is in development, but will eventually be merged back into `develop` (to definitely add the new feature to the upcoming release) or discarded (in case of a disappointing experiment).
-
-Feature branches typically exist in developer repos only, not in `origin`.
+A _long-lived feature branch_ is used to develop a costly new feature or to share work on a feature. Changes in Gerrit will be merged onto the long-lived feature branch. This allows to get a feature into shape without de-stabilizing the destination branch. Any work will be done in a short-lived feature branch which is based on the long-lived feature branch. After uploading the change to Gerrit it will get merged onto the long-lived feature branch.
 
 ## Release branches
 
@@ -60,7 +72,7 @@ May branch off from: `develop`
 Must merge back into: `develop` and `master`  
 Branch naming convention: `release/*` where * is the new version number
 
-Release branches support preparation of a new production release. They allow for last-minute dotting of i’s and crossing of t’s. Furthermore, they allow for minor bug fixes and preparing meta-data for a release (version number, build dates, etc.). By doing all of this work on a release branch, the develop branch is left clear to receive features for the next big release.
+Release branches support preparation of a new production release. They allow for last-minute dotting of i’s and crossing of t’s. Furthermore, they allow for minor bug fixes and preparing meta-data for a release (version number, build dates, etc.). By doing all of this work on a release branch, the `develop` branch is left clear to receive features for the next big release.
 
 ## Hotfix branches
 
