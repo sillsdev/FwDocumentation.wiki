@@ -63,4 +63,6 @@ T: SIL.FieldWorks.Common.COMInterfaces.IComDisposable
 
 The syntax of that file is pretty easy. **R:** specifies the rule, **T:** stands for rules that apply to types and **M:** for method rules.
 
+It is possible to use the '*' character as wildcard - it'll match letters, numbers and underscore characters. This is especially useful for anonymous methods and lambda expressions that get compiler-generated names.
+
 **NOTE:** Gendarme has some limitations in regards to anonymous methods and lambda expressions. If a problem is reported in one of those the only option is to put the exception in the external file.
