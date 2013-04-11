@@ -1,0 +1,99 @@
+Thanks for your interest in contributing to the FieldWorks development!
+
+## Ways to Contribute
+ 
+There are several ways you can contribute to the development of FieldWorks:
+
+* [Contributing code](#code)
+* Testing alpha and beta versions
+* Donating money
+
+## Getting started with contributing changes <a id="code"/>
+
+The FieldWorks project consists of several git repos. To make setup easier we created several scripts in the `fwmeta.git` repo.
+
+The following steps are required for setting up for FieldWorks development:
+
+1. [Install Required Software](#install)
+2. [Getting the git repos](#clone)
+3. [Install dependencies](#dependencies)
+4. [Building FieldWorks](#building)
+
+### 1. Install Required Software <a id="install"/>
+
+The following tools are required for FieldWorks development:
+
+* git
+* On Windows you also need Visual Studio 2010 (You might be able to use the Visual Studio Express editions). See [Setup Visual Studio for FieldWorks Development on Windows](Setup-Visual-Studio-for-FieldWorks-Development-on-Windows).
+* On Linux you need to install additional packages. That is easiest done with the included scripts (see below).
+
+#### Linux
+
+Please install a recent version of **git** (> 1.7.4) with your package manager.
+
+#### Windows
+##### Installation of Git
+
+Download the latest version of msysgit (something like Git-1.7.11-preview20120710.exe). Install it including the git-cheetah extension (in "Select Components" dialog select **"Windows Explorer integration"/"Advanced context menu (git-cheetah plugin)"**).
+
+On the dialog "Adjusting your PATH environment" you can select any option you want - "Use Git Bash only" is sufficient unless you want to run git commands from the windows command prompt.
+
+On the dialog "Configuring the line ending conversions" select **"Checkout Windows-style, commit Unix-style line endings"**.
+
+##### Set Git Bash options
+
+The first time you start Git Bash, you will want to enable paste. Click the icon in the upper-left corner of the window and choose Properties. In the Options tab, make sure the Edit Options checkbox on the right side labeled QuickEdit Mode is checked. Then when you are using Gerrit and you use the little clipboard icon to copy a git command to the Windows clipboard, you can enter it in Git Bash by right-clicking in the window.
+
+### 2. Getting the git repos <a id="clone"/>
+
+Start by cloning the `fwmeta.git` repo and running the `initrepo` script. On Windows, open a Git Bash window. Then run the following commands. It is assumed that you will install the FieldWorks source code in subdirectories of `c:\fwrepo`. If you want to put it somewhere else or if you're running Linux you will have to adjust the commands accordingly:
+
+    cd /c/
+    git clone git://github.com/sillsdev/fwmeta.git fwrepo
+    cd fwrepo
+    fwmeta/initrepo
+
+This will ask several questions and give the opportunity to specify the repos that you want to clone, as well as the branches you want to clone.
+
+The following two repos are essential if you make any changes to the FW source code: `FieldWorks` and `FwSampleProjects`.
+
+You need at least the branches `master` and `develop`.
+
+If you later need to get more projects or branches, you can execute `initrepo --modify` to make it give you a chance to change your answers. `initrepo --help` gives full details.
+
+### 3. Install dependencies <a id="dependencies"/>
+
+On Linux you'll have to install additional packages. This can be done by running the provided script:
+
+    cd fwrepo/fw/Build/Agent
+    ./install-deps
+
+### 4. Building FieldWorks <a id="building"/>
+
+See the [building FieldWorks](Building-with-msbuild-or-xbuild) wiki page.
+
+## Contributing Code
+### General remarks
+
+For developers we ask that you write NUnit tests for any new functionality and when modifying existing code - in other words: always. This will give you an insight beyond what the documentation states about the class. Then you should implement the code.
+
+This is useful because once you submit the code it will help others not introduce problems in code that you depend on. And if the code needs to be maintained and extended it will assist us in not breaking existing functionality that is implemented.
+
+You should make sure that all tests pass. Then these tests can be directly integrated into our build system.
+
+Please also have a look at our [Coding Standard](Coding-Standard). Note that our coding format is different from the default style from Visual Studio.
+
+### Contributing changes
+
+We welcome any contribution. For new people we ask that you send your patch by email to _gerrit at sil dot org_ (patch should be prepared by running `git format-patch`), or by cloning the FieldWorks repo and submitting a pull request. This is so that we get to know you.
+
+People we know well might be asked to join the core development team. They have to follow [some additional setup steps](Getting-Started-for-Core-Developers) and follow our [Git/Gerrit/Jenkins workflow](Workflow-Overview).
+
+#### Workflow for sending patch by email
+
+* make code changes and test locally
+* do a full `remakefw` and make sure all tests pass (`build /t:remakefw /p:action=test`)
+* commit the change locally
+* format the patch (`git format-patch -1`)
+* send email with the patch to _gerrit at sil dot org_
+
