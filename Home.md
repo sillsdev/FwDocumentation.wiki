@@ -2,8 +2,8 @@
 
 # FieldWorks Developer Documentation
 
-* [Contributing to FieldWorks Development](Contributing-to-FieldWorks-Development)
-* [Getting Started for Core Developers](Getting-Started-for-Core-Developers)
+* [Contributing to FieldWorks Development](https://github.com/sillsdev/FwDocumentation/wiki/Contributing-to-FieldWorks-Development)
+* [Getting Started for Core Developers](https://github.com/sillsdev/FwDocumentation/wiki/Getting-Started-for-Core-Developers)
 * [Setup Visual Studio for FieldWorks Development on Windows](https://github.com/sillsdev/FwDocumentation/wiki/Setup-Visual-Studio-for-FieldWorks-Development-on-Windows)
 * [Coding Standards] (https://github.com/sillsdev/FwDocumentation/wiki/Coding-Standard)
 * [The Care and Feeding of Data Migrations] (https://github.com/sillsdev/FwDocumentation/wiki/Data-Migrations)
