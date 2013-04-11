@@ -1,8 +1,7 @@
 ## Building Everything  
 The basic process to build the entire FieldWorks system (everything a developer needs to run FieldWorks; all that is omitted is installers and localizations) is as follows:
 
-cd to the Build directory (under your root ww directory).
-
+    cd c:\fwrepo\fw\Build
     build /t:remakefw
 
 If you don't want to discard everything and start from scratch, you can use
