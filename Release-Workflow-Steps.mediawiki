@@ -24,6 +24,14 @@ Open Git Gui, select Tools-->Release-->Track. As argument pass the name of the r
 Alternatively on the command line:
 
     $ git track release/1.1
+[JohnT 4/11/13: this did not work at all for me. What worked for me:
+Start a git bash session and cd to fwrepo.
+fwmeta/initrepo --modify
+When it asks for Branches to Fetch, add the one you want to work on: for example, "master develop release/8.0"
+cd fw
+git checkout release/8.0 (or whatever release branch you want)
+
+You may need to also do this on nested projects if you will be working on them or depending on changes to them.
 
 ===Fixing Bugs in Release Branch===
 
