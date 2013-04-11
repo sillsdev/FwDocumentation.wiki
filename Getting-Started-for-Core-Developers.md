@@ -1,12 +1,13 @@
+This document describes the steps necessary to setup for development for a core developer. Unless you know that you fall into that category you may want to follow the steps in [Contributing to FieldWorks Development](Contributing to FieldWorks Development) instead.
+
 The FieldWorks project consists of several git repos. To make setup easier we created several scripts in the `fwmeta.git` repo. Besides cloning the repos you'll also have to register with some services we use if you want to actively contribute to the project.
 
-The following steps are required for setting up for FieldWorks development:
+Any core developer should follow the steps in [Contributing to FieldWorks Development](Contributing to FieldWorks Development) first and then perform the following steps:
 
 1. [Register with services](#register)
 2. [Request Permissions](#permissions)
-3. [Install Required Software](#installation)
-4. [Upload ssh key](#sshkey)
-5. [Get the git repos](#clone)
+3. [Upload ssh key](#sshkey)
+4. [Rerun initrepo](#clone)
 
 # 1. Register with services <a id="register"/>
 
@@ -34,26 +35,7 @@ Alternatively, you can just contact a Jenkins administrator for help when the ne
 
 After creating accounts on Gerrit, GitHub, and Jenkins please send an email to _gerrit at sil.org_ telling your usernames on these three services so that you can be given the correct permissions.
 
-# 3. Install Required Software <a id="installation"/>
-
-The following tools are required for FieldWorks development:
-* git
-
-## Linux
-Please install a recent version of **git** (> 1.7.4) with your package manager.
-
-## Windows
-### Installation of Git
-Download the latest version of [msysgit](http://code.google.com/p/msysgit/downloads/list) (something like [Git-1.7.11-preview20120710.exe](http://code.google.com/p/msysgit/downloads/detail?name=Git-1.7.11-preview20120710.exe&can=2&q=)). Install it including the git-cheetah extension (in "Select Components" dialog select **"Windows Explorer integration"/"Advanced context menu (git-cheetah plugin)"**).
-
-On the dialog "Adjusting your PATH environment" you can select any option you want - "Use Git Bash only" is sufficient unless you want to run git commands from the windows command prompt.
-
-On the dialog "Configuring the line ending conversions" select **"Checkout Windows-style, commit Unix-style line endings"**.
-
-#### Set Git Bash options
-The first time you start Git Bash, you will want to enable paste. Click the icon in the upper-left corner of the window and choose **Properties**. In the **Options** tab, make sure the **Edit Options** checkbox on the right side labeled **QuickEdit Mode** is checked. Then when you are using Gerrit and you use the little clipboard icon to copy a git command to the Windows clipboard, you can enter it in Git Bash by _right-clicking_ in the window.
-
-# 4. Upload ssh key <a id="sshkey"/>
+# 3. Upload ssh key <a id="sshkey"/>
 
 Uploading changes to Gerrit is done through ssh. Gerrit needs to know your public key for identification. This means that you have to create and upload an ssh key. If you are setting up on more than one computer, it is OK (and more secure, Eberhard says) to make a new one for each computer.
 
@@ -76,16 +58,14 @@ To verify your SSH key is working correctly, open a terminal window (on Windows:
 
 This might ask if you want to continue because it doesn't recognize Gerrit's public key (fingerprint of Gerrit's public key is `8c:66:e0:e9:f4:f2:ea:90:25:0e:05:76:2b:c1:03:6f`). Answer yes to add the key to the list of authorized keys.
 
-# 5. Getting the git repos <a id="clone"/>
+# 4. Rerun initrepo <a id="clone"/>
 
 **Important:** before starting this step you MUST register your SSH key and obtain permission to be part of the project as described above.
 
-Start by cloning the `fwmeta.git` repo and running the `initrepo` script. On Windows, open a Git Bash window. Then run the following commands. It is assumed that you will install the FieldWorks source code in subdirectories of `c:\fwrepo`. If you want to put it somewhere else or if you're running Linux you will have to adjust the commands accordingly:
+Start by running the `initrepo --reset` script. On Windows, open a Git Bash window. Then run the following commands:
 
-    cd /c/
-    git clone git://github.com/sillsdev/fwmeta.git fwrepo
-    cd fwrepo
-    fwmeta/initrepo
+    cd /c/fwrepo
+    fwmeta/initrepo --reset
 
 This will ask several questions and give the opportunity to specify the repos that you want to clone, as well as the branches you want to clone.
 
