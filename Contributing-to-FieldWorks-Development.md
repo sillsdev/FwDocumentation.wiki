@@ -6,7 +6,6 @@ There are several ways you can contribute to the development of FieldWorks:
 
 * [Contributing code](#code)
 * Testing alpha and beta versions
-* Donating money
 
 ## Getting started with contributing changes <a id="code"/>
 
