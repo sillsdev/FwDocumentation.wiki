@@ -33,6 +33,22 @@ git checkout release/8.0 (or whatever release branch you want)
 
 You may need to also do this on nested projects if you will be working on them or depending on changes to them.
 
+[RickM 4/16/13: The steps I followed were similar to what John did.
+Start a git bash session and cd to fwrepo.
+fwmeta/initrepo --modify
+
+Then the following is displayed
+Available repos: FieldWorks FwMovies FwSampleProjects FwDocumentation FwHelps Fw
+Installer FwLocalizations FwSupportTools WorldPad AcceptanceTests test
+
+Next choose one of the above repo's to get, e.g.
+Repos to clone (test): FieldWorks
+
+Next the prompt will display something like this:
+Branches to fetch (master develop release/8.0):   pressing return will get it including the release branch
+
+After this if go to the repo (e.g. cd fw)  nad then enter "git track release/8.0" (or whatever release branch you want)
+
 ===Fixing Bugs in Release Branch===
 
 Then work on any necessary bug fixes in the release branch. When your changes are ready for code review push them to Gerrit.
