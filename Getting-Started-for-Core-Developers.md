@@ -58,9 +58,15 @@ To verify your SSH key is working correctly, open a terminal window (on Windows:
 
 This might ask if you want to continue because it doesn't recognize Gerrit's public key (fingerprint of Gerrit's public key is `8c:66:e0:e9:f4:f2:ea:90:25:0e:05:76:2b:c1:03:6f`). Answer yes to add the key to the list of authorized keys.
 
-# 4. Rerun initrepo <a id="clone"/>
+# 4. (Re)run initrepo <a id="clone"/>
 
 **Important:** before starting this step you MUST register your SSH key and obtain permission to be part of the project as described above.
+
+You will need to clone a copy of fwmeta. The easiest way to do this is:
+    cd /c/fwrepo
+    git clone https://github.com/sillsdev/fwmeta.git
+
+After cloning, I found it necessary to move all the files up one level in the directory tree as the fwmeta repo created the tree with fwmeta/femeta/* (two levels).
 
 Start by running the `initrepo --reset` script. On Windows, open a Git Bash window. Then run the following commands:
 
