@@ -63,6 +63,7 @@ This might ask if you want to continue because it doesn't recognize Gerrit's pub
 **Important:** before starting this step you MUST register your SSH key and obtain permission to be part of the project as described above.
 
 You will need to clone a copy of fwmeta. The easiest way to do this is:
+
     cd /c/fwrepo
     git clone https://github.com/sillsdev/fwmeta.git
 
