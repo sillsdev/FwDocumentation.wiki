@@ -45,3 +45,9 @@ Occassionally some tests fail for no apparent reason - they'll probably pass whe
 Instead, go on the build status page of the failing build (e.g. .../Gerrit-FieldWorks-Linux-any-develop-debug/1072/) on _internal Jenkins_. There you'll find _"Retrigger"_ and _"Retrigger All"_ links. The former rebuilds just on the current platform, the other on both Windows and Linux.
 
 Another option is to use the _"Query and Trigger Gerrit Patches"_ link on the main page of internal Jenkins. This allows to query for changes, e.g. `status:open project:FieldWorks` and triggering specific patchsets.
+
+## Rebasing merges
+
+When you upload a merge commit for review you might have to rebase it because someone else checked in a change in the meantime. Instead of aborting the change and starting over, you can run
+
+    git rebase --preserve-merges <whatever>
