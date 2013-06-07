@@ -23,5 +23,10 @@ However, the first option has the advantage that ReSharper will pick up any chan
 
 Install the piglatin font (by right-clicking on `$FWROOT/DistFiles/Graphite/pl/piglatin.ttf` and selecting _Install_).
 
+## Set "Keep tabs" in Visual Studio Text Editor
+In Tools->Options
+Text Editor->C#->Tabs
+Select the "Keep tabs" radio option. 
+(Tab size & indent size should both be 4)
 
 ... more to come here ...
