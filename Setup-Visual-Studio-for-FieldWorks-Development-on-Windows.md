@@ -29,4 +29,12 @@ Install the piglatin font (by right-clicking on `$FWROOT/DistFiles/Graphite/pl/p
 Select the "Keep tabs" radio option. 
 (Tab size & indent size should both be 4)
 
+## Add Build Remakefw to External Tools
+Click `Tools->External Tools...`
+Click Add.
+Title: Build Remakefw
+Command: `$FWROOT\Build\build.bat`
+Arguments: `/t:remakefw`
+Initial directory: `$FWROOT\Build`
+
 ... more to come here ...
