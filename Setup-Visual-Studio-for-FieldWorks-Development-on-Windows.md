@@ -32,9 +32,10 @@ Select the "Keep tabs" radio option.
 ## Add Build Remakefw to External Tools
 Click `Tools->External Tools...`
 Click Add.
-Title: Build Remakefw
-Command: `$FWROOT\Build\build.bat`
-Arguments: `/t:remakefw`
-Initial directory: `$FWROOT\Build`
+    
+    Title: Build Remakefw
+    Command: `$FWROOT\Build\build.bat`
+    Arguments: `/t:remakefw`
+    Initial directory: `$FWROOT\Build`
 
 ... more to come here ...
