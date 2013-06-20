@@ -62,29 +62,32 @@ If you later need to get more projects or branches, you can execute `initrepo --
 
 ### 3. Install dependencies <a id="dependencies"/>
 
-On Linux you'll have to install additional packages. This can be done by running the provided script:
+On Linux you'll have to install additional packages. You'll have to add some non-standard repositories:
+
+    sudo add-apt-repository "deb http://packages.sil.org/ubuntu $(lsb_release -sc) main"
+    sudo add-apt-repository "deb http://linux.lsdev.sil.org/ubuntu $(lsb_release -sc) main"
+    sudo add-apt-repository "deb http://linux.lsdev.sil.org/ubuntu $(lsb_release -sc)-experimental main"
+
+If you use Debian instead of Ubuntu then you'll have to replace `ubuntu` with `debian`, e.g.
+
+    sudo add-apt-repository "deb http://packages.sil.org/debian $(lsb_release -sc) main"
+
+The additional packages can be installed by running the provided script:
 
     cd fwrepo/fw/Build/Agent
     ./install-deps
 
+While running `./install-deps`, a couple of times you will see a license agreement. Tab to highlight the `OK` button (it doesn't look much like a button... just OK surrounded by angle brackets...) and hit `Enter` to accept and continue.
+
+See [linux.lsdev.sil.org/wiki/index.php/Set_up_new_FieldWorks_development_workstation](http://linux.lsdev.sil.org/wiki/index.php/Set_up_new_FieldWorks_development_workstation) for more information (e.g., on setting up MonoDevelop).
+
+If you're new to Linux you might also want to install synaptic, a package manager. Get it by executing the command line
+
+    sudo apt-get install synaptic
+
 JohnT added the following notes after doing this once...sorry I didn't keep sufficiently detailed notes to do a good job of this, please enhance it if you can.
 
-You will probably need to set up some non-standard package repositories:
-
-    deb http://packages.sil.org/ubuntu precise main
-    deb http://linux.lsdev.sil.org/ubuntu precise-experimental main
-
-One way to do this is synaptic, a package for managing package downloads. Get it by executing the command line
-
-    Sudo apt-get install synaptic
-
-Then Sudo synaptic, ...todo: add instructions for adding the package sources above.
-
 At some point in the process I needed the package at http://packages.sil.org/. Right-click to download the link...todo: do what with it?
-
-While running ./install-deps, a couple of times you will see a license agreement. Tab to highlight the OK button (it doesn't look much like a button...just OK surrounded by angle brackets...) and hit Enter to accept and continue.
-
-See linux.lsdev.sil.org/wiki/index.php/Set_up_new_FieldWorks_development_workstation for more information (e.g., on setting up MonoDevelop).
 
 ### 4. Building FieldWorks <a id="building"/>
 
