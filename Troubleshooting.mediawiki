@@ -55,3 +55,14 @@ EberhardB: When you create the feature branch you can add another parameter what
 
 ===Joining Work on a Feature===
 
+== Problems with git==
+
+To recover from problems with git when you try do update your repo and you get unexpected rebase conflicts, you can try the following in git bash:
+
+    cd fwrepo/fw
+    git rebase --abort
+    git fetch origin
+    git checkout develop
+    git reset --hard remotes/origin/develop
+
+This basically throws away any local changes and sets the <code>develop</code> branch to the commit the remote repo has for the <code>develop</code> branch.
