@@ -10,12 +10,12 @@ The typical workflow for a developer looks like this:
 
 1. Developer clones the remote git repo ([one-time setup](https://github.com/sillsdev/FwDocumentation/wiki/Getting-Started-with-FieldWorks-Development#wiki-clone))
 2. When starting a new task the developer pulls the latest changes from the remote git repository
-3. He creates a new feature branch based on the tip of the develop branch locally on his machine (e.g. feature/FWR-1234)
+3. He creates a new feature branch based on the tip of the develop branch locally on his machine (e.g. feature/FWR-1234 -- In Git GUI, choose Tools > 0_Feature > 0_Start, and enter the request number from JIRA)
 4. He makes changes to the code
 5. He commits the changes to his local git repository
 6. Repeat step 4 and 5 until the task is done
 7. Optionally he can squash multiple (local) commits into one to clean up the commit history
-8. He submits the changes to Gerrit for code review. *Each commit* appears as one code review task in Gerrit
+8. He submits the changes to Gerrit for code review. *Each commit* appears as one code review task in Gerrit, so when making multiple commits for the same feature, it is best to choose the Amend Last Commit radio button in Git GUI
 9. As soon as a commit is pushed to Gerrit for review, Jenkins pulls the changes and triggers a build which will run all the tests. If Jenkins can’t build with the changes or tests fail, the developer gets informed and continues with step 4
 10. Someone else reviews the code changes on Gerrit. If the changes need to be improved, the developer gets informed and continues with step 4
 11. Gerrit merges the changes to the _develop_ branch
