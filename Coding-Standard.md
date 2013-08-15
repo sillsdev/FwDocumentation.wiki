@@ -22,3 +22,7 @@ The format of the commit message will be checked when committing a change to git
 * tab size is 4 characters
 
 Again, whitespace rules will be checked when committing a change to git.
+
+## Palaso Coding Standards
+
+Although FieldWorks is not itself a Palaso project, we frequently work with Palaso code.  [Here is a link to the Palaso coding standards](https://docs.google.com/document/d/1t4QVHWwGnrUi036lOXM-hnHVn15BbJkuGVKGLnbo4qk/edit#heading=h.oqp1hgsjndtl).
