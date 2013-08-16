@@ -10,6 +10,8 @@ There is a build target, implemented in Build/mkall.targets, called CopyDlls. Th
 
 There is also a comment (which you may or may not trust) saying that "bt267 specifies the chorus-precise64-WeSay1.4Mono build". (Most likely the comment is right, if it has been updated to describe the build actually used in the download.)
 
+## Matching build targets to URLs
+
 To check it, go to the page (e.g., http://build.palaso.org/viewType.html?buildTypeId=bt267). Near the top left of the page is the project name and branch.
 
 To find one of the magic codes, go to http://build.palaso.org/overview.html. Select the project and then the branch. The string at the end of the page URL will be something like buildTypeId=bt267. The bt267 part is what you need to insert into an address like the above to get artifacts from that branch.
