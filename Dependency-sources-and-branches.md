@@ -45,3 +45,5 @@ IPC Library :: IPC-Precise64 provides IPCFramework.*=>lib/ReleaseMono
 L10NSharp :: L10NSharp Mono continuous provides L10NSharp.dll=>lib/common
 
 Libraries :: icucil-win32-default Continuous provides icu*.dll=>lib/ReleaseMono
+
+Now, I very likely need to debug into Chorus, also.
