@@ -15,3 +15,18 @@ There is also a comment (which you may or may not trust) saying that "bt267 spec
 To check it, go to the page (e.g., http://build.palaso.org/viewType.html?buildTypeId=bt267). Near the top left of the page is the project name and branch.
 
 To find one of the magic codes, go to http://build.palaso.org/overview.html. Select the project and then the branch. The string at the end of the page URL will be something like buildTypeId=bt267. The bt267 part is what you need to insert into an address like the above to get artifacts from that branch.
+
+## Figuring out how TeamCity builds it.
+
+### Repository and branch
+
+If you have sufficient privileges on TeamCity (I don't think a guest login will show the link at all), then when you are on the page for a particular TC build there is a link in the top right called Edit Configuration Settings. This has all the details of the process used to build the artifacts. In particular, see section 2 Version Control Settings. Near the top left is "VCS root". There is an edit link. Click this. Here you will find all the basic information:
+
+- Pull Changes from (e.g., http://hg.palaso.org/chorus)
+- Default branch: (e.g., WeSay1.4Mono)
+
+This tells you all you need to know to pull the source code used to build this set of artifacts and get on the right branch of that repository.
+
+### Dependencies
+
+Then next critical thing if you want to build it yourself is its dependencies (section 6). For example, among other things, chorus-precise64-WeSay1.4Mono build depends on  Palaso Library :: palaso-precise64-DefaultMono Continuous (last successful build). From that build, the Palaso.dll artifact (and several others) must be copied to lib/Release in the Chorus code. This tells you exactly which artifacts you need to download if you only need to build Chorus; if you want to build Palaso also, it tells you which TeamCity project to analyze to figure out how to get that.
