@@ -30,3 +30,18 @@ This tells you all you need to know to pull the source code used to build this s
 ### Dependencies
 
 Then next critical thing if you want to build it yourself is its dependencies (section 6). For example, among other things, chorus-precise64-WeSay1.4Mono build depends on  Palaso Library :: palaso-precise64-DefaultMono Continuous (last successful build). From that build, the Palaso.dll artifact (and several others) must be copied to lib/Release in the Chorus code. This tells you exactly which artifacts you need to download if you only need to build Chorus; if you want to build Palaso also, it tells you which TeamCity project to analyze to figure out how to get that.
+
+## Example
+
+As an example, here's what I deduced on August 16, 2013 about how to build the right version of FlexBridge to go with the develop branch of FieldWorks on Linux. First, Randy told me I need the default branch of FlexBridge. (Where could I have determined that??). I'm using a 64-bit version of Precise, so that means the FLEx Bridge-default-Precise64-Continuous TC task. Configuration of that tells me to get the FlexBridge code from http://hg.palaso.org/fwbridge and check out the default branch.
+
+Next, it tells me I need to get several things from FLEx Bridge-default :: Flex Bridge-Alpha-Chorus-Precise64 Continuous: Autofac.dll, Mercurial-i686.zip, Mercurial-x86_64.zip  (to lib/common); Chorus.exe, LibChorus.dll, ChorusMerge.exe, and LibChorus.TestUtilties.dll to llib/{Release/Debug}Mono.
+Also, from  FLEx Bridge-default :: Flex Bridge-Alpha-Palaso-Precise64 Continuous I need Palaso.dll, Palaso.TestUtilities.dll, PalasoUiWindowsForms.dll, and Palaso.Lift.dll to lib/{ReleaseDebug}Mono.
+
+Helpprovider :: Helpprovider provides Vulcan.Uczniowie.HelpProvider.dll=>lib/common
+
+IPC Library :: IPC-Precise64 provides IPCFramework.*=>lib/ReleaseMono
+
+L10NSharp :: L10NSharp Mono continuous provides L10NSharp.dll=>lib/common
+
+Libraries :: icucil-win32-default Continuous provides icu*.dll=>lib/ReleaseMono
