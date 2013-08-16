@@ -46,4 +46,4 @@ L10NSharp :: L10NSharp Mono continuous provides L10NSharp.dll=>lib/common
 
 Libraries :: icucil-win32-default Continuous provides icu*.dll=>lib/ReleaseMono
 
-Now, I very likely need to debug into Chorus, also.
+Now, I very likely need to debug into Chorus, also. Following the link to FLEx Bridge-default :: Flex Bridge-Alpha-Chorus-Precise64 Continuous and the same process shows me that this code comes from http://hg.palaso.org/chorus branch FlexBridgeAlpha. It needs the same Palaso, HelpProvider, L10NSharp, and ICU stuff as FlexBridge itself.
