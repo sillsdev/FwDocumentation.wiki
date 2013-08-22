@@ -6,7 +6,9 @@ This page is a place to collect things we found out how to do in git
 2. git stash
 3. Usual process to create feature branch...checkout develop, rebase, start feature
 4. git stash pop
+
 Usually your changes are there. If someone else modified the same files you will need to merge.
+
 Todo: describe that process.
 
 ## Commit to a gerrit repo without using FW git gui tools
