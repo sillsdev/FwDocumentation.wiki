@@ -171,7 +171,7 @@ Alternatively on the command line:
 
 If someone else started work on a feature and you want to join working on it, the other person has to create the long-lived feature branch first (see above). Then you can track the feature. Doing so will pull the <code>feature/myfeature</code> branch from the remote repo and set it up as tracking branch.
 
-Open Git Gui. If necessary switch to the feature branch (Branch-->Checkout), then select Tools-->Feature-->Track and enter the name of the feature as argument.
+Open Git Gui. Select Tools-->Feature-->Track and enter the name of the feature as argument.
 
 [[pics/screenshot-gitgui-track-feature.jpg]]
 
