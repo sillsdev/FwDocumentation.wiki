@@ -26,7 +26,11 @@ There's an even more obscure syntax you can use if you haven't installed the git
 
 Todo: describe how to install it.
 
-Todo: describe how to push for review without it. It's something like git push refs/for/feature/Name refs/for/develop, but do NOT try that without checking. The refs/for part is right, you may be able to find it by googling that.
+To push for review without the review tool:
+
+git push origin HEAD:refs/for/develop/feature/Name
+
+(Again, replace feature/Name with the name of your branch, and if necessary "develop" with the name of the branch you are working from.)
 
 ## Recover from committing changes to the wrong branch
 
