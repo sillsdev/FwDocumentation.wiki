@@ -14,6 +14,20 @@ Todo: describe that process.
 ## Commit to a gerrit repo without using FW git gui tools
 This is helpful if some non-flex repo is using git/gerrit, but the add-ons for git gui are not available.
 
+(As usual, use "git branch feature/Name" to make a branch, git checkout feature/Name to start working on it, make some changes, and stage/commit them--I usually use Git gui for that.)
+
+Finally:
+
+git review develop feature/Name
+
+(Replace feature/Name with the name of your branch, and if necessary "develop" with the name of the branch you are working from.)
+
+There's an even more obscure syntax you can use if you haven't installed the git review extension.
+
+Todo: describe how to install it.
+
+Todo: describe how to push for review without it. It's something like git push refs/for/feature/Name refs/for/develop, but do NOT try that without checking. The refs/for part is right, you may be able to find it by googling that.
+
 ## Recover from committing changes to the wrong branch
 
 You just realized that you committed your changes to develop instead of a feature branch...
