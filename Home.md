@@ -7,6 +7,7 @@
 * [Setup Visual Studio for FieldWorks Development on Windows](https://github.com/sillsdev/FwDocumentation/wiki/Setup-Visual-Studio-for-FieldWorks-Development-on-Windows)
 * [Coding Standards] (https://github.com/sillsdev/FwDocumentation/wiki/Coding-Standard)
 * [The Care and Feeding of Data Migrations] (https://github.com/sillsdev/FwDocumentation/wiki/Data-Migrations)
+* [Locating dependencies based on Team City] (https://github.com/sillsdev/FwDocumentation/wiki/Dependency-sources-and-branches)
 
 # Workflow with Git/Gerrit/Jenkins
 * [Workflow Overview](https://github.com/sillsdev/FwDocumentation/wiki/Workflow-Overview)
