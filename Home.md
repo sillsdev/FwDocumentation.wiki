@@ -14,6 +14,7 @@
 * [Workflow Step by Step](https://github.com/sillsdev/FwDocumentation/wiki/Workflow-Step-by-Step)
 * [Release Workflow Steps](https://github.com/sillsdev/FwDocumentation/wiki/Release-Workflow-Steps)
 * [Basic Git](https://github.com/sillsdev/FwDocumentation/wiki/Basic-Git)
+* [Git Tips and Tricks] (https://github.com/sillsdev/FwDocumentation/wiki/Git-tips-and-tricks)
 * [Troubleshooting](https://github.com/sillsdev/FwDocumentation/wiki/Troubleshooting)
 * [What to look for in Code Reviews](https://github.com/sillsdev/FwDocumentation/wiki/Code-Reviews)
 
