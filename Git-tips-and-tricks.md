@@ -59,3 +59,13 @@ git rebase -p --onto feature/LT-14852 72265073df3c23f860a27b076cf5b085c5a82aef^ 
 git checkout feature/LT-14852
 
 At this point you can go into git gui and amend last commit and make sure everything is right.
+
+## Make a local branch "track" a remote one
+
+This is the main way you get a shared branch on your system so you can check it out and work on it.
+
+git someBranch --track branch origin/someBranch 
+
+You don't have to use the same name for your local branch but it is much less confusing.
+
+Often you will next want to use "git checkout someBranch" to start working on it
