@@ -9,7 +9,13 @@ This page is a place to collect things we found out how to do in git
 
 Usually your changes are there. If someone else modified the same files you will need to merge.
 
-Todo: describe that process.
+## Handle conflicts in a merge
+
+git mergetool
+
+This will take you through the problem files one at a time. For each pair you will typically hit return and be thrown into your favorite gui tool for resolving conflicts.
+
+You can configure what that tool is...even to be P4Merge. Todo: describe how.
 
 ## Commit to a gerrit repo without using FW git gui tools
 This is helpful if some non-flex repo is using git/gerrit, but the add-ons for git gui are not available.
