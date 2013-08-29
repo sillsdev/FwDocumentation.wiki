@@ -43,6 +43,8 @@ On the dialog "Configuring the line ending conversions" select **"Checkout Windo
 
 The first time you start Git Bash, you will want to enable paste. Click the icon in the upper-left corner of the window and choose Properties. In the Options tab, make sure the Edit Options checkbox on the right side labeled QuickEdit Mode is checked. Then when you are using Gerrit and you use the little clipboard icon to copy a git command to the Windows clipboard, you can enter it in Git Bash by right-clicking in the window.
 
+If you are running with user access control enabled, you will need to run git bash as an administrator in order for it to be able to save this setting.
+
 ### 2. Getting the git repos <a id="clone"/>
 
 Start by cloning the `fwmeta.git` repo and running the `initrepo` script. On Windows, open a Git Bash window. Then run the following commands. It is assumed that you will install the FieldWorks source code in subdirectories of `c:\fwrepo`. If you want to put it somewhere else or if you're running Linux you will have to adjust the commands accordingly:
