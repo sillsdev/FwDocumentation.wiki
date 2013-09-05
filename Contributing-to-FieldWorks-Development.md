@@ -16,7 +16,8 @@ The following steps are required for setting up for FieldWorks development:
 1. [Install Required Software](#install)
 2. [Getting the git repos](#clone)
 3. [Install dependencies](#dependencies)
-4. [Building FieldWorks](#building)
+4. [Set the Registry Key] (#registry)
+5. [Build FieldWorks](#building)
 
 ### 1. Install Required Software <a id="install"/>
 
@@ -91,9 +92,30 @@ JohnT added the following notes after doing this once...sorry I didn't keep suff
 
 At some point in the process I needed the package at http://packages.sil.org/. Right-click to download the link...todo: do what with it?
 
-### 4. Building FieldWorks <a id="building"/>
+### 4. Set the Registry Key <a id="registry"/>
 
-See the [building FieldWorks](Building-with-msbuild-or-xbuild) wiki page.
+#### Windows x64
+
+If you have not installed FieldWorks using an installer, you will need to create the following registry keys for certain unit tests to pass and possibly for dialogs to work, and to access FlexBridge (bridge to Chorus, used for collaboration features):
+
+    [HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\SIL\FieldWorks]
+    
+    [HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\SIL\Flex Bridge]
+    
+    [HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\SIL\Flex Bridge\8]
+    "InstallationDir"="C:\\path-to-fwbridge-repo\\output\\Debug"
+
+#### Windows x32
+
+The first key may not be required; for others, omit `Wow6432Node\` from all keys (I'm pretty sure--does anybody even use x32 anymore?)
+
+#### Linux
+
+If you're using Linux, you're probably bright enough to figure this out (read: I have no idea; you're on your own.  Maybe another developer will improve this?)
+
+### 5. Build FieldWorks <a id="building"/>
+
+See the [Building FieldWorks](Building-with-msbuild-or-xbuild) wiki page.
 
 ## Contributing Code
 ### General remarks
