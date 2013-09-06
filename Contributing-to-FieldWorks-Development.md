@@ -100,18 +100,16 @@ If you have not installed FieldWorks using an installer, you will need to create
 
     [HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\SIL\FieldWorks]
     
-    [HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\SIL\Flex Bridge]
-    
     [HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\SIL\Flex Bridge\8]
     "InstallationDir"="C:\\path-to-fwbridge-repo\\output\\Debug"
 
-#### Windows x32
+#### Windows x86
 
-The first key may not be required; for others, omit `Wow6432Node\` from all keys (I'm pretty sure--does anybody even use x32 anymore?)
+The first key may not be required; for others, omit `Wow6432Node\` from all keys (I'm pretty sure--does anybody even use 32-bit machines anymore?)
 
 #### Linux
 
-If you're using Linux, you're probably bright enough to figure this out (read: I have no idea; you're on your own.  Maybe another developer will improve this?)
+If you're using Linux, you're probably bright enough to figure this out (i.e., I have no idea; you're on your own.  Maybe another developer will improve this?)
 
 ### 5. Build FieldWorks <a id="building"/>
 
