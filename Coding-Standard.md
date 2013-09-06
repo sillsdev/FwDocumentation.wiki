@@ -1,5 +1,3 @@
-# Coding Standard
-
 ## Commit Message
 
 The commit message should start with a single line that is no more than 62 characters long and that describes the changeset concisely (similar to the subject in an email), followed by a blank line, followed by a more detailed explanation with lines less than 75 characters long.
