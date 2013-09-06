@@ -9,6 +9,7 @@ To update our custom mono to a newer upstream version, you basically need to do 
 
 More in detail this involves the following commands in a git-bash (on Windows) or terminal window:
 
+## Simple merge
 ### Fetch upstream mono
 
     cd fwrepo/mono
@@ -84,3 +85,40 @@ If everything compiled and installed successfully you should start FW and test t
 
     git review
 
+## Alternative: Cherry-pick our changes
+
+Especially when moving to a new major mono version that is released on a new branch it might be easier to start with the new branch and cherry-pick our changes.
+
+You start by fetching the upstream repo (see above).
+
+### Create a feature branch
+
+Create a feature branch based on the upstream tag 'mono-3.2.1' and _merge_ our develop branch into this branch.
+
+    git checkout -b feature/mono-3.2.1 mono-3.2.1
+    git branch --set-upstream-to=develop
+    git merge -s ours -m "Use upstream tag 'mono-3.2.1' as new base for develop" develop
+
+### Cherry-pick unique changes
+
+Get the list of changes that we will need to apply. These are all changes that are on develop but not on the upstream branch. As upstream branch (upstream/mono-2-10) the branch should be specified that last served as base for develop.
+
+    git log --reverse --oneline develop ^upstream/mono-2-10 | cut -d' ' -f1 > /tmp/commits
+
+Then cherry-pick the changes:
+
+    cat /tmp/commits | while read LINE; do echo "Cherry-picking $LINE" && git cherry-pick -x $LINE || break ; done
+
+It is very likely that cherry-picks fail. If it fails because of conflicting changes you should resolve the conflicts by running
+
+    git mergetool
+
+and then committing the change with
+
+    git commit
+
+But it's also possible that the cherry-pick fails because the change has been applied in the upstream branch. Either way you should remove the sha's of the commits up to the failing one from /tmp/commits and run the cherry-picking command from above again until all changes are either cherry-picked or determined obsolete.
+
+Be careful when resolving conflicts that only introduce whitespace differences. The upstream change should have priority even if the formatting is off.
+
+The rest of the process is the same as above. Start with creating a new version number to make our custom mono unique (see above).
