@@ -26,6 +26,7 @@
 * [Tips and Tricks](https://github.com/sillsdev/FwDocumentation/wiki/Tips-and-Tricks)
 * [[Gendarme]]
 * Dealing with [[Dispose]] issues
+* [Updating Mono to a newer upstream version](https://github.com/sillsdev/FwDocumentation/wiki/Updating-Mono-to-a-Newer-Upstream-Version)
 
 # Administration
 * [Adding a new repo](https://github.com/sillsdev/FwDocumentation/wiki/Setting-up-a-new-project-in-Gerrit)
