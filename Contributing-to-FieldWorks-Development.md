@@ -42,7 +42,7 @@ On the dialog "Configuring the line ending conversions" select **"Checkout Windo
 
 ##### Set Git Bash options
 
-The first time you start Git Bash, you will want to enable paste. Click the icon in the upper-left corner of the window and choose Properties. In the Options tab, make sure the Edit Options checkbox on the right side labeled QuickEdit Mode is checked. Then when you are using Gerrit and you use the little clipboard icon to copy a git command to the Windows clipboard, you can enter it in Git Bash by right-clicking in the window.
+The first time you start Git Bash (on Windows), you will want to enable paste. Click the icon in the upper-left corner of the window and choose Properties. In the Options tab, make sure the Edit Options checkbox on the right side labeled QuickEdit Mode is checked. Then when you are using Gerrit and you use the little clipboard icon to copy a git command to the Windows clipboard, you can enter it in Git Bash by right-clicking in the window.
 
 If you are running with user access control enabled, you will need to run git bash as an administrator in order for it to be able to save this setting.
 
@@ -115,6 +115,43 @@ The first key may not be required; for others, omit `Wow6432Node\` from all keys
 If you're using Linux, you're probably bright enough to figure this out (i.e., I have no idea; you're on your own.  Maybe another developer will improve this?)
 
 ### 5. Build FieldWorks <a id="building"/>
+
+#### Linux
+
+On Linux you'll have to build mono and related projects first:
+
+    sudo -v
+    for repo in libgdiplus mono mono-basic gtk-sharp; do
+      cd ~/fwrepo/mono/$repo
+    
+      # use ccache
+      export PATH=/usr/lib/ccache:/usr/local/bin:$PATH
+      MONO_PREFIX=/usr/local
+    
+      AUTOGEN_CMD="./autogen.sh"
+      if [ $repo = "gtk-sharp" ]; then
+        AUTOGEN_CMD="./bootstrap-2.12"
+      fi
+    
+      [ -e configure ] || NOCONFIGURE=1 $AUTOGEN_CMD
+      ./configure --prefix=$MONO_PREFIX
+      make && sudo make install
+    done
+
+Create mono wrapper script. This helps debugging and running the app in MonoDevelop.
+
+    cd $(mktemp -d)
+    wget http://linux.lsdev.sil.org/downloads/fieldworks-dev/mono-fw
+    sudo cp mono-fw /usr/local/bin
+    sudo chmod +x /usr/local/bin/mono-fw
+    TRASH=$(mktemp mono-real-trashed-XXXXX)
+    echo If present, existing /usr/local/bin/mono-real file being preserved as $TRASH
+    sudo mv /usr/local/bin/mono-real $TRASH || true
+    sudo cp -a /usr/local/bin/mono{,-real}
+    sudo cp -a /usr/local/bin/mono-fw /usr/local/bin/mono
+
+For detailed instructions see [Set up new FieldWorks development workstation](http://linux.lsdev.sil.org/wiki/index.php/Set_up_new_FieldWorks_development_workstation).
+#### Linux and Windows
 
 See the [Building FieldWorks](Building-with-msbuild-or-xbuild) wiki page.
 
