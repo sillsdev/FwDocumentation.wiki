@@ -67,6 +67,9 @@ If you later need to get more projects or branches, you can execute `initrepo --
 
 On Linux you'll have to install additional packages. You'll have to add some non-standard repositories:
 
+    cd /tmp
+    wget -O - http://packages.sil.org/sil.gpg | sudo apt-key add -
+    wget -O - http://linux.lsdev.sil.org/downloads/sil-testing.gpg | sudo apt-key add -
     sudo add-apt-repository "deb http://packages.sil.org/ubuntu $(lsb_release -sc) main"
     sudo add-apt-repository "deb http://linux.lsdev.sil.org/ubuntu $(lsb_release -sc) main"
     sudo add-apt-repository "deb http://linux.lsdev.sil.org/ubuntu $(lsb_release -sc)-experimental main"
