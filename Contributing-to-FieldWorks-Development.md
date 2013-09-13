@@ -104,7 +104,7 @@ If you have not installed FieldWorks using an installer, you will need to create
     [HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\SIL\FieldWorks]
     
     [HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\SIL\Flex Bridge\8]
-    "InstallationDir"="C:\\path-to-fwbridge-repo\\output\\Debug"
+    "InstallationDir"="C:\path-to-fwbridge-repo\output\Debug"
 
 #### Windows x86
 
