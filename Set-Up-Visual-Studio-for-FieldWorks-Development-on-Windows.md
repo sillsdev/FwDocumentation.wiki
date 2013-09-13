@@ -23,7 +23,7 @@ Install the piglatin font (by right-clicking on `$FWROOT/DistFiles/Graphite/pl/p
 
 ## Set "Keep tabs" in Visual Studio Text Editor
 `Tools->Options`
-`Text Editor->C#->Tabs`
+`Text Editor->All Languages->Tabs`
 Select the "Keep tabs" radio option. 
 (Tab size & indent size should both be 4)
 
