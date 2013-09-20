@@ -20,7 +20,7 @@ Sometimes you make same changes but then realize that this approach won't solve 
 
 ## Handle conflicts in a merge
 
-git mergetool
+    git mergetool
 
 This will take you through the problem files one at a time. For each pair you will typically hit return and be thrown into your favorite gui tool for resolving conflicts.
 
@@ -33,7 +33,7 @@ This is helpful if some non-flex repo is using git/gerrit, but the add-ons for g
 
 Finally:
 
-git review develop feature/Name
+    git review develop feature/Name
 
 (Replace feature/Name with the name of your branch, and if necessary "develop" with the name of the branch you are working from.)
 
@@ -43,7 +43,7 @@ Todo: describe how to install it.
 
 To push for review without the review tool:
 
-git push origin HEAD:refs/for/develop/feature/Name
+    git push origin HEAD:refs/for/develop/feature/Name
 
 (Again, replace feature/Name with the name of your branch, and if necessary "develop" with the name of the branch you are working from.)
 
@@ -51,7 +51,7 @@ git push origin HEAD:refs/for/develop/feature/Name
 
 You just realized that you committed your changes to develop instead of a feature branch...
 
-git log
+    git log
 
 Will produce something like
 
@@ -63,15 +63,15 @@ Will produce something like
 
 You need to copy the SHA code (from the commit line above).
 
-git branch feature/LT-14852
+    git branch feature/LT-14852
 
 (Makes your feature branch...give it your own name, of course)
 
-git rebase -p --onto feature/LT-14852 72265073df3c23f860a27b076cf5b085c5a82aef^ develop
+    git rebase -p --onto feature/LT-14852 72265073df3c23f860a27b076cf5b085c5a82aef^ develop
 
 (Replace feature/LT-14852 with the name of your feature, 72265073df3c23f860a27b076cf5b085c5a82aef with your SHA, and develop with the name of the branch you accidentally committed to...often develop will be right. Keep the "^" character at the end of the SHA.)
 
-git checkout feature/LT-14852
+    git checkout feature/LT-14852
 
 At this point you can go into git gui and amend last commit and make sure everything is right.
 
@@ -79,8 +79,8 @@ At this point you can go into git gui and amend last commit and make sure everyt
 
 This is the main way you get a shared branch on your system so you can check it out and work on it.
 
-git someBranch --track branch origin/someBranch 
+    git someBranch --track branch origin/someBranch 
 
 You don't have to use the same name for your local branch but it is much less confusing.
 
-Often you will next want to use "git checkout someBranch" to start working on it
+Often you will next want to use `git checkout someBranch` to start working on it
