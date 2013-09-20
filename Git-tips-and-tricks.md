@@ -9,6 +9,15 @@ This page is a place to collect things we found out how to do in git
 
 Usually your changes are there. If someone else modified the same files you will need to merge.
 
+## Archive temporary changes
+
+Sometimes you make same changes but then realize that this approach won't solve the problem. Yet you wrote some nice code that you'd like to keep so that you can reuse or consult it later. In between all the changed files are some changes that you also need for the different approach. The way to do this is to commit your changes to a local branch, then reset your workspace to the state it had before the commit:
+
+    git commit ...                           # commit your changes
+    git checkout -b failedApproach           # create a new branch "failedApproach"
+    git checkout feature/originalBranch      # switch back to your topic branch
+    git reset HEAD^                          # undo the commit on feature/originalBranch
+
 ## Handle conflicts in a merge
 
 git mergetool
@@ -75,12 +84,3 @@ git someBranch --track branch origin/someBranch
 You don't have to use the same name for your local branch but it is much less confusing.
 
 Often you will next want to use "git checkout someBranch" to start working on it
-
-## Archive some temporary changes
-
-Sometimes you make same changes but then realize that this approach won't solve the problem. Yet you wrote some nice code that you'd like to keep so that you can reuse or consult it later. In between all the changed files are some changes that you also need for the different approach. The way to do this is to commit your changes to a local branch, then reset your workspace to the state it had before the commit:
-
-    git commit ...                           # commit your changes
-    git checkout -b failedApproach           # create a new branch "failedApproach"
-    git checkout feature/originalBranch      # switch back to your topic branch
-    git reset HEAD^                          # undo the commit on feature/originalBranch
