@@ -39,7 +39,7 @@ After creating accounts on Gerrit, GitHub, and Jenkins please send an email to _
 
 Uploading changes to Gerrit is done through ssh. Gerrit needs to know your public key for identification. This means that you have to create and upload an ssh key. If you are setting up on more than one computer, it is OK (and more secure, Eberhard says) to make a new one for each computer.
 
-When you have git installed run `git gui` (on the Windows Start Menu, choose Programs > Git > Git GUI, or run `git gui` in a terminal in Linux). Choose Help > Show SSH Key and click on the click the _Generate Key_ button. When the key is generated click on the _Copy To Clipboard_ button. Then log in to [Gerrit](https://gerrit.lsdev.sil.org) and go to `Settings`, `SSH Public Keys` tab. Click the `Add Key` button and paste your SSH key from the clipboard.
+When you have git installed run `git gui` (on the Windows Start Menu, choose Programs > Git > Git GUI, or run `git gui` in a terminal in Linux). Choose Help > Show SSH Key and click on the click the _Generate Key_ button. When the key is generated click on the _Copy To Clipboard_ button. Then log in to [Gerrit](https://gerrit.lsdev.sil.org) and go to `<your username in the upper-right corner>`, `Settings`, `SSH Public Keys` tab. Click the `Add Key` button and paste your SSH key from the clipboard.
 
 To verify your SSH key is working correctly, open a terminal window (on Windows: git bash window) and connect to Gerrit's SSHD port (replacing _firstname_lastname_ with your gerrit username):
 
