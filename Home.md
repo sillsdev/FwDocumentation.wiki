@@ -1,5 +1,6 @@
 ## Transition to Google Apps (core developers)
 
+* Migration will take place throughout October 2013
 * [Gerrit and Transition to Google Apps](https://github.com/sillsdev/FwDocumentation/wiki/Gerrit-and-Transition-to-Google-Apps)--**Read carefully before logging in to Gerrit**
 * [Other information regarding the transition to Google Apps](https://github.com/sillsdev/FwDocumentation/wiki/Transition-to-Google-Apps)
 
