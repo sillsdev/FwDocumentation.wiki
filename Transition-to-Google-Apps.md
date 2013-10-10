@@ -2,7 +2,7 @@
 
 ## For your migration
 
-Each individual will need to review the checklist at http://googleapps.sil.org/data-migration-1 and fill out the questionnaire whose link is at the top of that page before your individual account is migrated.  This lets the migration team know what all (messages, calendar, etc.) will need to be migrated for you.  A migration specialist will work with you personally (commandeer your computer for an hour or so) to drag'n'drop emails (and JARMail calendar items) between accounts using Outlook or Thunderbird.
+Each individual will need to review the checklist at http://googleapps.sil.org/data-migration-1 and fill out the questionnaire whose link is at the top of that page before your individual account is migrated.  This lets the migration team know what all (messages, calendar, etc.) will need to be migrated for you.  A migration specialist will work with you personally (commandeer your computer for an hour or so) to drag'n'drop emails (and JARMail calendar items) between accounts using Outlook or Thunderbird.  You may wish to back up before migration.
 
 If you have created your own Google account using your SIL email, [you will need to dissociate your SIL email from that account](https://github.com/sillsdev/FwDocumentation/wiki/Dissociate-Your-SIL-Email-from-Google-Apps) (feel free to manually move document, calendars, and other items associated with that account).
 
