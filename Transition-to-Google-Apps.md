@@ -1,10 +1,10 @@
-### [Gerrit instructions here--read these first](https://github.com/sillsdev/FwDocumentation/wiki/Gerrit-and-Transition-to-Google-Apps)
+### [Gerrit instructions here--read these before logging in to Gerrit](https://github.com/sillsdev/FwDocumentation/wiki/Gerrit-and-Transition-to-Google-Apps)
 
 ## For your migration
 
 Each individual will need to review the checklist at http://googleapps.sil.org/data-migration-1 and fill out the questionnaire whose link is at the top of that page before your individual account is migrated.  This lets the migration team know what all (messages, calendar, etc.) will need to be migrated for you.  A migration specialist will work with you personally (commandeer your computer for an hour or so) to drag'n'drop emails (and JARMail calendar items) between accounts using Outlook or Thunderbird.
 
-If you have created your own Google account using your SIL email, you will need to dissociate that email using Google account settings (feel free to manually move document, calendars, and other items associated with that account).
+If you have created your own Google account using your SIL email, [you will need to dissociate your SIL email from that account](https://github.com/sillsdev/FwDocumentation/wiki/Dissociate-Your-SIL-Email-from-Google-Apps) (feel free to manually move document, calendars, and other items associated with that account).
 
 ### Logging in to multiple accounts
 
@@ -28,6 +28,8 @@ These are tedious.  One option is to:
 
 Unfortunately this will break any links.  If you do not have access to manage a document's sharing, you will have to re-request permission from the owner to use the document with your new account.
 
+### [Gerrit instructions here--read these before logging in to Gerrit](https://github.com/sillsdev/FwDocumentation/wiki/Gerrit-and-Transition-to-Google-Apps)
+
 ### To update your BitBucket account:
 
 * Log in to your existing [BitBucket.org](https://bitbucket.org) account
@@ -35,3 +37,6 @@ Unfortunately this will break any links.  If you do not have access to manage a 
 * If necessary, click the (X) to disconnect your old Google account
 * Click the Connect button next to Google
 * Choose your new, official, SIL account
+
+### To update your Trello account:
+There is a request for Trello to add this feature.  As of September 9, 2013, this feature is in "Next Up" (https://trello.com/c/hpAcP7IS).  So for now, your options are to continue logging in with your old Google account or to create a password exclusively for Trello.
