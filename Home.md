@@ -1,3 +1,8 @@
+## Transition to Google Apps
+
+* [Gerrit and Transition to Google Apps](https://github.com/sillsdev/FwDocumentation/wiki/Gerrit-and-Transition-to-Google-Apps)--**Read carefully before logging in to Gerrit**
+* [Other information regarding the transition to Google Apps](https://github.com/sillsdev/FwDocumentation/wiki/Transition-to-Google-Apps)
+
 ## FieldWorks Developer Documentation
 
 * [Contributing to FieldWorks Development](https://github.com/sillsdev/FwDocumentation/wiki/Contributing-to-FieldWorks-Development)
