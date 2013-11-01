@@ -112,7 +112,7 @@ The first key may not be required; for others, omit `Wow6432Node\` from all keys
 
 #### Linux
 
-If you're using Linux, you're probably bright enough to figure this out (i.e., I have no idea; you're on your own.  Maybe another developer will improve this?)
+Mono simulates a registry for FieldWorks installations at `~/.config/fieldworks/registry` (`~/fwrepo/fw/Output_x86_64/registry` for debug builds; wiped on remake).  Or, you can define an environment variable `FLEXBRIDGEDIR=/path-to-fwbridge-repo/output/DebugMono`; don't forget to export.
 
 ### 5. Build FieldWorks <a id="building"/>
 
@@ -179,4 +179,3 @@ People we know well might be asked to join the core development team. They have 
 * commit the change locally
 * format the patch (`git format-patch -1`)
 * send email with the patch to _gerrit at sil dot org_
-
