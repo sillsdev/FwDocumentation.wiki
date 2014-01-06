@@ -1,9 +1,3 @@
-## Transition to Google Apps (core developers)
-
-* Migration will take place throughout October 2013
-* [Gerrit and Transition to Google Apps](https://github.com/sillsdev/FwDocumentation/wiki/Gerrit-and-Transition-to-Google-Apps)--**Read carefully before logging in to Gerrit**
-* [Other information regarding the transition to Google Apps](https://github.com/sillsdev/FwDocumentation/wiki/Transition-to-Google-Apps)
-
 ## FieldWorks Developer Documentation
 
 * [Contributing to FieldWorks Development](https://github.com/sillsdev/FwDocumentation/wiki/Contributing-to-FieldWorks-Development)
@@ -31,6 +25,7 @@
 * [[Gendarme]]
 * Dealing with [[Dispose]] issues
 * [Updating Mono to a newer upstream version](https://github.com/sillsdev/FwDocumentation/wiki/Updating-Mono-to-a-Newer-Upstream-Version)
+* [2013 Transition to Google Apps (Core Developers)](https://github.com/sillsdev/FwDocumentation/wiki/Transition-to-Google-Apps)
 
 ## Administration
 * [Adding a new repo](https://github.com/sillsdev/FwDocumentation/wiki/Setting-up-a-new-project-in-Gerrit)
