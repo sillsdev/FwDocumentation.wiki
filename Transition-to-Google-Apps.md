@@ -10,7 +10,7 @@ If you have created your own Google account using your SIL email, [you will need
 
 Migration tasks can be made easier by logging in to both accounts at once.  You can choose in each individual browser tab which account is visible.  If you are logging in to other services using Google, you can choose which account to use after clicking "Log In with Google."
 
-### To log in to multiple accounts:
+**To log in to multiple accounts:**
 * Log in to your first account
 * Click your avatar or your email address in the upper-right corner
 * Click "Add Account" in the box that appears
@@ -21,12 +21,13 @@ Logging out of Google will log you out of all accounts in that browser, but you 
 ### Drive and Docs; Calendar
 
 These are tedious.  One option is to:
-
-* share everything your old account owns with your new account,
+* share everything your old account owns with your new account (putting everything in a folder first makes this faster),
 * make a copy in your new account (works for documents but not calendars), and
 * rename all of the copies.
 
 Unfortunately this will break any links.  If you do not have access to manage a document's sharing, you will have to re-request permission from the owner to use the document with your new account.
+
+Another option is Nava Certus, from a Google Apps Authorized Reseller in their Marketplace.  Migrate up to 1GB during a free 5-day trial period.
 
 ### [Gerrit instructions here--read these before logging in to Gerrit](https://github.com/sillsdev/FwDocumentation/wiki/Gerrit-and-Transition-to-Google-Apps)
 
@@ -39,4 +40,4 @@ Unfortunately this will break any links.  If you do not have access to manage a 
 * Choose your new, official, SIL account
 
 ### To update your Trello account:
-There is a request for Trello to add this feature.  As of September 9, 2013, this feature is in "Next Up" (https://trello.com/c/hpAcP7IS).  So for now, your options are to continue logging in with your old Google account or to create a password exclusively for Trello.
+There is a request for Trello to add this feature.  As of December 2, 2013, this request has been demoted to "Ideas" (https://trello.com/c/hpAcP7IS).  So for now, your options are to continue logging in with your old Google account or to create a password exclusively for Trello.  I did manage somehow to get my new Google account associated with my old Trello account, possibly by using the same email address or some combination of logging in to various Google and Trello accounts.
