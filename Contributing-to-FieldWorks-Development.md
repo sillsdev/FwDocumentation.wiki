@@ -104,7 +104,7 @@ If you have not installed FieldWorks using an installer, you will need to create
     [HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\SIL\FieldWorks]
     
     [HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\SIL\Flex Bridge\8]
-    "InstallationDir"="C:\path-to-fwbridge-repo\output\Debug"
+    "InstallationDir"="C:\path-to-flexbridge-repo\output\Debug"
 
 #### Windows x86
 
@@ -112,7 +112,7 @@ The first key may not be required; for others, omit `Wow6432Node\` from all keys
 
 #### Linux
 
-Mono simulates a registry for FieldWorks installations at `~/.config/fieldworks/registry` (`~/fwrepo/fw/Output_x86_64/registry` for debug builds; wiped on remake).  Or, you can define an environment variable `FLEXBRIDGEDIR=/path-to-fwbridge-repo/output/DebugMono`; don't forget to export.
+Mono simulates a registry for FieldWorks installations at `~/.config/fieldworks/registry` (`~/fwrepo/fw/Output_x86_64/registry` for debug builds; wiped on remake).  Or, you can define an environment variable `FLEXBRIDGEDIR=/path-to-flexbridge-repo/output/DebugMono`; don't forget to export or add to your run configuration in MonoDevelop.
 
 ### 5. Build FieldWorks <a id="building"/>
 
