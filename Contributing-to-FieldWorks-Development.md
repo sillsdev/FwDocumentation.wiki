@@ -48,20 +48,20 @@ If you are running with user access control enabled, you will need to run git ba
 
 ### 2. Getting the git repos <a id="clone"/>
 
-Start by cloning the `fwmeta.git` repo and running the `initrepo` script. On Windows, open a Git Bash window. Then run the following commands. It is assumed that you will install the FieldWorks source code in subdirectories of `c:\fwrepo`. If you want to put it somewhere else or if you're running Linux you will have to adjust the commands accordingly:
+Start by cloning the `fwmeta.git` repo and running the `fwmeta/initrepo` script. On Windows, open a Git Bash window. Then run the following commands. It is assumed that you will install the FieldWorks source code in subdirectories of `c:\fwrepo`. If you want to put it somewhere else or if you're running Linux you will have to adjust the commands accordingly:
 
     cd /c/
     git clone git://github.com/sillsdev/fwmeta.git fwrepo
     cd fwrepo
     fwmeta/initrepo
 
-This will ask several questions and give the opportunity to specify the repos that you want to clone, as well as the branches you want to clone.
+(Note that you must run `fwmeta/initrepo` from `fwrepo`, not `fwrepo/fwmeta`.) The initrepo script will ask several questions and give the opportunity to specify the repos that you want to clone, as well as the branches you want to clone.
 
 The following two repos are essential if you make any changes to the FW source code: `FieldWorks` and `FwSampleProjects`.
 
 You need at least the branches `master` and `develop`.
 
-If you later need to get more projects or branches, you can execute `initrepo --modify` to make it give you a chance to change your answers. `initrepo --help` gives full details.
+If you later need to get more projects or branches, you can execute `fwmeta/initrepo --modify` to make it give you a chance to change your answers. `fwmeta/initrepo --help` gives full details.
 
 ### 3. Install dependencies <a id="dependencies"/>
 
