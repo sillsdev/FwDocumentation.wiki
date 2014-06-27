@@ -17,7 +17,7 @@ Or you can import the settings (select "Resharper/Manage Options", Import/Export
 
 However, the first option has the advantage that ReSharper will pick up any changes that might be made to the shared settings file.
 
-## Setup fonts needed for Non-Roman test data
+## Set up fonts needed for Non-Roman test data
 
 Install the piglatin font (by right-clicking on `$FWROOT/DistFiles/Graphite/pl/piglatin.ttf` and selecting _Install_).
 
@@ -27,13 +27,33 @@ Install the piglatin font (by right-clicking on `$FWROOT/DistFiles/Graphite/pl/p
 Select the "Keep tabs" radio option. 
 (Tab size & indent size should both be 4)
 
-## Add Build Remakefw to External Tools
+## Create a solution to run FieldWorks
+Open `C:\fwrepo\fw\Src\Common\FieldWorks\FieldWorks.csproj` in Visual Studio, and add existing projects to the solution. You will probably want the following, along with their associated Tests projects:
+- `C:\fwrepo\fw\Src\Utilities\BasicUtils\BasicUtils.csproj`
+- `C:\fwrepo\fw\Src\Utilities\BasicUtils\BasicUtilsTests\BasicUtilsTests.csproj
+- `C:\fwrepo\fw\Src\Common\COMInterfaces\COMInterfaces.csproj`
+- `C:\fwrepo\fw\Src\Common\CoreImpl\CoreImpl.csproj`
+- `C:\fwrepo\fw\Src\FDO\FDO.csproj`
+- `C:\fwrepo\fw\Src\Common\Controls\FwControls\FwControls.csproj`
+- `C:\fwrepo\fw\Src\FwCoreDlgs\FwCoreDlgControls\FwCoreDlgControls.csproj`
+- `C:\fwrepo\fw\Src\FwCoreDlgs\FwCoreDlgs.csproj`
+- `C:\fwrepo\fw\Src\Common\FwUtils\FwUtils.csproj`
+- `C:\fwrepo\fw\Lib\src\SilUtils\SilUtils.csproj`
+- `C:\fwrepo\fw\Src\TestUtils\TestUtils.csproj`
+- `C:\fwrepo\fw\Src\Common\Controls\Widgets\Widgets.csproj`
+- `C:\fwrepo\fw\Src\XCore\xCore.csproj`
+- `C:\fwrepo\fw\Src\XCore\xCoreInterfaces\xCoreInterfaces.csproj`
+- Any projects and dependencies you are working on, along with their Tests
+
+Unfortunately, Visual Studio does not run well with all of our projects loaded, and will therefore be unable to successfully build your solution. You will need to build from the command line (see the [Building FieldWorks](Building-with-msbuild-or-xbuild) wiki page) or add the build script to your External Tools in Visual Studio.
+
+## Add Build RemakeFW to External Tools (optional)
 Click `Tools->External Tools...`
 Click Add.
     
-    Title: Build Remakefw
+    Title: Build RemakeFW
     Command: `$FWROOT\Build\build.bat`
     Arguments: `/t:remakefw`
     Initial directory: `$FWROOT\Build`
 
-... more to come here ...
+You can also add `/t:mkall` and `/property:action=test` to your External Tools, if you desire.
