@@ -8,7 +8,7 @@ If you don't want to discard everything and start from scratch, you can use
 
     build /t:mkall
 
-to build everything that needs it, based on dependencies.
+(default if no arguments are specified) to build everything that needs it, based on dependencies.
 
 There are several additional command line arguments that may be helpful:
 
