@@ -13,11 +13,11 @@ The FieldWorks project consists of several git repos. To make setup easier we cr
 
 The following steps are required for setting up for FieldWorks development:
 
-1. [Install Required Software](#install-required-software)
-2. [Clone the git repos](#clone-the-git-repos)
-3. [Install dependencies](#install-dependencies)
-4. [Set Registry Keys] (#set-registry-keys)
-5. [Build FieldWorks](#build-fieldworks)
+1. [Install Required Software](#1-install-required-software)
+2. [Clone the git repos](#2-clone-the-git-repos)
+3. [Install dependencies](#3-install-dependencies)
+4. [Set Registry Keys] (#4-set-registry-keys)
+5. [Build FieldWorks](#5-build-fieldworks)
 
 ### 1. Install Required Software
 
@@ -95,7 +95,7 @@ JohnT added the following notes after doing this once...sorry I didn't keep suff
 
 At some point in the process I needed the package at http://packages.sil.org/. Right-click to download the link...todo: do what with it?
 
-### 4. Set the Registry Key
+### 4. Set Registry Keys
 
 #### Windows x64
 
