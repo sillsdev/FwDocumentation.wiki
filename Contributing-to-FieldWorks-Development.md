@@ -4,22 +4,22 @@ Thanks for your interest in contributing to the FieldWorks development!
  
 There are several ways you can contribute to the development of FieldWorks:
 
-* [Contributing code](#code)
+* Contributing code
 * Testing alpha and beta versions
 
-## Getting started with contributing changes <a id="code"/>
+## Getting started with contributing changes
 
 The FieldWorks project consists of several git repos. To make setup easier we created several scripts in the `fwmeta.git` repo.
 
 The following steps are required for setting up for FieldWorks development:
 
-1. [Install Required Software](#install)
-2. [Getting the git repos](#clone)
-3. [Install dependencies](#dependencies)
-4. [Set the Registry Key] (#registry)
-5. [Build FieldWorks](#building)
+1. [Install Required Software](#install-required-software)
+2. [Clone the git repos](#clone-the-git-repos)
+3. [Install dependencies](#install-dependencies)
+4. [Set Registry Keys] (#set-registry-keys)
+5. [Build FieldWorks](#build-fieldworks)
 
-### 1. Install Required Software <a id="install"/>
+### 1. Install Required Software
 
 The following tools are required for FieldWorks development:
 
@@ -46,7 +46,7 @@ The first time you start Git Bash (on Windows), you will want to enable paste. C
 
 If you are running with user access control enabled, you will need to run git bash as an administrator in order for it to be able to save this setting.
 
-### 2. Getting the git repos <a id="clone"/>
+### 2. Clone the git repos
 
 Start by cloning the `fwmeta.git` repo and running the `fwmeta/initrepo` script. On Windows, open a Git Bash window. Then run the following commands. It is assumed that you will install the FieldWorks source code in subdirectories of `c:\fwrepo`. If you want to put it somewhere else or if you're running Linux you will have to adjust the commands accordingly:
 
@@ -63,7 +63,7 @@ You need at least the branches `master` and `develop`.
 
 If you later need to get more projects or branches, you can execute `fwmeta/initrepo --modify` to make it give you a chance to change your answers. `fwmeta/initrepo --help` gives full details.
 
-### 3. Install dependencies <a id="dependencies"/>
+### 3. Install dependencies
 
 On Linux you'll have to install additional packages. You'll have to add some non-standard repositories:
 
@@ -95,7 +95,7 @@ JohnT added the following notes after doing this once...sorry I didn't keep suff
 
 At some point in the process I needed the package at http://packages.sil.org/. Right-click to download the link...todo: do what with it?
 
-### 4. Set the Registry Key <a id="registry"/>
+### 4. Set the Registry Key
 
 #### Windows x64
 
@@ -114,7 +114,7 @@ The first key may not be required; for others, omit `Wow6432Node\` from all keys
 
 Mono simulates a registry for FieldWorks installations at `~/.config/fieldworks/registry` (`~/fwrepo/fw/Output_x86_64/registry` for debug builds; wiped on remake).  Or, you can define an environment variable `FLEXBRIDGEDIR=/path-to-flexbridge-repo/output/DebugMono`; don't forget to export or add to your run configuration in MonoDevelop.
 
-### 5. Build FieldWorks <a id="building"/>
+### 5. Build FieldWorks
 
 #### Linux
 
