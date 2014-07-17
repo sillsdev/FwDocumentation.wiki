@@ -7,7 +7,7 @@ There are several ways you can contribute to the development of FieldWorks:
 * Contributing code
 * Testing alpha and beta versions
 
-The instructions below are for setting up a FieldWorks development environment on Windows.  If you prefer to develop on Linux, please see [this wiki](http://linux.lsdev.sil.org/wiki/index.php/Set_up_new_FieldWorks_development_workstation).
+The instructions below are for setting up a FieldWorks development environment on Windows.  If you prefer to develop on Linux, please see [this wiki](http://linux.lsdev.sil.org/wiki/index.php/Set_up_new_FieldWorks_development_workstation).  Do return here for our [general guidelines for contributing code](#contributing-code)
 
 ## Getting started with contributing changes
 
