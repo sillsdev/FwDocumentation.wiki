@@ -65,9 +65,7 @@ This might ask if you want to continue because it doesn't recognize Gerrit's pub
 You will need to clone a copy of fwmeta. The easiest way to do this is:
 
     cd /c/fwrepo
-    git clone https://github.com/sillsdev/fwmeta.git
-
-After cloning, I found it necessary to move all the files up one level in the directory tree as the fwmeta repo created the tree with fwmeta/femeta/* (two levels).
+    git clone https://github.com/sillsdev/fwmeta.git fwrepo
 
 Start by running the `initrepo --reset` script. On Windows, open a Git Bash window. Then run the following commands:
 
