@@ -32,6 +32,11 @@ To do a release build, add `/property:config=release` to the command line.
 
     build /t:remakefw /p:action=test /p:config=release
 
+## Run Tests
+Note: If you have Fieldworks already installed from an installer, some tests may fail on Windows if the _FieldWorks Remote Database Connector Service_ is running.  Stop this service first in the Windows Component Services.
+
+    build /t:mkall /p:action=test /v:m
+
 ## Build parts  
 It is also possible to build just one or two projects (and their dependencies; we haven't found the equivalent of "-nodep" in MSBuild yet).
 
