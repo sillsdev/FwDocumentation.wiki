@@ -5,7 +5,7 @@ The FieldWorks project consists of several git repos. To make setup easier we cr
 Any core developer should follow the steps in [Contributing to FieldWorks Development](Contributing to FieldWorks Development) first and then perform the following steps:
 
 1. [Register with services](#1-register-with-services-)
-2. [Request Permissions](#2-request-permissions-)
+2. [Request Permissions](#2-request-permissions)
 3. [Upload ssh key](#3-upload-ssh-key-)
 4. [Rerun initrepo](#4-rerun-initrepo-)
 
@@ -31,9 +31,15 @@ In order to be able to restart or kill stuck builds, you need to create an accou
 
 Alternatively, you can just contact a Jenkins administrator for help when the need arises. Build results can be viewed on our [public Jenkins server](http://jenkins.lsdev.sil.org) without being logged in.
 
-# 2. Request Permissions <a id="permissions"/>
+# 2. Request Permissions
+
+## Development Permissions
 
 After creating accounts on Gerrit, GitHub, and Jenkins please send an email to _gerrit at sil.org_ telling your usernames on these three services so that you can be given the correct permissions.
+
+## Google Groups
+
+Apply to join relevant [Google Groups](https://groups.google.com/forum/#!overview), including lingtransoft and chorus-dev.
 
 # 3. Upload ssh key <a id="sshkey"/>
 
