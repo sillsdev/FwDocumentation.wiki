@@ -4,12 +4,12 @@ The FieldWorks project consists of several git repos. To make setup easier we cr
 
 Any core developer should follow the steps in [Contributing to FieldWorks Development](Contributing to FieldWorks Development) first and then perform the following steps:
 
-1. [Register with services](#1-register-with-services-)
+1. [Register with services](#1-register-with-services)
 2. [Request Permissions](#2-request-permissions)
-3. [Upload ssh key](#3-upload-ssh-key-)
-4. [Rerun initrepo](#4-rerun-initrepo-)
+3. [Upload ssh key](#3-upload-ssh-key)
+4. [Rerun initrepo](#4-rerun-initrepo)
 
-# 1. Register with services <a id="register"/>
+# 1. Register with services
 
 ## Gerrit
 
@@ -41,7 +41,7 @@ After creating accounts on Gerrit, GitHub, and Jenkins please send an email to _
 
 Apply to join relevant [Google Groups](https://groups.google.com/forum/#!overview), including lingtransoft and chorus-dev.
 
-# 3. Upload ssh key <a id="sshkey"/>
+# 3. Upload ssh key
 
 Uploading changes to Gerrit is done through ssh. Gerrit needs to know your public key for identification. This means that you have to create and upload an ssh key. If you are setting up on more than one computer, it is OK (and more secure, Eberhard says) to make a new one for each computer.
 
@@ -64,7 +64,7 @@ To verify your SSH key is working correctly, open a terminal window (on Windows:
 
 This might ask if you want to continue because it doesn't recognize Gerrit's public key (fingerprint of Gerrit's public key is `8c:66:e0:e9:f4:f2:ea:90:25:0e:05:76:2b:c1:03:6f`). Answer yes to add the key to the list of authorized keys.
 
-# 4. (Re)run initrepo <a id="clone"/>
+# 4. (Re)run initrepo
 
 **Important:** before starting this step you MUST register your SSH key and obtain permission to be part of the project as described above.
 
