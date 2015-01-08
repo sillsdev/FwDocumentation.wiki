@@ -70,10 +70,8 @@ This might ask if you want to continue because it doesn't recognize Gerrit's pub
 
 You will need to clone a copy of fwmeta. The easiest way to do this is:
 
-    cd /c/fwrepo
-    git clone https://github.com/sillsdev/fwmeta.git fwmeta2
-
-This will result in the directory structure being as follows c:/fwrepo/fwmeta2/fwmeta so it is advised to move fwmeta up one level and deleting the extra level.
+    cd /c
+    git clone https://github.com/sillsdev/fwmeta.git fwrepo
 
 Start by running the `initrepo --reset` script. On Windows, open a Git Bash window. Then run the following commands:
 
