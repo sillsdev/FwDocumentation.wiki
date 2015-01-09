@@ -20,6 +20,7 @@
 ## Other
 * [Rebase vs Merge for submitting features](https://github.com/sillsdev/FwDocumentation/wiki/Rebase-vs-Merge-for-submitting-features)
 * [Building with msbuild/xbuild](https://github.com/sillsdev/FwDocumentation/wiki/Building-with-msbuild-or-xbuild)
+* [Other related repo's](https://github.com/sillsdev/FwDocumentation/wiki/Other-Repo's-Flex-Depends-on-:-Palaso,-Chorus,-FlexBridge...)
 * [Setting up a new project](https://github.com/sillsdev/FwDocumentation/wiki/Setting-up-a-new-project)
 * [Tips and Tricks](https://github.com/sillsdev/FwDocumentation/wiki/Tips-and-Tricks)
 * [[Gendarme]]
