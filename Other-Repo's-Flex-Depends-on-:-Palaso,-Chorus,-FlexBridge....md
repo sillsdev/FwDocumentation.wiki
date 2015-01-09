@@ -24,10 +24,15 @@ eg. FwRelatedRepos
 Chorus
      cd /c/FwRelatedRepos
      git clone https://github.com/sillsdev/chorus
+
 FlexBridge
+     cd /c/FwRelatedRepos
      git clone https://github.com/sillsdev/flexbridge
+
 lipPalaso
+     cd /c/FwRelatedRepos
      git clone https://github.com/sillsdev/libpalaso
+
 
 ###4) ???
 
