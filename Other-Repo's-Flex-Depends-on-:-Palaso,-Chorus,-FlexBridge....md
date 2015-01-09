@@ -10,14 +10,14 @@ L1IONSharp      default
 
 Please add more notes that will help any developer who is doing this kind of work.
 
-#1) Debugging:
+###1) Debugging:
 How to track down bugs. 
 
-#2) Steps to Build any of the products.
+###2) Steps to Build any of the products.
 
-#3) How and Where to get the repo's
+###3) How and Where to get the repo's
 
-#4) ???
+###4) ???
 
 5) ???
 
