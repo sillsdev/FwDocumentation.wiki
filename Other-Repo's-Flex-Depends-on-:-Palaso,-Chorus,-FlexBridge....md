@@ -15,7 +15,19 @@ How to track down bugs.
 
 ###2) Steps to Build any of the products.
 
-###3) How and Where to get the repo's
+###3) How and Where to get the repo's 
+(They can be found on www.github.com)
+
+Put Chorus, FlexBridge and LibPalaso in the same root folder.
+eg. FwRelatedRepos
+
+Chorus
+     cd /c/FwRelatedRepos
+     git clone https://github.com/sillsdev/chorus
+FlexBridge
+     git clone https://github.com/sillsdev/flexbridge
+lipPalaso
+     git clone https://github.com/sillsdev/libpalaso
 
 ###4) ???
 
