@@ -33,6 +33,10 @@ lipPalaso
      cd /c/FwRelatedRepos
      git clone https://github.com/sillsdev/libpalaso
 
+ 
+To Find things look here at TeamCity
+http://build.palaso.org/overview.html
+
 
 ###4) ???
 
