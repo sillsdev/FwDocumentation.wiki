@@ -82,8 +82,23 @@ This will ask several questions and give the opportunity to specify the repos th
 
 The following two repos are essential if you make any changes to the FW source code: `FieldWorks` and `FwSampleProjects`.
 
-You need at least the branches `master` and `develop`. Currently you will also need `release/8.0`.
+You need at least the branches `master` and `develop`. "Currently"(currently keeps changing) you will also need `release/8.0`. 
 
 (If you get an immediate "permission denied" message you may not have uploaded your SSH key successfully. Another possibility is that the GitHub server has gone down, or your internet connection. Apparently "permission denied" is a generic message covering all cases where the server does not respond. If you get it at the "Installing Hooks" stage this may be because you failed to upload your public key to Gerrit. Installing hooks should ask for your SSH passphrase.)
 
-(If you later need to get more projects or branches, you can execute `initrepo --modify` to make it give you a chance to change your answers. `initrepo --help` gives full details.)
+(If you later need to get more projects or branches, you can execute `initrepo --modify` to make it give you a chance to change your answers. `initrepo --help` gives full details.) In order to see which branches you can get run the following commands in Git Bash:
+
+    cd /c/fwrepo/fw
+    git ls-remote     (this lists all branches and tags)
+    cd ..
+    fwmeta/initrepo --modify  (put in the branch you want to get, eg hotfix/8.1.3)
+    cd fw
+    git branch -a   (This will show 8.1.3 on remote)
+    git checkout hotfix/8.1.3   (This will produce a local copy)
+
+If initrepo gets deleted which happens sometimes when it is run, then run the following:
+
+    cd /c/fwrepo/fwmeta
+    git checkout initrepo
+    
+    
