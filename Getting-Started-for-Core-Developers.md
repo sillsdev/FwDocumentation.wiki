@@ -96,6 +96,17 @@ You need at least the branches `master` and `develop`. "Currently"(currently kee
     git branch -a   (This will show 8.1.3 on remote)
     git checkout hotfix/8.1.3   (This will produce a local copy)
 
+This did not allow bug fixes to be performed on hotfix/8.1.3 so resulted in the following error:
+    git start task hotfix TryAnIssue
+        "fatal: Cannot setup tracking information; starting point 'origin/hotfix/8.1.3' is not a branch"
+To correct the problem the following commands were performed:
+    git config --add remote.origin.fetch +refs/heads/hotfix/*:refs/remotes/origin/hotfix/*
+and
+    git config --add remote.origin.push +refs/heads/hotfix/*:refs/for/hotfix/*
+
+
+
+
 If initrepo gets deleted which happens sometimes when it is run, then run the following:
 
     cd /c/fwrepo/fwmeta
