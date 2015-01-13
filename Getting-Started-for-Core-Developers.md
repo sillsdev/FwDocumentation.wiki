@@ -98,7 +98,7 @@ You need at least the branches `master` and `develop`. "Currently"(currently kee
 
 This did not allow bug fixes to be performed on hotfix/8.1.3 so resulted in the following error:
     git start task hotfix TryAnIssue
-        "fatal: Cannot setup tracking information; starting point 'origin/hotfix/8.1.3' is not a branch"
+        fatal: Cannot setup tracking information; starting point 'origin/hotfix/8.1.3' is not a branch
 To correct the problem the following commands were performed:
     git config --add remote.origin.fetch +refs/heads/hotfix/*:refs/remotes/origin/hotfix/*
 and
