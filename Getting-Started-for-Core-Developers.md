@@ -104,9 +104,6 @@ To correct the problem the following commands were performed:
 and
     git config --add remote.origin.push +refs/heads/hotfix/*:refs/for/hotfix/*
 
-
-
-
 If initrepo gets deleted which happens sometimes when it is run, then run the following:
 
     cd /c/fwrepo/fwmeta
