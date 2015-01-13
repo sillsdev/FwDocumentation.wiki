@@ -22,16 +22,19 @@ Put Chorus, FlexBridge and LibPalaso in the same root folder.
 eg. FwRelatedRepos
 
 Chorus
-     cd /c/FwRelatedRepos
-     git clone https://github.com/sillsdev/chorus
+
+    cd /c/FwRelatedRepos
+    git clone https://github.com/sillsdev/chorus
 
 FlexBridge
-     cd /c/FwRelatedRepos
-     git clone https://github.com/sillsdev/flexbridge
+
+    cd /c/FwRelatedRepos
+    git clone https://github.com/sillsdev/flexbridge
 
 lipPalaso
-     cd /c/FwRelatedRepos
-     git clone https://github.com/sillsdev/libpalaso
+
+    cd /c/FwRelatedRepos
+    git clone https://github.com/sillsdev/libpalaso
 
  
 To Find things look here at TeamCity
