@@ -14,5 +14,5 @@ This is bad for several reasons:
 4.  click the "Link Another Identity" button; this opens a page that looks like the sign in page
 3.  if you are using another account from the same provider (e.g. two Google accounts), visit that provider's page and log out, then log in with your new ID
 2.  back on the [Gerrit Link Accounts page](https://gerrit.lsdev.sil.org/login/settings/web-identities?link), sign in using the new OpenID provider (such as Yahoo)
-1. You should end up with both your old and new  identities showing on the [Settings/Identities](https://gerrit.lsdev.sil.org/#/settings/web-identities) page 
+1. You should end up with both your old and new  identities showing on the [Settings > Identities](https://gerrit.lsdev.sil.org/#/settings/web-identities) page 
 0. After you do these steps, you can simply log in to Gerrit as you did in the past, using either account.
