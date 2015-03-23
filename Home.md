@@ -26,6 +26,7 @@
 * [[Gendarme]]
 * Dealing with [[Dispose]] issues
 * [Updating Mono to a newer upstream version](https://github.com/sillsdev/FwDocumentation/wiki/Updating-Mono-to-a-Newer-Upstream-Version)
+* [Linking a new Identity to your Gerrit account](https://github.com/sillsdev/FwDocumentation/wiki/Gerrit:-Linking-Accounts)
 * [2013 Transition to Google Apps (Core Developers)](https://github.com/sillsdev/FwDocumentation/wiki/Transition-to-Google-Apps)
 
 ## Administration
