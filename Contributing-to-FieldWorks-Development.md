@@ -29,7 +29,7 @@ The following tools are required for FieldWorks development:
 
 ##### Installation of Git
 
-Download the latest version of msysgit (something like Git-1.7.11-preview20120710.exe). Install it including the git-cheetah extension (in "Select Components" dialog select **"Windows Explorer integration"/"Advanced context menu (git-cheetah plugin)"**).
+Download the latest version of msysgit (something like Git-1.9.5-preview20150319.exe). Install it including the git-cheetah extension (in "Select Components" dialog select **"Windows Explorer integration"/"Advanced context menu (git-cheetah plugin)"**).
 
 On the dialog "Adjusting your PATH environment" you can select any option you want - "Use Git Bash only" is sufficient unless you want to run git commands from the windows command prompt.
 
