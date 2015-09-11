@@ -1,8 +1,8 @@
 `$FWROOT` in the text below simply stands for the root directory of the FieldWorks source tree.
 
-## Visual Studio 2010 ##
+## Visual Studio 2013 ##
 
-Install Visual Studio 2010.
+Install Visual Studio 2013.
 
 Install the components you want. Definitely install Visual C++, Visual C# and the .NET Framework SDK.
 
