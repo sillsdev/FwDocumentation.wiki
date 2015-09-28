@@ -7,7 +7,7 @@ Install Visual Studio 2013.
 Install the components you want. Definitely install Visual C++, Visual C# and the .NET Framework SDK.
 
 ## Using shared settings for ReSharper ##
-If you have ReSharper installed this description assumes that it is version 6.1.
+If you have ReSharper installed this description assumes that it is version 6.1. You can download ReSharper from the Visual Studio Gallery: Open Visual Studio and choose Tools > Extensions and Updates...; then, click Online in the left navigation pane and search for ReSharper. ReSharper requires a license.
 
 You'll find a R# settings file in `$FWROOT\FW.sln.DotSettings`. If you save your solution in VS as `$FWROOT\FW.sln` the shared settings will automatically be picked up.
 
