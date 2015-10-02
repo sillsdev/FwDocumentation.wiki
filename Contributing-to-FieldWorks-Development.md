@@ -38,11 +38,7 @@ Run Windows PowerShell as Administrator and execute the following:
     # automatically confirms installation of each package
     choco feature enable -n=allowGlobalConfirmation
     # Installs git and other helpful tools
-    choco install git
-    choco install gitextensions
-    choco install tortoisegit
-    choco install github
-    choco install kdiff3
+    choco install git gitextensions tortoisegit github kdiff3
     # Allows Git to choose the proper line ending format when checking out and committing files
     git config --global core.autocrlf true
 
