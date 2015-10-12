@@ -1,5 +1,8 @@
 ## FieldWorks Developer Documentation
 
+[NB: For those who are upgrading to new machines, you can expect these temporary issues:
+1. The Graphite lib file needs to be deleted by hand, if you copy your old FW repo from the old computer to the new. We expect to modify the build so it does remove all built artifacts on a 'remakefw' to deal with this issue. 2. There are some new test failures (at least on Windows). We expect those to also be fixed before too much longer.]
+
 * [Contributing to FieldWorks Development](https://github.com/sillsdev/FwDocumentation/wiki/Contributing-to-FieldWorks-Development)
 * [Getting Started for Core Developers](https://github.com/sillsdev/FwDocumentation/wiki/Getting-Started-for-Core-Developers)
 * [Set Up Visual Studio for FieldWorks Development on Windows](https://github.com/sillsdev/FwDocumentation/wiki/Set-Up-Visual-Studio-for-FieldWorks-Development-on-Windows)
