@@ -29,25 +29,17 @@ The following tools are required for FieldWorks development:
 
 ##### Installation of Git
 
-Run Windows PowerShell as Administrator and execute the following:
+Download the latest version of msysgit (something like Git-1.9.5-preview20150319.exe). Install it including the git-cheetah extension (in "Select Components" dialog select **"Windows Explorer integration"/"Advanced context menu (git-cheetah plugin)"**).
 
-    # allows execution of scripts in PowerShell
-    Set-ExecutionPolicy RemoteSigned
-    # installs Chocolatey (a package manager, like aptitude)
-    iex ((new-object net.webclient).DownloadString('https://chocolatey.org/install.ps1'))
-    # automatically confirms installation of each package
-    choco feature enable -n=allowGlobalConfirmation
-    # Installs git and other helpful tools
-    choco install git gitextensions tortoisegit github kdiff3
-    # Allows Git to choose the proper line ending format when checking out and committing files
-    git config --global core.autocrlf true
+On the dialog "Adjusting your PATH environment" you can select any option you want - "Use Git Bash only" is sufficient unless you want to run git commands from the windows command prompt.
 
-Add C:\Program Files\Git\bin to the PATH (for sh.exe, which is needed for some of our custom hooks in Git Gui).
-Create the following Windows Shortcuts:
-* Git Bash 
-`%SystemRoot%\system32\WindowsPowerShell\v1.0\powershell.exe -c "& 'C:\Program Files\Git\bin\sh.exe' -login -i"`
-* Git Gui `"C:\Program Files\Git\mingw64\bin\wish.exe" "C:\Program Files\Git\mingw64\libexec\git-core\git-gui"`
+On the dialog "Configuring the line ending conversions" select **"Checkout Windows-style, commit Unix-style line endings"**.
 
+##### Set Git Bash options
+
+The first time you start Git Bash, you will want to enable paste. Click the icon in the upper-left corner of the window and choose Properties. In the Options tab, make sure the Edit Options checkbox on the right side labeled QuickEdit Mode is checked. Then when you are using Gerrit and you use the little clipboard icon to copy a git command to the Windows clipboard, you can enter it in Git Bash by right-clicking in the window.
+
+If you are running with user access control enabled, you will need to run git bash as an administrator in order for it to be able to save this setting.
 
 ### 2. Clone the git repos
 
