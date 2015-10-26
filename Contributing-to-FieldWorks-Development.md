@@ -62,7 +62,7 @@ If you later need to get more projects or branches, you can execute `fwmeta/init
 
 #### Windows x64
 
-If you have not installed FieldWorks using an installer, you will need to create the following registry keys for certain unit tests to pass and possibly for dialogs to work, and to access FlexBridge (bridge to Chorus, used for collaboration features):
+If you have not installed FieldWorks using an installer, you will need to create the following registry keys for certain unit tests to pass and possibly for dialogs to work, and to access [FlexBridge](https://github.com/sillsdev/FwDocumentation/wiki/Other-Repo's-Flex-Depends-on-:-Palaso,-Chorus,-FlexBridge...) (bridge to Chorus, used for collaboration features):
 
     [HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\SIL\FieldWorks]
     
