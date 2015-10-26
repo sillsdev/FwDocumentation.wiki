@@ -19,7 +19,7 @@ Note: When debugging a problem that occurs before the UI appears, e.g. initting 
 ###2) Steps to Build any of the products.
 See the [FLExBridge ReadMe](https://github.com/sillsdev/flexbridge#readme)
 
-###3) How and Where to get the repo's 
+###3) How and Where to get the repos 
 (They can be found on www.github.com)
 
 Put Chorus, FlexBridge and LibPalaso in the same root folder, e.g. FwRelatedRepos or fwrepo
