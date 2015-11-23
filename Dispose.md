@@ -87,3 +87,33 @@ public MyClass: IDisposable
     }
 }
 </pre>
+
+It can also be helpful to find where an object was created by adding this field to the object:
+
+    private string ObjectCreationPath = System.Environment.StackTrace;
+
+And then in the object's Dispose(bool) method, add:
+
+    System.Diagnostics.Debug.WriteLineIf(!disposing, "Object creation path:" + System.Environment.NewLine + ObjectCreationPath);
+
+This will cause the object to print a stack trace of how it was created, if it is finalized before being disposed.
+
+
+
+Note that a missing dispose might be caused by a variable being assigned to twice. For example, if 
+
+    m_window = new XWindow();
+
+happens twice, then a corresponding 
+
+    m_window.Dispose() 
+
+is not enough.
+
+
+
+If you can not reproduce missing dispose errors using your IDE, you may be able to from the Terminal:
+
+    $ Build/run-in-environ mono --debug Bin/NUnit/bin/nunit-console.exe Output/Debug/xWorksTests.dll -labels -run=SIL.FieldWorks.XWorks
+
+
