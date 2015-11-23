@@ -74,7 +74,7 @@ Note that you might want to run the tests in a xephyr window so that they you ca
 
 ## Localization for Developers (Windows at least; Linux?)
 
-Localizations are not built by default for Debug versions, so under *Tools -> Options -> General (tab) -> User Interface* your normal build process will only include "English". From the main repo, in order to build the localization files do:
+Localizations are not built by default for Debug versions, so under *Tools -> Options -> General (tab) -> User Interface* your normal build process will only include `English`. From the main repo, in order to build the localization files do:
 
     cd fwmeta
     initrepo -m (make sure you include the FwLocalizations project)
