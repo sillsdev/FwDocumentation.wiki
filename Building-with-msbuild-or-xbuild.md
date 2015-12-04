@@ -79,6 +79,6 @@ Localizations are not built by default for Debug versions, so under *Tools -> Op
     fwmeta/initrepo -m (make sure you include the **FwLocalizations** project)
 
     cd fw/Build
-    build /t:localize
+    build /t:localize    # on Linux: ./build /t:localize
 
 This will copy the localization files into several places. On a developer machine, it will put various **strings-??.xml** files under *DistFiles/Language Explorer/Configuration*. Also, it will build a folder for each interface language with resource files under *Output/??*, where ?? = `es`, `fr`, etc.
