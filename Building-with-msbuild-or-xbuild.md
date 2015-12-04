@@ -72,11 +72,11 @@ Note that you might want to run the tests in a xephyr window so that they you ca
 
     DISPLAY=:2 AssertUiEnabled=false xbuild /t:remakefw /p:action=test
 
-## Localization for Developers (Windows at least; Linux?)
+## Localization for Developers
 
 Localizations are not built by default for Debug versions, so under *Tools -> Options -> General (tab) -> User Interface* your normal build process will only include `English`. From the main repo, in order to build the localization files do:
 
-    fwmeta/initrepo -m (make sure you include the **FwLocalizations** project)
+    fwmeta/initrepo -m (make sure you include the FwLocalizations project)
 
     cd fw/Build
     build /t:localize    # on Linux: ./build /t:localize
