@@ -71,6 +71,11 @@ If you have not installed FieldWorks using an installer, you will need to create
 
 Use regedit or simply paste the above into a .reg file and run it.
 
+Alternatively, set the registry keys by running an administrative PowerShell and running these lines:
+
+    Reg Add HKLM\SOFTWARE\Wow6432Node\SIL\FieldWorks
+    Reg Add "HKLM\SOFTWARE\Wow6432Node\SIL\Flex Bridge\8" /v InstallationDir /d "C:\path-to-flexbridge-repo\output\Debug"
+
 ### 4. Build FieldWorks
 
 See the [Building FieldWorks](Building-with-msbuild-or-xbuild) wiki page.
