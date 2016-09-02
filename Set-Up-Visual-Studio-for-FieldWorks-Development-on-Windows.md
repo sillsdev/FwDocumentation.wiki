@@ -67,4 +67,13 @@ Click Add.
 
 Select "Use Output window".
 
+Click Add.
+
+    Title: Build FW Current Project
+    Command: `\fwrepo\fw\Build\build.bat`
+    Arguments: 
+    Initial directory: `$(ProjectDir)`
+
+Select "Use Output window".
+
 You can also add `/property:action=test` to your External Tools, if you desire.
