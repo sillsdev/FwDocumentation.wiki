@@ -47,13 +47,24 @@ Open `C:\fwrepo\fw\Src\Common\FieldWorks\FieldWorks.csproj` in Visual Studio, an
 
 Unfortunately, Visual Studio does not run well with all of our projects loaded, and will therefore be unable to successfully build your solution. You will need to build from the command line (see the [Building FieldWorks](Building-with-msbuild-or-xbuild) wiki page) or add the build script to your External Tools in Visual Studio.
 
-## Add Build RemakeFW to External Tools (optional)
-Click `Tools->External Tools...`
+## Add Build to External Tools (optional)
+Click `Tools -> External Tools...`
 Click Add.
     
-    Title: Build RemakeFW
-    Command: `$FWROOT\Build\build.bat`
+    Title: Build FW RemakeFW
+    Command: `\fwrepo\fw\Build\build.bat`
     Arguments: `/t:remakefw`
-    Initial directory: `$FWROOT\Build`
+    Initial directory: `\fwrepo\fw\Build`
 
-You can also add `/t:mkall` and `/property:action=test` to your External Tools, if you desire.
+Select "Use Output window".
+
+Click Add.
+
+    Title: Build FW All
+    Command: `\fwrepo\fw\Build\build.bat`
+    Arguments: `/t:mkall`
+    Initial directory: `\fwrepo\fw\Build`
+
+Select "Use Output window".
+
+You can also add `/property:action=test` to your External Tools, if you desire.
