@@ -52,27 +52,27 @@ Click `Tools -> External Tools...`
 Click Add.
     
     Title: Build FW RemakeFW
-    Command: `\fwrepo\fw\Build\build.bat`
-    Arguments: `/t:remakefw`
-    Initial directory: `\fwrepo\fw\Build`
+    Command: \fwrepo\fw\Build\build.bat
+    Arguments: /t:remakefw
+    Initial directory: \fwrepo\fw\Build
 
 Select "Use Output window".
 
 Click Add.
 
     Title: Build FW All
-    Command: `\fwrepo\fw\Build\build.bat`
-    Arguments: `/t:mkall`
-    Initial directory: `\fwrepo\fw\Build`
+    Command: \fwrepo\fw\Build\build.bat
+    Arguments: /t:mkall
+    Initial directory: \fwrepo\fw\Build
 
 Select "Use Output window".
 
 Click Add.
 
     Title: Build FW Current Project
-    Command: `\fwrepo\fw\Build\build.bat`
+    Command: \fwrepo\fw\Build\build.bat
     Arguments: 
-    Initial directory: `$(ProjectDir)`
+    Initial directory: $(ProjectDir)
 
 Select "Use Output window".
 
