@@ -17,7 +17,7 @@ The following steps are required for setting up for FieldWorks development:
 
 1. [Install Required Software](#1-install-required-software)
 2. [Clone the git repos](#2-clone-the-git-repos)
-3. [Set Registry Keys] (#3-set-registry-keys)
+3. [Set Registry Keys](#3-set-registry-keys)
 4. [Build FieldWorks](#4-build-fieldworks)
 
 ### 1. Install Required Software
