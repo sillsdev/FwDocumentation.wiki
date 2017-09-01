@@ -6,9 +6,9 @@
 * [Contributing to FieldWorks Development](https://github.com/sillsdev/FwDocumentation/wiki/Contributing-to-FieldWorks-Development)
 * [Getting Started for Core Developers](https://github.com/sillsdev/FwDocumentation/wiki/Getting-Started-for-Core-Developers)
 * [Set Up Visual Studio for FieldWorks Development on Windows](https://github.com/sillsdev/FwDocumentation/wiki/Set-Up-Visual-Studio-for-FieldWorks-Development-on-Windows)
-* [Coding Standards] (https://github.com/sillsdev/FwDocumentation/wiki/Coding-Standard)
-* [The Care and Feeding of Data Migrations] (https://github.com/sillsdev/FwDocumentation/wiki/Data-Migrations)
-* [Locating dependencies based on Team City] (https://github.com/sillsdev/FwDocumentation/wiki/Dependency-sources-and-branches)
+* [Coding Standards](https://github.com/sillsdev/FwDocumentation/wiki/Coding-Standard)
+* [The Care and Feeding of Data Migrations](https://github.com/sillsdev/FwDocumentation/wiki/Data-Migrations)
+* [Locating dependencies based on Team City](https://github.com/sillsdev/FwDocumentation/wiki/Dependency-sources-and-branches)
 
 ## Workflow with Git/Gerrit/Jenkins
 * [Workflow Overview](https://github.com/sillsdev/FwDocumentation/wiki/Workflow-Overview)
@@ -16,7 +16,7 @@
 * [Workflow Step by Step](https://github.com/sillsdev/FwDocumentation/wiki/Workflow-Step-by-Step)
 * [Release Workflow Steps](https://github.com/sillsdev/FwDocumentation/wiki/Release-Workflow-Steps)
 * [Basic Git](https://github.com/sillsdev/FwDocumentation/wiki/Basic-Git)
-* [Git Tips and Tricks] (https://github.com/sillsdev/FwDocumentation/wiki/Git-tips-and-tricks)
+* [Git Tips and Tricks](https://github.com/sillsdev/FwDocumentation/wiki/Git-tips-and-tricks)
 * [Troubleshooting](https://github.com/sillsdev/FwDocumentation/wiki/Troubleshooting)
 * [What to look for in Code Reviews](https://github.com/sillsdev/FwDocumentation/wiki/Code-Reviews)
 
