@@ -3,12 +3,15 @@ This page is under construction. The intent is to tell you all the related proje
 There is some information that may be helpful in the FLEx source at Build/Agent/dependencies.config.
 
 ## Build target for downloads
-There is a build target, implemented in Build/mkall.targets, called CopyDlls. This downloads all the dependent DLLs that are not checked in to DistFiles somewhere. It is the most accurate source for knowing what version of the artifacts is being downloaded for the current build. It uses targets downloadWindowsDlls and downloadLinuxDlls. Tracing through these you should be able to find the source. For example, in the current build, this line is part of downloadLinuxDlls:
+There is a build target, implemented in Build/mkall.targets, called CopyDlls. This downloads all the dependent DLLs that are not checked in to DistFiles somewhere. It is the most accurate source for knowing what version of the artifacts is being downloaded for the current build. It uses targets downloadWindowsDlls and downloadLinuxDlls. Tracing through these you should be able to find the source. For example, in the current build, this line is part of downloadDlls:
 
-    <DownloadFile Address="http://build.palaso.org/guestAuth/repository/download/bt267/.lastSuccessful/Chorus.exe"
-        LocalFilename="$(fwrt)/Downloads/Chorus.exe"/>
+	<DownloadFilesFromTeamCity Address="http://build.palaso.org" BuildType="Chorus_Win32masterContinuous"
+		VersionInfo="$(fwrt)/Src/MasterVersionInfo.txt" Artifacts="@(ChorusFiles)"
+		DownloadsDir="$(DownloadsDir)" Condition="'$(UseLocalChorus)'!='Y'"/>
 
-There is also a comment (which you may or may not trust) saying that "bt267 specifies the chorus-precise64-WeSay1.4Mono build". (Most likely the comment is right, if it has been updated to describe the build actually used in the download.)
+This downloads the artifacts from http://build.palaso.org/guestAuth/repository/download/Chorus_Win32masterContinuous/.lastSuccessful/<file name> or the latest pinned build for this version of FieldWorks, if any. Of course, a specified tag or query would take precedence.
+
+There is also a comment (which you may or may not trust) saying that "bt267 specifies the chorus-precise64-WeSay1.4Mono build". (Most likely the comment is right, although it _is_ maintained by humans.)
 
 ## Matching build targets to URLs
 
@@ -31,9 +34,13 @@ This tells you all you need to know to pull the source code used to build this s
 
 Then next critical thing if you want to build it yourself is its dependencies (section 6). For example, among other things, chorus-precise64-WeSay1.4Mono build depends on  Palaso Library :: palaso-precise64-DefaultMono Continuous (last successful build). From that build, the Palaso.dll artifact (and several others) must be copied to lib/Release in the Chorus code. This tells you exactly which artifacts you need to download if you only need to build Chorus; if you want to build Palaso also, it tells you which TeamCity project to analyze to figure out how to get that.
 
+## Building Dependencies Locally
+
+Normally, these libraries are downloaded as part of the FieldWorks build process, but if you are working on them, you can set up the FieldWorks build to use your local artifacts. The first time you build FieldWorks, the build will ask whether you would like to use local artifacts and, if so, where to find them (e.g. `C:\fwrepo\liblcm\artifacts\Debug`). You can always change your mind by running `build /t:UpdateDevelopmentPropertiesFile` or by editing or deleting `$(fwrt)/Build/LibraryDevelopment.properties`. See also the readme at https://github.com/sillsdev/flexbridge.
+
 ## Example
 
-As an example, here's what I deduced on August 16, 2013 about how to build the right version of FlexBridge to go with the develop branch of FieldWorks on Linux. First, Randy told me I need the default branch of FlexBridge. (Where could I have determined that??). I'm using a 64-bit version of Precise, so that means the FLEx Bridge-default-Precise64-Continuous TC task. Configuration of that tells me to get the FlexBridge code from http://hg.palaso.org/fwbridge and check out the default branch.
+As an example, here's what I deduced on August 16, 2013 about how to build the right version of FlexBridge to go with the develop branch of FieldWorks on Linux. First, Randy told me I need the default branch of FlexBridge. (Where could I have determined that??). I'm using a 64-bit version of Precise (telling my age here, I know), so that means the FLEx Bridge-develop-Precise64-Continuous TC task. Configuration of that tells me to get the FlexBridge code from https://github.com/sillsdev/flexbridge and check out the develop branch.
 
 Next, it tells me I need to get several things from FLEx Bridge-default :: Flex Bridge-Alpha-Chorus-Precise64 Continuous: Autofac.dll, Mercurial-i686.zip, Mercurial-x86_64.zip  (to lib/common); Chorus.exe, LibChorus.dll, ChorusMerge.exe, and LibChorus.TestUtilties.dll to llib/{Release/Debug}Mono.
 Also, from  FLEx Bridge-default :: Flex Bridge-Alpha-Palaso-Precise64 Continuous I need Palaso.dll, Palaso.TestUtilities.dll, PalasoUiWindowsForms.dll, and Palaso.Lift.dll to lib/{ReleaseDebug}Mono.
@@ -46,4 +53,6 @@ L10NSharp :: L10NSharp Mono continuous provides L10NSharp.dll=>lib/common
 
 Libraries :: icucil-win32-default Continuous provides icu*.dll=>lib/ReleaseMono
 
-Now, I very likely need to debug into Chorus, also. Following the link to FLEx Bridge-default :: Flex Bridge-Alpha-Chorus-Precise64 Continuous and the same process shows me that this code comes from http://hg.palaso.org/chorus branch FlexBridgeAlpha. It needs the same Palaso, HelpProvider, L10NSharp, and ICU stuff as FlexBridge itself.
+Now, I very likely need to debug into Chorus, also. Following the link to FLEx Bridge-default :: Flex Bridge-Alpha-Chorus-Precise64 Continuous and the same process shows me that this code comes from https://github.com/sillsdev/chorus branch FlexBridgeAlpha. It needs the same Palaso, HelpProvider, L10NSharp, and ICU stuff as FlexBridge itself.
+
+When I make changes to FLExBridge or Chorus, I can commit them to my own branch or fork, then submit a pull request for others to review.
