@@ -23,9 +23,9 @@ To find one of the magic codes, go to http://build.palaso.org/overview.html. Sel
 
 ### Repository and branch
 
-If you have sufficient privileges on TeamCity (I don't think a guest login will show the link at all), then when you are on the page for a particular TC build there is a link in the top right called Edit Configuration Settings. This has all the details of the process used to build the artifacts. In particular, see section 2 Version Control Settings. Near the top left is "VCS root". There is an edit link. Click this. Here you will find all the basic information:
+If you have sufficient privileges on TeamCity (a guest login will not show the link at all), then when you are on the page for a particular TC build there is a link in the top right called Edit Configuration Settings. This has all the details of the process used to build the artifacts. In particular, see section 2 Version Control Settings. Near the top left is "VCS root". There is an edit link. Click this. Here you will find all the basic information:
 
-- Pull Changes from (e.g., http://hg.palaso.org/chorus)
+- Pull Changes from (e.g., https://github.com/sillsdev/chorus)
 - Default branch: (e.g., WeSay1.4Mono)
 
 This tells you all you need to know to pull the source code used to build this set of artifacts and get on the right branch of that repository.
