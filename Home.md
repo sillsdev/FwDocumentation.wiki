@@ -26,7 +26,7 @@
 * [Dependencies on Other Repos](https://github.com/sillsdev/FwDocumentation/wiki/Dependencies-on-Other-Repos)
 * [Setting up a new project](https://github.com/sillsdev/FwDocumentation/wiki/Setting-up-a-new-project)
 * [Tips and Tricks](https://github.com/sillsdev/FwDocumentation/wiki/Tips-and-Tricks)
-* [[Gendarme]]
+* [[Clouseau]]
 * Dealing with [[Dispose]] issues
 * [Updating Mono to a newer upstream version](https://github.com/sillsdev/FwDocumentation/wiki/Updating-Mono-to-a-Newer-Upstream-Version)
 * [Linking a new Identity to your Gerrit account](https://github.com/sillsdev/FwDocumentation/wiki/Gerrit:-Linking-Accounts)
