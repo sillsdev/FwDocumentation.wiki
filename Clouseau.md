@@ -22,4 +22,54 @@ Clouseau gets called automatically as part of the msbuild/xbuild build process. 
 
 ## How to deal with problems Clouseau finds
 
-If Clouseau reports any problems you should look at the source code for each problem it identifies. If there is a problem in the code you should fix it.
+If Clouseau reports any problems you should look at the source code for each problem it identifies. If there is a problem in the code you should fix it. Here is an example:
+
+	class TempGuidOn<T> : IDisposable where T : ICmObject
+	{
+		public T Item { get; private set; }
+		private readonly Guid m_OriginalGuid;
+
+		public TempGuidOn(T item, Guid tempGuid)
+		{
+			Item = item;
+			m_OriginalGuid = item.Guid;
+			SetGuidOn(item, tempGuid);
+		}
+
+		~TempGuidOn()
+		{
+			Dispose(false); // mostly to print the error
+		}
+
+		public void Dispose()
+		{
+			Dispose(true); // dispose resources for this and any derived class
+			GC.SuppressFinalize(this); // to suppress the error message
+		}
+
+		protected virtual void Dispose(bool disposing)
+		{
+			System.Diagnostics.Debug.WriteLineIf(!disposing,
+				"****** Missing Dispose() call for " + GetType().Name + " ******");
+
+			// Dispose any resources if we are disposing
+			if (disposing)
+				SetGuidOn(Item, m_OriginalGuid);
+		}
+
+		private static void SetGuidOn(ICmObject item, Guid newGuid)
+		{
+			var refGuidField = ReflectionHelper.GetField(item, "m_guid");
+			ReflectionHelper.SetField(refGuidField, "m_guid", newGuid);
+		}
+	}
+
+Derived classes need implement only the following, and only if they have disposable resources (the base class will handle everything else, including printing the "missing" message.
+
+	protected override bool Dispose(bool Disposing)
+	{
+		// dispose any resources here, then call:
+		base.Dispose(disposing);
+	}
+
+Classes derived from Windows Forms Disposables should also implement the `~Finalizer()` and should print the error message in the first line of `protected override bool Dispose(bool Disposing)`. Unfortunately, because of how Clouseau is presently implemented, it is intolerant of newer ways of assembling the `string` in the error message.
