@@ -1,9 +1,9 @@
-This page is under construction. The intent is to tell you all the related projects that FieldWorks depends on, where to get the source for each project, which branch of each project you should build if you need to work on it with a particular branch of FieldWorks, and where you should download the appropriate artifact if you just need to use it. Where possible, instead of duplicating the information here, the page will give straightforward directions for getting current information.
+Tasks related to the data model (LCM) or Send/Receive often require debugging and code changes to other repos which FLEx uses. This page intends to document which related projects that FieldWorks depends on, where to get the source (including the correct branch), and where to download the appropriate artifact if you just need to use it. Where possible, instead of duplicating the information here, the page will give straightforward directions for getting current information.
 
 There is some information that may be helpful in the FLEx source at Build/Agent/dependencies.config.
 
 ## Build target for downloads
-There is a build target, implemented in Build/mkall.targets, called CopyDlls. This downloads all the dependent DLLs that are not checked in to DistFiles somewhere. It is the most accurate source for knowing what version of the artifacts is being downloaded for the current build. It uses targets downloadWindowsDlls and downloadLinuxDlls. Tracing through these you should be able to find the source. For example, in the current build, this line is part of downloadDlls:
+There is a build target, implemented in Build/mkall.targets, called CopyDlls. This downloads all the dependent DLLs that are not checked in to DistFiles somewhere. It is the most accurate source for knowing what version of the artifacts is being downloaded for the current build. It uses target downloadDlls, which in turn uses RestoreNuGetPackages. Tracing through these you should be able to find the source (ok, maybe not for the NuGet packages). For example, in the current build, this line is part of downloadDlls:
 
 	<DownloadFilesFromTeamCity Address="http://build.palaso.org" BuildType="Chorus_Win32masterContinuous"
 		VersionInfo="$(fwrt)/Src/MasterVersionInfo.txt" Artifacts="@(ChorusFiles)"
@@ -36,7 +36,14 @@ Then next critical thing if you want to build it yourself is its dependencies (s
 
 ## Building Dependencies Locally
 
-Normally, these libraries are downloaded as part of the FieldWorks build process, but if you are working on them, you can set up the FieldWorks build to use your local artifacts. The first time you build FieldWorks, the build will ask whether you would like to use local artifacts and, if so, where to find them (e.g. `C:\fwrepo\liblcm\artifacts\Debug`). You can always change your mind by running `build /t:UpdateDevelopmentPropertiesFile` or by editing or deleting `$(fwrt)/Build/LibraryDevelopment.properties`. See also the readme at https://github.com/sillsdev/flexbridge.
+Normally, these libraries are downloaded as part of the FieldWorks build process, but if you are working on them, you can set up the FieldWorks build to use your local artifacts. The first time you build FieldWorks, the build will ask whether you would like to use local artifacts and, if so, where to find them (e.g. `C:\fwrepo\liblcm\artifacts\Debug`). You can always change your mind by running `build /t:UpdateDevelopmentPropertiesFile` or by editing or deleting `$(fwrt)/Build/LibraryDevelopment.properties`. See the [FLExBridge ReadMe](https://github.com/sillsdev/flexbridge#readme) also.
+
+### Debugging
+- Open the project you want to debug in Visual Studio (If needed, you can load Chorus and Palaso projects into the FLExBridge solution)
+- Start FLExBridge by choosing an item from the Send/Receive menu in FLEx
+- In Visual Studio, choose Debug > Attach to Process...
+Note: When debugging a problem that occurs before the UI appears, e.g. initting l10n, uncomment the first line of the FLExBridge Program.cs Main method to show a message box, giving an opportunity to attach the debugger before anything interesting happens.
+- If your breakpoints aren't breaking in library projects (Palaso, Chorus, LibLCM, etc.) because "no symbols are loaded", choose Debug > Options... and disable `Enable Just My Code`.
 
 ## Example
 
