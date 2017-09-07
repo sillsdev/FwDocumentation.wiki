@@ -1,20 +1,18 @@
-## What is Gendarme
+## What is Clouseau?
 
-**[Gendarme](http://www.mono-project.com/Gendarme)** is part of the Mono project but also runs on Microsoft's .NET code. It's an "extensible rule-based tool to find problems in .NET applications and libraries." It analyses the compiled (binary) code, therefore it is possible that it will produce different results on Windows (.NET) than on Linux (Mono).
+**Clouseau** is a homegrown code analysis tool to make sure everything gets disposed that needs to It analyses the compiled (binary) code; therefore, it is possible that it will produce different results on Windows (.NET) than on Linux (Mono).
 
-It is similar to Microsoft's [FxCop](http://msdn.microsoft.com/en-us/library/bb429476%28v=vs.80%29.aspx) but in contrast to FxCop it works cross-platform.
+It is similar to Microsoft's [FxCop](http://msdn.microsoft.com/en-us/library/bb429476%28v=vs.80%29.aspx), but in contrast to FxCop, it works cross-platform. It is similar to Mono's [Gendarme](http://www.mono-project.com/Gendarme), but in contrast to Gendarme, it works.
 
 In **FieldWorks** development it is run as part of the build process (before running tests), currently to identify potential dispose problems as well as certain potential cross-platform issues.
 
 ## Why?
 
-In the past we had several occasions where missing [[Dispose]] calls caused the application or tests to hang. Finding the exact spots that were causing the hangs were very tedious and took several months. It became apparent that we need a tool that helps identify potential problems early on when new code gets introduced rather than trying to find the trouble spots when problems arise. Gendarme proofed to be flexible enough so that it can be extended with some additional custom rules and hooked into our build process. While it is not perfect it still helps to identify problems and forces to think through responsibilities and ownership of objects.
+In the past we had several occasions where missing [[Dispose]] calls caused the application or tests to hang. Finding the exact spots that were causing the hangs were very tedious and took several months. It became apparent that we need a tool that helps identify potential problems early on when new code gets introduced rather than trying to find the trouble spots when problems arise. Clouseau requires all types that implement `IDisposable` to log an error if they are not disposed properly; if any of these errors appear in our unit test logs, the build is marked as unstable.
 
 ## What do I need to do?
 
-The Gendarme gets automatically called as part of the msbuild/xbuild build process. If it identifies any problems the build will stop.
-
-The problems Gendarme identifies are written to _Output/Debug/<dllname>-gendarme.html_.
+Clouseau gets called automatically as part of the msbuild/xbuild build process. If it identifies any problems, it will log them to the console (build log) and the build will stop.
 
 ### New Options for Build Process
 
