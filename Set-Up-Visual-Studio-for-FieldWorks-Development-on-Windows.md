@@ -29,18 +29,13 @@ Select the "Keep tabs" radio option.
 
 ## Create a solution to run FieldWorks
 Open `C:\fwrepo\fw\Src\Common\FieldWorks\FieldWorks.csproj` in Visual Studio, and add existing projects to the solution. You will probably want the following, along with their associated Tests projects:
-- `C:\fwrepo\fw\Src\Utilities\BasicUtils\BasicUtils.csproj`
-- `C:\fwrepo\fw\Src\Utilities\BasicUtils\BasicUtilsTests\BasicUtilsTests.csproj`
-- `C:\fwrepo\fw\Src\Common\COMInterfaces\COMInterfaces.csproj`
-- `C:\fwrepo\fw\Src\Common\CoreImpl\CoreImpl.csproj`
-- `C:\fwrepo\fw\Src\FDO\FDO.csproj`
+- `C:\fwrepo\fw\Src\Common\FwUtils\FwUtils.csproj`
+- `C:\fwrepo\fw\Src\Common\FwUtils\FwUtilsTests\FwUtilsTests.csproj`
 - `C:\fwrepo\fw\Src\Common\Controls\FwControls\FwControls.csproj`
+- `C:\fwrepo\fw\Src\Common\ViewsInterfaces\ViewsInterfaces.csproj`
+- `C:\fwrepo\fw\Src\Common\Controls\Widgets\Widgets.csproj`
 - `C:\fwrepo\fw\Src\FwCoreDlgs\FwCoreDlgControls\FwCoreDlgControls.csproj`
 - `C:\fwrepo\fw\Src\FwCoreDlgs\FwCoreDlgs.csproj`
-- `C:\fwrepo\fw\Src\Common\FwUtils\FwUtils.csproj`
-- `C:\fwrepo\fw\Lib\src\SilUtils\SilUtils.csproj`
-- `C:\fwrepo\fw\Src\TestUtils\TestUtils.csproj`
-- `C:\fwrepo\fw\Src\Common\Controls\Widgets\Widgets.csproj`
 - `C:\fwrepo\fw\Src\XCore\xCore.csproj`
 - `C:\fwrepo\fw\Src\XCore\xCoreInterfaces\xCoreInterfaces.csproj`
 - Any projects and dependencies you are working on, along with their Tests
