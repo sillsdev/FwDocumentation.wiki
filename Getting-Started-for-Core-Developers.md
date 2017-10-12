@@ -62,7 +62,7 @@ To verify your SSH key is working correctly, open a terminal window (on Windows:
 
     Connection to gerrit.lsdev.sil.org closed.
 
-This might ask if you want to continue because it doesn't recognize Gerrit's public key (fingerprint of Gerrit's public key is `8c:66:e0:e9:f4:f2:ea:90:25:0e:05:76:2b:c1:03:6f`). Answer yes to add the key to the list of authorized keys.
+This might ask if you want to continue because it doesn't recognize Gerrit's public key (fingerprint of Gerrit's public keys are `8c:66:e0:e9:f4:f2:ea:90:25:0e:05:76:2b:c1:03:6f`, `b2:e0:ea:b8:ba:a1:4c:70:38:0a:63:24:8e:76:a9:65`, `28:f0:12:8f:1d:e4:d9:f5:10:f2:f6:57:45:5d:43:fa`, `84:49:fb:3e:64:bd:8c:e4:cc:19:27:30:be:00:3f:6e`, and `90:7a:88:2e:79:2c:41:b1:c6:9c:5b:62:6c:af:5a:04`). Answer yes to add the key to the list of authorized keys.
 
 # 4. (Re)run initrepo
 
