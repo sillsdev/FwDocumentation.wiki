@@ -25,7 +25,7 @@ The following steps are required for setting up for FieldWorks development:
 The following tools are required for FieldWorks development:
 
 * git
-* Visual Studio 2013 (You might be able to use the Visual Studio Express editions). See [Set Up Visual Studio for FieldWorks Development on Windows](Set-Up-Visual-Studio-for-FieldWorks-Development-on-Windows).
+* Visual Studio 2015 (You may use the Visual Studio Community Edition). See [Set Up Visual Studio for FieldWorks Development on Windows](Set-Up-Visual-Studio-for-FieldWorks-Development-on-Windows).
 
 ##### Installation of Git
 
