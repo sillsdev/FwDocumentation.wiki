@@ -29,7 +29,7 @@ The following tools are required for FieldWorks development:
 
 ##### Installation of Git
 
-Download the latest version of msysgit (something like Git-1.9.5-preview20150319.exe). Install it including the git-cheetah extension (in "Select Components" dialog select **"Windows Explorer integration"/"Advanced context menu (git-cheetah plugin)"**).
+Download and install the latest version of [git](https://git-scm.com/).
 
 On the dialog "Adjusting your PATH environment" you can select any option you want - "Use Git Bash only" is sufficient unless you want to run git commands from the windows command prompt.
 
@@ -39,12 +39,6 @@ It is also helpful to increase the rename limits for Git, so that it can properl
 
     git config diff.renameLimit 10000
     git config merge.renameLimit 10000
-
-##### Set Git Bash options
-
-The first time you start Git Bash, you will want to enable paste. Click the icon in the upper-left corner of the window and choose Properties. In the Options tab, make sure the Edit Options checkbox on the right side labeled QuickEdit Mode is checked. Then when you are using Gerrit and you use the little clipboard icon to copy a git command to the Windows clipboard, you can enter it in Git Bash by right-clicking in the window.
-
-If you are running with user access control enabled, you will need to run git bash as an administrator in order for it to be able to save this setting.
 
 ### 2. Clone the git repos
 
