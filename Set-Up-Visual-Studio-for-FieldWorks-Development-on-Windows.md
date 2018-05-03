@@ -1,10 +1,9 @@
 `$FWROOT` in the text below simply stands for the root directory of the FieldWorks source tree.
 
-## Visual Studio 2015 ##
+## Install Visual Studio ##
 
-Install Visual Studio 2015.
-
-Install the components you want. Definitely install Visual C++, Visual C# and the .NET Framework SDK.
+1. Download and install Visual Studio 2017 Community from https://www.visualstudio.com/vs/community/ . 
+1. During installation, include .NET desktop development, Desktop development with C++, and .NET Core cross-platform development.
 
 ## Using shared settings for ReSharper ##
 If you have ReSharper installed this description assumes that it is version 6.1. You can download ReSharper from the Visual Studio Gallery: Open Visual Studio and choose Tools > Extensions and Updates...; then, click Online in the left navigation pane and search for ReSharper. ReSharper requires a license.
@@ -72,3 +71,11 @@ Click Add.
 Select "Use Output window".
 
 You can also add `/property:action=test` to your External Tools, if you desire.
+
+## Notes ##
+
+The FileUpdate task in MSBuild.Community.Tasks.dll, in FW 8.3 branches, may require .NET 2.0.
+
+To get .NET 2.0, do the following:
+1. Launch ‘Turn Windows features on or off’.
+1. Select “.NET Framework 3.5 (includes .NET 2.0 and 3.0)” and click OK.
