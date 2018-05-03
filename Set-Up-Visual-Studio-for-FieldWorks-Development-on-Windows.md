@@ -3,7 +3,7 @@
 ## Install Visual Studio ##
 
 1. Download and install Visual Studio 2017 Community from https://www.visualstudio.com/vs/community/ . 
-1. During installation, include .NET desktop development, Desktop development with C++, and .NET Core cross-platform development.
+1. During installation select '.NET desktop development', 'Desktop development with C++', and '.NET Core cross-platform development' Under Individual Components also choose the 'Windows 8.1 SDK' and 'Windows Universal C Runtime' options. 
 
 ## Using shared settings for ReSharper ##
 If you have ReSharper installed this description assumes that it is version 6.1. You can download ReSharper from the Visual Studio Gallery: Open Visual Studio and choose Tools > Extensions and Updates...; then, click Online in the left navigation pane and search for ReSharper. ReSharper requires a license.
