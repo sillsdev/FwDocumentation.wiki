@@ -70,7 +70,7 @@ Download dependency dependencies.
 
 * Open Windows Command Prompt or a Linux Terminal and run `perl DownloadLibraryDependencies.pl` from the FieldWorks Build directory to download build dependencies for liblcm, libpalaso, and chorus.
 
-- Build your local dependency repositories
+Build your local dependency repositories
 
       Windows:
         build /t:LocalLibrary /p:Platform=<x86|x64>
