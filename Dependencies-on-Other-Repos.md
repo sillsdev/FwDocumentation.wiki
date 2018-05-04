@@ -36,19 +36,40 @@ Then next critical thing if you want to build it yourself is its dependencies (s
 
 ## Building Dependencies Locally
 
-Normally, these libraries are downloaded as part of the FieldWorks build process, but if you are working on them, you can set up the FieldWorks build to use your local artifacts. The first time you build FieldWorks, the build will ask whether you would like to use local artifacts and, if so, where to find them (e.g. `C:\fwrepo\liblcm\artifacts\Debug`). You can always change your mind by running `build /t:UpdateDevelopmentPropertiesFile` or by editing or deleting `$(fwrt)/Build/LibraryDevelopment.properties`. See the [FLExBridge ReadMe](https://github.com/sillsdev/flexbridge#readme) also.
+Normally, these libraries are downloaded as part of the FieldWorks build process, but if you are working on them, you can set up the FieldWorks build to use your local artifacts. 
+
+### Clone
+
+Clone all dependency libraries. It doesn't matter where you put them.
+
+* https://github.com/sillsdev/liblcm
+* https://github.com/sillsdev/libpalaso
+* https://github.com/sillsdev/chorus
+
+### Specify locations
+
+The first time you build FieldWorks, the build will ask whether you would like to use local artifacts and, if so, where to find them (e.g. `C:\fwrepo\liblcm\artifacts\Debug`). You can always change your mind by running `build /t:UpdateDevelopmentPropertiesFile` or by editing or deleting `$(fwrt)/Build/LibraryDevelopment.properties`. See the [FLExBridge ReadMe](https://github.com/sillsdev/flexbridge#readme) also.
+
+Paths to specify will be something like
+
+* C:\fwrepo\liblcm\artifacts\Debug
+* C:\fwrepo\libpalaso\output\Debug (or DebugMono)
+* C:\fwrepo\chorus\output\Debug (or DebugMono)
 
 ### Built-in Local Dependency Build Process
 Building and using dependencies can be mostly automated and used for building FieldWorks.
-- Check that the paths in `$(fwrt)/Build/LibraryDevelopment.properties` is set to the artifacts directory of your local libpalaso, liblcm and chorus repositories.
-- Before downloading the dependencies that is required to build your local dependencies, install XML::Simple for Perl.
+
+Install XML::Simple for Perl.
 
       Windows: Strawberry Perl comes with XML::Simple (http://strawberryperl.com/)
       Linux: Use the CPAN shell through a shell:
         shell> perl -MCPAN -e shell
         cpan> install XML::Simple
-- Download dependencies for your local repositories using the command from the FieldWorks Build directory
-`perl DownloadLibraryDependencies.pl`
+
+Download dependency dependencies.
+
+* Open Windows Command Prompt or a Linux Terminal and run `perl DownloadLibraryDependencies.pl` from the FieldWorks Build directory to download build dependencies for liblcm, libpalaso, and chorus.
+
 - Build your local dependency repositories
 
       Windows:
