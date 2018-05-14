@@ -73,7 +73,7 @@ Download dependency dependencies.
 Build your local dependency repositories
 
       Windows:
-        build /t:LocalLibrary /p:Platform=<x86|x64>
+        build /t:LocalLibrary /p:Platform=x64
       Linux: (with Mono 5 and .NET Core SDK)
         msbuild /t:LocalLibrary
 
