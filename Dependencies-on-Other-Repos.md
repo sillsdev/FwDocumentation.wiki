@@ -61,7 +61,7 @@ Building and using dependencies can be mostly automated and used for building Fi
 
 Install XML::Simple for Perl.
 
-      Windows: Strawberry Perl comes with XML::Simple (http://strawberryperl.com/)
+      Windows: Strawberry Perl includes XML::Simple (http://strawberryperl.com/)
       Linux: Use the CPAN shell through a shell:
         shell> perl -MCPAN -e shell
         cpan> install XML::Simple
