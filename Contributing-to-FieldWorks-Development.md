@@ -35,11 +35,6 @@ On the dialog "Adjusting your PATH environment" you can select any option you wa
 
 On the dialog "Configuring the line ending conversions" select **"Checkout Windows-style, commit Unix-style line endings"**.
 
-It is also helpful to increase the rename limits for Git, so that it can properly detect renames for large commits. You can increase the limits to something like 10,000 files by executing the following commands:
-
-    git config diff.renameLimit 10000
-    git config merge.renameLimit 10000
-
 ### 2. Clone the git repos
 
 Start by cloning the `fwmeta.git` repo and running the `fwmeta/initrepo` script. Open a Git Bash window. Then run the following commands. It is assumed that you will install the FieldWorks source code in subdirectories of `c:\fwrepo`. If you want to put it somewhere else you will have to adjust the commands accordingly:
@@ -56,6 +51,11 @@ The following two repos are essential if you make any changes to the FW source c
 You need at least the branches `master` and `develop`.
 
 If you later need to get more projects or branches, you can execute `fwmeta/initrepo --modify` to make it give you a chance to change your answers. `fwmeta/initrepo --help` gives full details.
+
+It is also helpful to increase the rename limits for Git, so that it can properly detect renames for large commits. You can increase the limits to something like 10,000 files by executing the following commands:
+
+    git config diff.renameLimit 10000
+    git config merge.renameLimit 10000
 
 ### 3. Set Registry Keys
 
