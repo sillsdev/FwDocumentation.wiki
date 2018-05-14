@@ -22,11 +22,6 @@ The following steps are required for setting up for FieldWorks development:
 
 ### 1. Install Required Software
 
-The following tools are required for FieldWorks development:
-
-* git
-* Visual Studio 2017 (You may use the Visual Studio Community Edition). See [Set Up Visual Studio for FieldWorks Development on Windows](Set-Up-Visual-Studio-for-FieldWorks-Development-on-Windows).
-
 ##### Installation of Git
 
 Download and install the latest version of [git](https://git-scm.com/).
@@ -34,6 +29,10 @@ Download and install the latest version of [git](https://git-scm.com/).
 On the dialog "Adjusting your PATH environment" you can select any option you want - "Use Git Bash only" is sufficient unless you want to run git commands from the windows command prompt.
 
 On the dialog "Configuring the line ending conversions" select **"Checkout Windows-style, commit Unix-style line endings"**.
+
+##### Installation of Visual Studio
+
+Visual Studio 2017 (You may use the Visual Studio Community Edition). See [Set Up Visual Studio for FieldWorks Development on Windows](Set-Up-Visual-Studio-for-FieldWorks-Development-on-Windows).
 
 ### 2. Clone the git repos
 
