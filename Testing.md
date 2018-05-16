@@ -16,13 +16,13 @@ To clear out FieldWorks settings and data on a Linux test machine, rename or del
 
         ~/.local/share/SIL
 
-- FW projects
-
-        ~/.local/share/fieldworks
-
 - Firefox profile for geckofx
 
         ~/.local/share/Geckofx
+
+- FW projects
+
+        ~/.local/share/fieldworks
 
 Some of these directories may be used to store settings or data for other software, like WeSay or Pathway (so you may be deleting more than just FieldWorks data and settings). 
 
