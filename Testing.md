@@ -29,3 +29,12 @@ Some of these directories may be used to store settings or data for other softwa
 Directories can be deleting using a command such as
 
     rm -rf DIRECTORY
+
+For example:
+
+    rm -rf ~/.config/fieldworks
+
+Another example:
+
+    rm -rf ~/.config/fieldworks ~/.mono/registry/CurrentUser/software/sil ~/.local/share/SIL ~/.local/share/Geckofx
+
