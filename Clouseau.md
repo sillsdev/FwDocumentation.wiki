@@ -16,7 +16,7 @@ Clouseau gets called automatically as part of the msbuild/xbuild build process. 
 
 ### New Options for Build Process
 
-* you can set the property _verifyFail_ to _false_ to allow the build to finish so that you can look at all problems identified by Gendarme at once, e.g.
+* you can set the property _verifyFail_ to _false_ to allow the build to finish so that you can look at all problems identified by Clouseau at once, e.g.
 
     `build /t:remakefw /p:action=test /p:verifyFail=false`
 
