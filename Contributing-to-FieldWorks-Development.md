@@ -17,7 +17,7 @@ The following steps are required for setting up for FieldWorks development:
 
 1. [Install Required Software](#1-install-required-software)
 2. [Clone the git repos](#2-clone-the-git-repos)
-3. [Set Registry Keys](#3-set-registry-keys)
+3. [Set Registry Keys and Environment Variables](#3-set-registry-keys-and-environment-variables)
 4. [Build FieldWorks](#4-build-fieldworks)
 
 ### 1. Install Required Software
@@ -58,7 +58,11 @@ It is also helpful to increase the rename limits for Git, so that it can properl
     git config diff.renameLimit 10000
     git config merge.renameLimit 10000
 
-### 3. Set Registry Keys
+### 3. Set Registry Keys and Environment Variables
+
+To prevent sending usage statistics, add the following environment variable:
+
+    FEEDBACK=off
 
 #### Windows x64
 
