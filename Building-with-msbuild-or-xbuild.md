@@ -63,14 +63,12 @@ for *normal* and *detailed* verbosity.
 
 On Linux you can replace `build` with `xbuild` and basically follow the instructions above. A typical sequence to do a complete build would be:
 
-    . environ
     cd Build
-    xbuild /t:refreshTargets
-    xbuild /t:remakefw /p:action=test
+    ./build /t:remakefw /p:action=test
 
 Note that you might want to run the tests in a xephyr window so that they you can keep working on other things. You can then start the build with:
 
-    DISPLAY=:2 AssertUiEnabled=false xbuild /t:remakefw /p:action=test
+    DISPLAY=:2 AssertUiEnabled=false ./build /t:remakefw /p:action=test
 
 ## Localization for Developers
 
