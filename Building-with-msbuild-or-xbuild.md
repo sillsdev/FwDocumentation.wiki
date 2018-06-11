@@ -61,7 +61,7 @@ for *normal* and *detailed* verbosity.
 
 ## Building on Linux
 
-On Linux you can replace `build` with `xbuild` and basically follow the instructions above. A typical sequence to do a complete build would be:
+On Linux you can replace `build` with `./build` and basically follow the instructions above. A typical sequence to do a complete build would be:
 
     cd Build
     ./build /t:remakefw /p:action=test
