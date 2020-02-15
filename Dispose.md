@@ -87,7 +87,7 @@ public MyClass: IDisposable
     }
 }
 </pre>
-
+### Investigating with ObjectCreationPath
 It can also be helpful to find where an object was created by adding this field to the object:
 
     private string ObjectCreationPath = System.Environment.StackTrace;
@@ -98,7 +98,11 @@ And then in the object's Dispose(bool) method, add:
 
 This will cause the object to print a stack trace of how it was created, if it is finalized before being disposed.
 
+### Investigating with undisposed-fody
 
+See https://github.com/ermshiperete/undisposed-fody
+
+### Notes
 
 Note that a missing dispose might be caused by a variable being assigned to twice. For example, if 
 
