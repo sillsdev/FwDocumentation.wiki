@@ -72,11 +72,11 @@ Note that you might want to run the tests in a xephyr window so that they you ca
 
 ## Localization for Developers
 
-Localizations are not built by default for Debug versions, so under *Tools -> Options -> General (tab) -> User Interface* your normal build process will only include `English`. From the main repo, in order to build the localization files do:
+Localizations are not built by default for Debug versions, so under *Tools -> Options -> General (tab) -> User Interface* your normal build process will include only `English`. We use [Crowdin](https://crowdin.com/project/fieldworks/) for localization. Presently, if you would like to build localizations, you will need to set an environment variable `CROWDIN_API_KEY`. Also, if you have worked on FieldWorks since `liblcm` was refactored out in early 2018 but not since we started using Crowdin in early 2020, you will need to update your `fw/Build/LibraryDevelopment.properties` file to include the property `LcmLocalArtifactsDir` by setting `<UseLocalLibraries>Y</UseLocalLibraries>` and running `build /t:WriteDevelopmentPropertiesFile`). After that setup is complete, from the outermost fwrepo, run:
 
     fwmeta/initrepo -m (make sure you include the FwLocalizations project)
 
     cd fw/Build
     build /t:localize    # on Linux: ./build /t:localize
 
-This will copy the localization files into several places. On a developer machine, it will put various **strings-??.xml** files under *DistFiles/Language Explorer/Configuration*. Also, it will build a folder for each interface language with resource files under *Output/??*, where ?? = `es`, `fr`, etc.
+This will copy the localization files into several places. On a developer machine, it will put various `strings-??.xml` files under `DistFiles/Language Explorer/Configuration`. Also, it will build a folder for each interface language with resource files under `Output/??`, where `??` = `es`, `fr`, etc.
