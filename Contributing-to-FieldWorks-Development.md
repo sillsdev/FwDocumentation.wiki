@@ -67,16 +67,20 @@ To prevent sending usage statistics, add the following environment variable:
 #### Windows x64
 
 If you have not installed FieldWorks using an installer, you will need to create the following registry keys for certain unit tests to pass and possibly for dialogs to work, and to access [FlexBridge](https://github.com/sillsdev/FwDocumentation/wiki/Other-Repo's-Flex-Depends-on-:-Palaso,-Chorus,-FlexBridge...) (bridge to Chorus, used for collaboration features):
+    
+    [HKEY_CURRENT_USER\SOFTWARE\Wow6432Node\SIL]
+    "Icu54DataDir"="C:\path-to-flex-repo\DistFiles\Icu54"
 
     [HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\SIL\FieldWorks]
     
-    [HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\SIL\Flex Bridge\8]
+    [HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\SIL\Flex Bridge\9]
     "InstallationDir"="C:\path-to-flexbridge-repo\output\Debug"
 
 Use regedit or simply paste the above into a .reg file and run it.
 
 Alternatively, set the registry keys by running an administrative PowerShell and running these lines:
 
+    Reg Add HKCU\SOFTWARE\Wow6432Node\SIL /v Icu54DataDir /d "C:\path-to-flex-repo\DistFiles\Icu54"
     Reg Add HKLM\SOFTWARE\Wow6432Node\SIL\FieldWorks
     Reg Add "HKLM\SOFTWARE\Wow6432Node\SIL\Flex Bridge\8" /v InstallationDir /d "C:\path-to-flexbridge-repo\output\Debug"
 
