@@ -32,7 +32,7 @@ On the dialog "Configuring the line ending conversions" select **"Checkout Windo
 
 ##### Installation of Visual Studio
 
-Download and install the latest version of Visual Studio.
+Download and install Visual Studio 2017.
 
 Visual Studio 2017 (You may use the Visual Studio Community Edition). See [Set Up Visual Studio for FieldWorks Development on Windows](Set-Up-Visual-Studio-for-FieldWorks-Development-on-Windows).
 
