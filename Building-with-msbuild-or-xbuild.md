@@ -72,7 +72,7 @@ Note that you might want to run the tests in a xephyr window so that they you ca
 
 ## Localization for Developers
 
-Localizations are not built by default for Debug versions, so under *Tools -> Options -> General (tab) -> User Interface* your normal build process will include only `English`. To build localizations locally:
+Localizations are not built by `mkall` or `remakefw` targets, so under *Tools -> Options -> General (tab) -> User Interface* your normal build process will include only `English`. To build localizations locally:
 
 ### One-Time Setup
 
@@ -101,3 +101,16 @@ This will copy the localization files into several places for each language (whe
 * `strings-??.xml` files under `DistFiles/Language Explorer/Configuration`
 * `LocalizedLists-??.zip` files under `DistFiles/Templates`
 * A folder with resource files under `Output/??`
+
+## Building Installers
+
+### One-Time Setup
+
+* Complete setup for [Building Localizations](https://github.com/sillsdev/FwDocumentation/wiki/Building-with-msbuild-or-xbuild/_edit#one-time-setup)
+* Rerun `fwmeta/initrepo -m`, including at least `FieldWorks FwHelps FwLocalizatiotns PatchableInstaller`
+* Install the [WiX Toolset](https://wixtoolset.org/releases/) (3.11), including the Visual Studio Extension
+
+### Building Installers
+
+* To build a base installer, run `build /p:config=release /t:BuildBaseInstaller`
+* To build a patch installer, run `build /p:config=release /t:BuildPatchInstaller /p:BuildVersionSegment=2` (you will need to increment the `BuildVersionSegment` each time you build, if you plan to install your patches in sequence)
