@@ -80,15 +80,11 @@ Localizations are not built by `mkall` or `remakefw` targets, so under *Tools ->
 * In `C:\fwrepo` or `~/fwrepo`, run:
     ```
     fwmeta/initrepo -m    # (make sure you include the FwLocalizations project)
+    git clone git@github.com:sillsdev/liblcm.git
     ```
     Note: the `FwLocalizations` repository is no longer needed starting in FieldWorks 9.0.8.
-* If you have worked on FieldWorks since `liblcm` was refactored out in early 2018 but not since we started using [Crowdin](https://crowdin.com/project/fieldworks/) in early 2020, update your `fwrepo/fw/Build/LibraryDevelopment.properties` file to include the property `LcmLocalArtifactsDir`
-  * Open the file and set `<UseLocalLibraries>Y</UseLocalLibraries>`
-  * Run:
-    ```
-    cd fw/Build
-    build /t:WriteDevelopmentPropertiesFile
-    ```
+* Make sure that `fwrepo/fw/Build/LibraryDevelopment.properties` includes the property `LcmLocalArtifactsDir` (`build /t:UpdateDevelopmentPropertiesFile` or your favorite text editor).
+
 ### Building Localizations
 
 * If you need the very latest translations,
