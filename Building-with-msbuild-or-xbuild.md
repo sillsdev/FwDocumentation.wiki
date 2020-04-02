@@ -24,6 +24,10 @@ I've found it quite helpful to redirect the output of the build to a file (>foo.
 
     build /t:remakefw /p:action=test | tee foo.txt
 
+## Building Dependencies
+
+See https://github.com/sillsdev/FwDocumentation/wiki/Dependencies-on-Other-Repos#building-dependencies-locally
+
 ## Release builds
 
 To do a release build, add `/property:config=release` to the command line.
