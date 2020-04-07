@@ -110,5 +110,16 @@ Dependent libraries can also be built, and have their artifacts copied over to F
 ## libpalaso
 
     cd ~/projects/libpalaso
-    # Determine appropriate output artifacts to copy to FW by considering .csproj filenames. Copy them to FW.
-    build/build && for projectName in $(for csproj in $(find -name \*csproj); do basename $csproj | perl -p -e 's/\.csproj$//' | perl -p -e 's/\.Tests$//' ;done| sort -u ); do cp -v output/DebugMonoStrongName/${projectName}* ~/fwrepo/fw/Output/Debug/ ; done
+
+    # Determine appropriate output artifacts to copy to FW by considering .csproj filenames.
+    projects=$(for csproj in $(find -name \*csproj); do 
+      basename $csproj \
+        | perl -p -e 's/\.csproj$//' \
+        | perl -p -e 's/\.Tests$//'
+    done | sort -u )
+
+    # Build and copy the artifacts to FW.
+    build/build \
+      && for projectName in ${projects}; do
+        cp output/DebugMonoStrongName/${projectName}* ~/fwrepo/fw/Output/Debug/
+      done
