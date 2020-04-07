@@ -105,7 +105,7 @@ When I make changes to FLExBridge or Chorus, I can commit them to my own branch 
 
 # Alternatives
 
-Dependent libraries can also be built, and have their artifacts copied over to FW, via other means. 
+Dependent libraries can also be built, and have their artifacts copied over to FW, via other means. C# files from these projects can then be opened in VSCode, have breakpoints set, and they should break when VSCode debugs FW.
 
 ## libpalaso
 
