@@ -102,3 +102,13 @@ Libraries :: icucil-win32-default Continuous provides icu*.dll=>lib/ReleaseMono
 Now, I very likely need to debug into Chorus, also. Following the link to FLEx Bridge-default :: Flex Bridge-Alpha-Chorus-Precise64 Continuous and the same process shows me that this code comes from https://github.com/sillsdev/chorus branch FlexBridgeAlpha. It needs the same Palaso, HelpProvider, L10NSharp, and ICU stuff as FlexBridge itself.
 
 When I make changes to FLExBridge or Chorus, I can commit them to my own branch or fork, then submit a pull request for others to review.
+
+# Alternatives
+
+Dependent libraries can also be built, and have their artifacts copied over to FW, via other means. 
+
+## libpalaso
+
+    cd ~/projects/libpalaso
+    # Determine appropriate output artifacts to copy to FW by considering .csproj filenames. Copy them to FW.
+    build/build && for projectName in $(for csproj in $(find -name \*csproj); do basename $csproj | perl -p -e 's/\.csproj$//' | perl -p -e 's/\.Tests$//' ;done| sort -u ); do cp -v output/DebugMonoStrongName/${projectName}* ~/fwrepo/fw/Output/Debug/ ; done
