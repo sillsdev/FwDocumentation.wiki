@@ -111,7 +111,8 @@ Dependent libraries can also be built, and have their artifacts copied over to F
 
     cd ~/projects/libpalaso
 
-    # Determine appropriate output artifacts to copy to FW and FB by considering .csproj filenames.
+    # Determine appropriate output artifacts to copy to FW and FB
+    # by considering .csproj filenames.
     projects=$(for csproj in $(find -name \*csproj); do 
       basename $csproj \
         | perl -p -e 's/\.csproj$//' \
