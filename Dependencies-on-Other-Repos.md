@@ -120,7 +120,11 @@ Dependent libraries can also be built, and have their artifacts copied over to F
 
     # Build and copy the artifacts to FW and FB.
     build/build \
-      && for projectName in ${projects}; do
-        cp output/DebugMonoStrongName/${projectName}* ~/fwrepo/fw/Output/Debug/
-        cp output/DebugMonoStrongName/${projectName}* ~/fwrepo/flexbridge/output/DebugMono/
+      && for target in \
+        ~/fwrepo/fw/Output/Debug \
+        ~/fwrepo/flexbridge/output/DebugMono \
+        ~/fwrepo/flexbridge/lib/DebugMono; do
+        for projectName in ${projects}; do
+          cp output/DebugMonoStrongName/${projectName}* "${target}"
+        done
       done
