@@ -66,7 +66,7 @@ To prevent sending usage statistics, add the following environment variable:
 To set things up for debugging projects that use ICU
 
     ICU_DATA=C:\path-to-flex-repo\DistFiles\Icu54\icudt54l
-To prepare for working with a development version of FlexBridge
+To prepare for working with a development version of FlexBridge (`FIELDWORKSDIR` is also used by Paratext to find ICU DLL's)
 
     FIELDWORKSDIR=C:\path-to-flex-repo\Output\Debug
     FLEXBRIDGEDIR=C:\path-to-flexbridge-repo\Output\Debug
