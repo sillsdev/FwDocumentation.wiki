@@ -81,6 +81,7 @@ Localizations are not built by `mkall` or `remakefw` targets, so under *Tools ->
 ### One-Time Setup
 
 * Install [.NET Core 2.1](https://dotnet.microsoft.com/download/dotnet-core/2.1) (required for [Overcrowdin](https://github.com/sillsdev/overcrowdin))
+   * If you have never installed a dotnet tool, run `dotnet tool install -g overcrowdin` and restart your terminal to refresh your PATH
 * Ask a senior developer to help you set the `CROWDIN_API_KEY` environment variable
 * In `C:\fwrepo` or `~/fwrepo`, run:
     ```
