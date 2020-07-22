@@ -76,7 +76,7 @@ Note that you might want to run the tests in a xephyr window so that they you ca
 
 ## Localization for Developers
 
-Localizations are not built by `mkall` or `remakefw` targets, so under *Tools -> Options -> General (tab) -> User Interface* your normal build process will include only `English`. To build localizations locally:
+Localizations are not built by `mkall` or `remakefw` targets, so under *Tools -> Options -> General (tab) -> User Interface* your normal build process will include only `English`. Further documentation is at https://docs.google.com/document/d/1Xt3mAyU-42QfunzkSJgePIP9brHFVv5pmcmiCT-zQ6A. To build localizations locally:
 
 ### One-Time Setup
 
