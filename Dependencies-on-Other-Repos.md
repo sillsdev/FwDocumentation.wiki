@@ -59,18 +59,18 @@ Paths to specify will be something like
 ### Built-in Local Dependency Build Process
 Building and using dependencies can be mostly automated and used for building FieldWorks.
 
-Install XML::Simple for Perl.
+* Install XML::Simple for Perl.
 
       Windows: Strawberry Perl includes XML::Simple (http://strawberryperl.com/)
       Linux: Use the CPAN shell through a shell:
         shell> perl -MCPAN -e shell
         cpan> install XML::Simple
 
-Download dependency dependencies.
+* Download dependency dependencies. To download build dependencies for liblcm, libpalaso, and chorus: in the FieldWorks Build directory, run
 
-* Open Windows Command Prompt or a Linux Terminal and run `perl DownloadLibraryDependencies.pl` from the FieldWorks Build directory to download build dependencies for liblcm, libpalaso, and chorus.
+      perl DownloadLibraryDependencies.pl
 
-Build your local dependency repositories
+* Build your local dependency repositories
 
       Windows:
         build /t:LocalLibrary /p:Platform=x64
