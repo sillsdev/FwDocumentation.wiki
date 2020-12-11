@@ -68,7 +68,7 @@ Building and using dependencies can be mostly automated and used for building Fi
 
 * Download dependency dependencies. To download build dependencies for liblcm, libpalaso, and chorus: in the FieldWorks Build directory, run
 
-      perl DownloadLibraryDependencies.pl
+      OBSOLETE: perl DownloadLibraryDependencies.pl (this file no longer exists)
 
 * Build your local dependency repositories
 
