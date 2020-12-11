@@ -2,7 +2,9 @@
 The basic process to build the entire FieldWorks system (everything a developer needs to run FieldWorks; all that is omitted is installers and localizations) is as follows:
 
     cd c:\fwrepo\fw\Build
-    build /t:remakefw
+    build /t:remakefw (to target x86)
+    OR
+    build64 /t:remakefw (to target x64)
 
 If you don't want to discard everything and start from scratch, you can use
 
