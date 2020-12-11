@@ -6,7 +6,9 @@ The basic process to build the entire FieldWorks system (everything a developer 
 
 If you don't want to discard everything and start from scratch, you can use
 
-    build /t:mkall
+    build /t:mkall (to target x86)
+    OR
+    build64 /t:mkall (to target x64)
 
 (default if no arguments are specified) to build everything that needs it, based on dependencies.
 
