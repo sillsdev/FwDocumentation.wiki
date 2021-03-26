@@ -15,7 +15,7 @@ Any core developer should follow the steps in [Contributing to FieldWorks Develo
 
 You should register with our Gerrit [code review server](https://gerrit.lsdev.sil.org).
 
-Gerrit uses OpenID for authentication; you can use your existing Google account for that, or create an account with another [OpenID](http://openid.net/get/) provider and enter the URL of your OpenID. If your OpenID provider supports it you should enter an **https** version of the URL otherwise you might get a warning from your browser.
+Gerrit uses OpenID and OAuth2 for authentication; you can use your existing Google or GitHub account for that, or create an account with another [OpenID](http://openid.net/get/) provider and enter the URL of your OpenID. If your OpenID provider supports it you should enter an **https** version of the URL otherwise you might get a warning from your browser.
 
 Once you've registered an OpenID, you will be asked to choose a user name. It's preferable to use **firstname_lastname** in all lowercase characters. You should also set a real name, which is what other users will see in the UI.
 
