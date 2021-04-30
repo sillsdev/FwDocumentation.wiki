@@ -37,10 +37,6 @@ Alternatively, you can just contact a Jenkins administrator for help when the ne
 
 After creating accounts on Gerrit, GitHub, and Jenkins please send an email to _gerrit at sil.org_ telling your usernames on these three services so that you can be given the correct permissions.
 
-## Google Groups
-
-Apply to join relevant [Google Groups](https://groups.google.com/forum/#!overview), including lingtransoft and chorus-dev.
-
 # 3. Upload ssh key
 
 Uploading changes to Gerrit is done through ssh. Gerrit needs to know your public key for identification. This means that you have to create and upload an ssh key. If you are setting up on more than one computer, it is OK (and more secure, Eberhard says) to make a new one for each computer.
