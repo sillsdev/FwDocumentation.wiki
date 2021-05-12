@@ -2,7 +2,7 @@ This document describes the steps necessary to setup for development for a core 
 
 The FieldWorks project consists of several git repos. To make setup easier we created several scripts in the `fwmeta.git` repo. Besides cloning the repos you'll also have to register with some services we use if you want to actively contribute to the project.
 
-Any core developer should follow the steps in [Contributing to FieldWorks Development](Contributing to FieldWorks Development) first and then perform the following steps:
+Any core developer should follow the steps in [Contributing to FieldWorks Development](https://github.com/sillsdev/FwDocumentation/wiki/Contributing-to-FieldWorks-Development) first and then perform the following steps:
 
 1. [Register with services](#1-register-with-services)
 2. [Request Permissions](#2-request-permissions)
