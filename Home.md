@@ -37,7 +37,7 @@
 
 ## Linux
 - Development
-  - [Build FieldWorks](Build-FieldWorks)
+  - [[Build FieldWorks]]
   - [Advanced Set up new FieldWorks development workstation](Advanced-Set-up-new-FieldWorks-development-workstation)
   - [Set up new FieldWorks development workstation](Set-up-new-FieldWorks-development-workstation)
   - [Building mono from source](Building-mono-from-source)
