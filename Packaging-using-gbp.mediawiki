@@ -1,0 +1,161 @@
+== Overview ==
+
+'''<code>gbp</code>''' or <code>[https://honk.sigxcpu.org/piki/projects/git-buildpackage/ git-buildpackage]</code> is a utility that supports maintaining a Debian/Ubuntu package in <code>git</code>. It takes care of a lot of the details and ensures consistency and correctness.
+
+'''<code>gbp</code>''' is only for ''quilt'' packages (ones that have a segmented version number and potentially have patches against the upstream source). For ''native'' packages (which have a single tarball instead of separate <code>orig</code> and <code>debian</code> tarballs) '''<code>gbp</code>''' doesn't provide anything of value and it's better just to use git directly.
+
+A gbp-compatible repository has two main branches:
+
+# upstream
+# master
+
+The ''upstream'' branch is used to store the content of successive upstream ('orig') tarballs, and each upstream release is tagged.
+
+The ''master'' branch is forked from ''upstream'' and adds the <code>debian/</code> directory. It has tags for each package release.
+
+When a new upstream version is integrated, the ''upstream'' branch is merged into ''master''.
+
+There's usually also a ''pristine-tar'' branch that's used in conjunction with ''upstream'' to recreate exact copies of the original upstream tarballs.
+
+Some of our packages are modifications of existing Debian or Ubuntu packages and use a fork of the upstream '''<code>gbp</code>''' repo. In this case, it's necessary to use a branch other than ''master'' for our versions, and we usually use a branch name '''''sil''''' for this. This requires passing a <code>'''--git-debian-branch='''''branchname''</code> option to '''<code>gbp</code>''' to tell it which branch to use. This is noted when it's relevant in the following descriptions.
+
+== Cloning the repo ==
+
+Our package repos are on '''<code>git.lsdev.sil.org</code>''' rather than github and have URLs of the form
+
+<code><nowiki>ssh://git.lsdev.sil.org/srv/git/lsdev/public/debian/</nowiki>''PACKAGE''</code> (read-write)
+
+and
+
+<code><nowiki>git://git.lsdev.sil.org/debian/</nowiki>''PACKAGE''</code> (read-only)
+
+Although they can be cloned with the regular git command, it's better to clone them with '''<code>gbp</code>''' because this will set up the right branches:
+
+    gbp clone --pristine-tar <nowiki>ssh://git.lsdev.sil.org/srv/git/lsdev/public/debian/</nowiki>''PACKAGE''
+
+If a branch other than ''master'' is being used for packaging, as explained above, then an additional <code>'''--git-debian-branch='''''branchname''</code> option will need to be included in the command above.
+
+== Adding a new patch ==
+
+Instructions to add a patch modifying the project source code. (Note: This is not the right thing to do if you are just modifying files in <code>debian/</code>.)
+
+For a [http://manpages.debian.org/cgi-bin/man.cgi?query=dpkg-source quilt-format] package, differences from the upstream release are stored as a series of patches in <code>debian/patches/</code>. gbp can import these patches into a temporary branch called a ''patch-queue'' which is never pushed to the shared (remote) repository. The developer then makes new commit(s) on this branch, and uses gbp to export the branch back to <code>debian/patches/</code>. The updated <code>debian/</code> directory is then committed to the ''master'' branch.
+
+The exact steps are as follows:
+
+; <code>git checkout master</code>
+: Start from a known state
+; <code>gbp pq import</code>
+: Turn the patches into commits on a temporary branch and switch to it. You are now on ''patch-queue/master''
+; ''HACK, COMMIT, HACK, COMMIT, HACK, COMMIT ...''
+: Your commits will become new patches
+; <code>gbp pq switch</code>
+: Switch away from the patch-queue branch back to the main branch
+; <code>git status</code>
+: Check for extraneous files and uncommitted changes
+; <code>git clean -dxf</code>
+: Remove extraneous files
+; <code>gbp pq export</code>
+: Update <code>debian/patches/</code>
+; <code>git status</code>
+: Review the added/changed patches
+; <code>git add debian</code>
+: Stage everything under <code>debian/</code>
+; <code>git commit -m "Add patch(es): ..."</code>
+: List the patches in the commit message
+; <code>gbp dch -R -c</code>
+: Update the changelog and open it in an editor for final adjustment. On Debian you can usually just save and quit. When working on Ubuntu, remove the 'ubuntu1' suffix and increment the package number at the end of the version. Change the release code from precise/trusty/xenial to 'unstable'.)
+; <code>gbp buildpackage --git-pristine-tar --git-tag -nc -S</code>
+: Build a source package
+
+If the branch being used for packaging is not ''master'' but some other branch (eg ''sil'') then above procedure needs to be modified slightly.
+As well as replacing all references to ''master'' with the actual branch name, the <code>dch</code> and <code>buildpackage</code> commands will need an extra parameter:
+
+<code>gbp dch -R -c '''--debian-branch=''branchname'''''</code><br>
+<code>gbp buildpackage --git-pristine-tar --git-tag -nc -S '''--git-debian-branch=''branchname'''''</code>
+
+Note that the two commands use differently-named options!
+
+''When you've built and tested the package, please remember to push your changes (including tags) to origin.''
+
+== Converting an existing source package to a <code>gbp</code> repo ==
+
+Importing an existing Debian package into a new Git repository is as easy as:
+
+    gbp import-dsc --pristine-tar ''package''_''version''.dsc
+
+This will create the git repo and set up all the right branches and tags.
+
+It's possible to reproduce some of the history by importing several previous versions of the source package at once:
+
+    gbp import-dscs --pristine-tar ''package''_*.dsc
+
+See the section titled [http://honk.sigxcpu.org/projects/git-buildpackage/manual-html/gbp.import.html#GBP.IMPORT.EXISTING Importing already existing Debian packages] in the manual for full details.
+
+== Starting a new project from scratch ==
+
+Sometimes we need to create packaging for an upstream project that doesn't have a Debian or Ubuntu package yet. '''<code>gbp</code>''' makes this particularly easy.
+
+Make a directory for the package:
+
+    mkdir ''package''
+    cd ''package''
+    git init
+
+Then import the upstream tarball:
+
+    gbp import-orig --pristine-tar -u ''version'' ''tarball''
+
+Finally, create (a draft of) the <code>debian/</code> directory:
+
+    dh_make -p ''package''_''version''
+
+See the section titled [http://honk.sigxcpu.org/projects/git-buildpackage/manual-html/gbp.import.html#GBP.IMPORT.FROMSCRATCH Starting a Debian package from scratch] in the manual for full details.
+
+If the upstream project is on '''github''' and has tags, you can create the package directly from github, without a tarball, using the following script:
+
+    <nowiki>
+    #!/bin/bash
+    
+    PROJECT=${1?} VERSION=${2?}
+    
+    OWNER=${PROJECT%/*}
+    PACKAGE=${PROJECT##*/}
+    
+    mkdir -p $PACKAGE
+    cd $PACKAGE
+    git init
+    
+    cat >watch <<EOF
+    version=3
+    opts="filenamemangle=s/(?:.*?\/)?v?(\d[\d.]*)\.tar\.gz/${PACKAGE}_\$1.orig.tar.gz/" \
+      https://github.com/$PROJECT/tags (?:.*?\/)?v?(\d[\d.]*)\.tar\.gz
+    EOF
+    
+    uscan --package $PACKAGE --upstream-version $VERSION --watchfile watch --force-download
+    
+    gbp import-orig --pristine-tar --no-interactive ../${PACKAGE}_${VERSION}.orig.tar.gz
+    
+    dh_make -p ${PACKAGE}_${VERSION}
+    
+    mv watch debian/</nowiki>
+
+This uses a ''watch'' file, which defines a URL pattern that's used to obtain upstream source tarballs directly. The package can later be upgraded very simply to a new upstream version with:
+
+    gbp import-orig --pristine-tar --uscan
+
+The script uses the watch file with <code>uscan</code> command to get the initial tarball, which ensures that the watch file is correct.
+
+== Additional notes ==
+
+* It's also possible to pull from an upstream git repository directly, without using tarballs, by forking the repo and adding a <code>debian/</code> directory. See the section named [http://honk.sigxcpu.org/projects/git-buildpackage/manual-html/gbp.import.html#GBP.IMPORT.UPSTREAM-GIT When upstream uses Git] in the online documentation for full details.
+
+* gbp can run pbuilder builds directly, but we're not set up for that currently.
+
+== Further information ==
+
+* http://wiki.debian.org/PackagingWithGit
+* http://honk.sigxcpu.org/projects/git-buildpackage/manual-html/gbp.html
+* file:///usr/share/doc/git-buildpackage/manual-html/gbp.html
+
+
