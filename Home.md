@@ -37,4 +37,4 @@
 
 ## Linux
 - Testing packages
-  - [FieldWorks Nightly](FieldWorks Nightly)
+  - [FieldWorks Nightly](Setting-up-a-new-project-in-Gerrit)
