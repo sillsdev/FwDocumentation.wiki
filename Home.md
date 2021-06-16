@@ -37,4 +37,4 @@
 
 ## Linux
 - Testing packages
-  - [FieldWorks Nightly]
+  - [FieldWorks Nightly](FieldWorks Nightly)
