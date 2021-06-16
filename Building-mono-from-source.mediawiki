@@ -1,0 +1,99 @@
+'''Note: This documentation is old (mostly from before 2016) but may still be useful to understand the structure. And it would still be okay to update, correct, and add to this page.'''
+
+We use a custom version of mono that has a number of patches applied relative to the official, "upstream" mono releases. We have forks of the various git repos involved, and a branch named <code>develop</code> in each of these. This branch is based on an official upstream release with additional commits for each of our patches.
+
+== Dependencies ==
+
+=== On Ubuntu or Debian Linux ===
+
+ $ sudo apt-get install gnulib mono-devel mono-mcs libgif-dev libjpeg-dev libtiff4-dev libexif-dev git quilt
+
+And of course to build the package you'll also need:
+
+ $ sudo apt-get install devscripts cdbs
+
+=== On Mac ===
+
+ $ sudo port install git getopt autoconf automake libtool bison giflib jpeg libpng tiff
+
+''Note:'' <code>port</code> is the MacPorts package management command. For further information, see [[Build FieldWorks for Mac]].
+
+== Check out sources ==
+
+Note: If you are developing FieldWorks, you may already have the mono repositories checked out at <code>~/fwrepo/mono</code>.
+
+You'll need clones of a number of git repositories. The recommended directory layout is to have a single parent directory called <code>mono-sil</code> with the clones as subdirectories:
+
+* mono-sil
+** gtk-sharp
+** libgdiplus
+** mono
+** mono-basic
+** mono-calgary
+
+The directory and clones can be created using the following commands:
+
+ mkdir mono-sil
+ cd mono-sil
+ for R in gtk-sharp libgdiplus mono mono-basic mono-calgary; do
+     git clone git@github.com:sillsdev/$R.git
+ done
+
+The <code>mono</code> repository is fairly large, so this will take a while, especially on slower internet connections.
+
+== Build and install ==
+
+Building mono is done with the <code>BuildOptMono.sh</code> script in <code>mono-calgary</code>. Ensure you are in the <code>mono-sil</code> directory (or <code>~/fwrepo/mono</code>), and then run:
+
+ mono-calgary/BuildOptMono.sh
+
+This uses the <code>sudo</code> command internally (to gain permission to install to <code>/opt/mono-sil</code>) and so will ask for your password at various points.
+
+Mono will be installed to MONO_PREFIX, which may default to /opt/mono-sil, so if you want to use /opt/mono5-sil or similar, make sure to set MONO_PREFIX before running BuildOptMono.sh. 
+
+If there are build problems it may help to "clean" the <code>mono</code> subdirectory:
+
+ (cd mono && git clean -dxf)
+
+Note that the Linux ''binfmt'' system that allows you to execute interpreted programs without specifying the interpreter on the command line (eg by typing just <code>application.exe</code>) will still use <code>/usr/bin/mono</code> unless you reconfigure it.
+
+=== Build Mono 4 ===
+
+The develop branches of the repositories is not for mono4. To build mono4 on a FW Dev vagrant machine, run commands such as the following to checkout the release/mono4-sil branches, build and install mono4 to MONO_PREFIX. (And hopefully not error with <code>Assertion at local-propagation.c:330, condition `ins->opcode > MONO_CEE_LAST' not met</code>)
+
+  cd ~/fwrepo/mono
+  for DIR in *; do cd $DIR && git checkout release/mono4-sil && cd -; done
+  MONO_PREFIX=/opt/mono4-sil-fromsrc mono-calgary/BuildOptMono.sh
+
+=== On Mac ===
+
+Some environment variables need to be set in order for the build of <code>libgdiplus</code> to find the MacPorts libraries it needs. Unfortunately, when these variables are set the builds of the other repos fail. The solution is to build in two stages, each time restricting the build to a subset of the repos. This is done by passing the name the repo(s) to the build script. You should have some variables set permanently in <code>~/.profile</code>, but others are set temporarily just for building <code>libgdiplus</code>. The complete sequence of commands is as follows:
+
+ export CPATH=/opt/local/include
+ export LIBRARY_PATH=/opt/local/lib
+ mono-calgary/BuildOptMono.sh libgdiplus
+ unset CPATH
+ unset LIBRARY_PATH
+ mono-calgary/BuildOptMono.sh gtk-sharp mono mono-basic
+
+<code>gtk-sharp</code> and <code>mono-basic</code> aren't needed for some Mac programs (eg WeSay) and so can optionally be omitted from the list of repos in the second step above.
+
+== Updating ==
+
+Updating is done by pulling the latest changes in each repo and rebuilding. From the <code>mono-sil</code> directory:
+
+ for R in gtk-sharp libgdiplus mono mono-basic mono-calgary; do
+     (cd $R && git pull)
+ done
+ mono-calgary/BuildOptMono.sh
+
+== Debug mono without building ==
+
+You can run an application using mono as installed from packages, but debug mono using local source code (even though that local source code was not used to build the mono being run).
+
+To do this on an FW Dev vagrant, run:
+
+  sudo mkdir /build
+  sudo ln -s ~/fwrepo/mono/mono /build/mono4-sil-4.6.1
+
+Then in Visual Studio Code you can break in mono code such as in <code>~/fwrepo/mono/mono/mcs/class</code>.
