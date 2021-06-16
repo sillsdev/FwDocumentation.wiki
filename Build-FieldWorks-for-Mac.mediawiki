@@ -1,0 +1,77 @@
+'''Note: This page contains old documentation from 2011, but may still be of use. And it would still be okay to update or add to this page.'''
+
+
+The port of FieldWorks to Mac is still at an early stage, although we are hopeful that almost all of the work done to port it to Linux will carry over to Mac with very little change.
+
+This page documents the current state of our knowledge about the steps that need to be followed.
+
+__TOC__
+==Prerequisites==
+
+We recommend that needed software packages be installed with [http://www.macports.org/ MacPorts], whenever possible. This makes it much easier to keep things organized and updated. There is a wide range of ports available, and the versions are usually quite recent.
+
+* Install the latest Mac OS and developer tools
+* Install [http://www.macports.org/ MacPorts]
+
+For the MacPorts versions of libraries to be used instead of the built-in ones, several environment variables need to be set. This can be done in <code>~/.profile</code>. Instead, apply them temporarily in (for use in Terminal) as follows: your Terminal session when so instructed.
+
+ export PATH=/opt/local/bin${PATH+:}$PATH
+ export PKG_CONFIG_PATH=/opt/local/lib/pkgconfig${PKG_CONFIG_PATH+:}$PKG_CONFIG_PATH
+ export DYLD_LIBRARY_PATH=/opt/local/lib${DYLD_LIBRARY_PATH+:}$DYLD_LIBRARY_PATH
+
+It's also possible to set them in <code>~/.MacOSX/environment.plist</code>, making them applicable to all GUI programs, but this will cause the built-in Mac OS apps to use MacPorts libraries rather than the built-in ones they were developed with, which is not recommended and is likely to cause problems.
+
+There are some additional variables that need to be set for some parts of the build:
+
+ export CPATH=/opt/local/include
+ export LIBRARY_PATH=/opt/local/lib
+
+However, these can cause problems in some circumstances so it's recommended that you don't set them permanently in <code>~/.profile</code>. Instead, apply them temporarily in your Terminal session when so instructed.
+
+==Install and build dependencies==
+
+Install the following MacPorts packages:
+
+* autoconf autoconf-archive automake libtool
+* mono nant
+* ImageMagick +wmf +jbig +jpeg2
+* icu
+* gtkmm
+* enchant
+* ossp-uuid
+* pccts
+* quilt
+
+Although some of the packages above (eg autoconf) are already installed on the OS, we typically need the MacPorts ones, which are newer, or are needed by add-ons like autoconf-archive.
+
+There is a Mac-native version of GTK which can be installed by substituting the following lines:
+
+* sudo port install gtkmm +quartz +atsui +no_x11
+* sudo port install ImageMagick +wmf +jbig +jpeg2 +no_x11
+
+However, the Quartz version is a little less mature and may have a few glitches in it, so we recommend starting out with the X11 version.
+
+==Mono==
+
+Building and running FieldWorks requires a special version of mono. So you will need to [[Building mono from source|build mono from source]].
+
+Currently there are a couple of problems with MacPorts that require workarounds, although hopefully these will be resolved soon:
+
+* There is a problem with the <code>atlas</code> port, which is a dependency of <code>py26-numpy</code>. It conflicts with <code>libLAPACK.dylib</code> from <code>/System/Library/Frameworks/</code>. If you have installed either of these two ports (<code>py26-numpy</code> and <code>atlas</code>) yourself, they must be uninstalled before building mono.
+
+* The MacPorts version of <code>mono</code> crashes when trying to build <code>mono-basic</code>. However, if the <code>mono</code> subdirectory is already built ''and&#160;installed'', it's possible to build <code>mono-basic</code> with the newly-installed mono compiler. Use the commands at [[Building mono from source#Build_and_install_custom_mono]] to build and install mono before mono-basic.
+
+==FieldWorks==
+
+Currently, building FieldWorks fails on Mac:
+
+ [writeregistry] Opening LocalMachine:SOFTWARE\SIL\FieldWorks\7.0\
+ [writeregistry] Setting RootCodeDir to \u2026/fieldworks/DistFiles
+ 
+ Unhandled Exception: System.InvalidCastException: Cannot cast from source type to destination type.
+  at System.Threading.Timer+Scheduler.SchedulerThread () [0x0015e] in
+  \u2026/mono-calgary/mono/fieldworks-mono/mcs/class/corlib/System.Threading/Timer.cs:345
+  at System.Threading.Thread.StartUnsafe () [0x00016] in
+  \u2026/mono-calgary/mono/fieldworks-mono/mcs/class/corlib/System.Threading/Thread.cs:844
+
+However, this error seems to be a crash in <code>nant</code> itself rather than an error in FieldWorks.
