@@ -1,4 +1,4 @@
-**Note: This page contains outdated documentation, but may still be of use.**
+'''Note: This page contains outdated documentation, but may still be of use.'''
 
 These are instructions to build FieldWorks on Linux. To download and run FieldWorks on Linux (rather than compiling it yourself), see [[FieldWorks Testing Instructions]].
 
