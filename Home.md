@@ -37,9 +37,9 @@
 
 ## Linux
 - Development
+  - [[Set up new FieldWorks development workstation]]
   - [[Build FieldWorks]]
   - [[Advanced Set up new FieldWorks development workstation]]
-  - [[Set up new FieldWorks development workstation]]
   - [[Building mono from source]]
   - [[Using Vagrant]]
   - [[Install and use Monodevelop]]
@@ -55,8 +55,8 @@
   - [[FieldWorks Nightly]]
 - Usage information
   - [[FieldWorks Installation Instructions]]
+  - [[Installing KMFL on Ubuntu]]
   - [[Building an XKB Keyboard]]
   - [[XKB Limitations]]
-  - [[Installing KMFL on Ubuntu]]
   - [[Example Keyboards]]
 
