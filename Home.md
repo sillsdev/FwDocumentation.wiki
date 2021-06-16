@@ -34,3 +34,7 @@
 
 ## Administration
 * [Adding a new repo](https://github.com/sillsdev/FwDocumentation/wiki/Setting-up-a-new-project-in-Gerrit)
+
+## Linux
+- Testing packages
+  - [FieldWorks Nightly]
