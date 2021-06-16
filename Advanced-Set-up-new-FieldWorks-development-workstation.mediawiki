@@ -1,0 +1,273 @@
+Note: These instructions show how to set up a machine to develop FieldWorks from scratch, and using the vagrants that you download and provision on your own machine. A newer, simpler process can be found at [[Set up new FieldWorks development workstation]].
+
+Instructions to set up a FieldWorks development workstation on Linux.  For instructions to set up a Windows workstation or general FieldWorks developer information, visit [https://github.com/sillsdev/FwDocumentation/wiki our wiki on GitHub].
+__TOC__
+== Develop in a vagrant virtual machine ==
+
+Instead of setting up a Linux FieldWorks development machine manually, you can provision a vagrant machine to do Linux FieldWorks development.
+
+=== Install vagrant and virtualbox ===
+
+==== Ubuntu 16.04 ====
+
+    sudo apt-get install vagrant virtualbox virtualbox-guest-additions-iso
+
+==== Ubuntu 14.04 ====
+
+In Ubuntu 14.04 it might be possible to use the vagrant and virtualbox in the Ubuntu repositories. They may or may not be new enough. (If not, use the Ubuntu 12.04 steps.)
+
+    sudo apt-get install virtualbox vagrant
+
+==== Ubuntu 12.04 ====
+
+* Install virtualbox from https://www.virtualbox.org/wiki/Linux_Downloads by adding the oracle virtualbox package repository.
+* Install vagrant from https://www.vagrantup.com/downloads.html by downloading the .deb file.
+
+==== Windows 7 ====
+
+===== From a package manager =====
+
+    choco install virtualbox
+    choco install vagrant
+
+===== Or from web sites =====
+
+* https://www.virtualbox.org/wiki/Downloads and 
+* https://www.vagrantup.com/downloads.html
+
+=== Set up machine ===
+
+* Get the vagrant setup information. First cd to a desired location to clone the repository with the Vagrant definitions.
+
+    <nowiki>host$ git clone https://github.com/sillsdev/FwSupportTools.git</nowiki>
+
+* Note that the provisioner will copy your host's .gitconfig file and ssh key into the guest, to authenticate with gerrit in the guest.
+* Build machine. If your host is Windows, you may need to do these steps using git bash rather than Command.
+
+    host$ cd FwSupportTools/vagrant/development/ubuntu-14.04
+    host$ time vagrant up
+
+* The provisioning process will download dependencies and code repositories and spend time compiling, so it can be good to start before leaving work at the end of the day or before a meeting. Note that cloning the code repositories doesn't report progress, so don't cancel it thinking it has stalled.
+* After provisioning has finished, reboot the vagrant a couple times. Note that the git history viewer launcher is on the desktop to start with, not the launcher bar. 
+* You now need to manually launch either
+** monodevelop, open the fwrepo/fw/RunFieldWorks.csproj file, and use Edit > Preferences - .NET Runtimes to set the mono from /opt/mono-sil (eg version 3.4) as the default runtime; or
+** Visual Studio Code and open fwrepo/fw/fw.code-workspace.
+* If you trash your machine, don't want to spend time fixing something that went wrong, or for whatever reason want to re-create your vagrant guest, you can delete and re-create it using:
+
+    host$ echo y | vagrant destroy && vagrant box update && time vagrant up
+
+* Note that in vagrant, the username is <code>vagrant</code> and the password is <code>vagrant</code>.
+
+=== FieldWorks test vagrant machine ===
+
+You can also set up a FieldWorks test machine.
+
+Note that although you can enable various llso package repositories within a provisioned guest, you may find it useful to edit vagrant/testing/provision-fw-test-machine to enable specific llso package repositories before provisioning. Note that when provisioning a test machine, the fieldworks packages and dependencies are downloaded but not installed so that each provision is a clean machine.
+
+    host$ cd FwSupportTools/vagrant/testing/wasta-1604-64  # or wasta-1404-64 or ubuntu-1404-64
+    host$ vagrant up
+
+Note that as of 2015-08, a bug is preventing smooth provisioning and usage of the wasta-1404-64 test machine.
+
+Note that as of 2016-03, after provisioning a Wasta 16.04 test machine and rebooting into the GUI, the login may fail, saying "Failed to start session". If this happens, click the small circle logo above and to the right of the password box, choose "Cinnamon" or "Cinnamon (Software Rendering)", and try again. The username is ubuntu and the password is ubuntu.
+
+==Set up a Linux Environment from Scratch (without Vagrant)==
+<ol>
+<li>[http://www.ubuntu.com/download/desktop Download] and burn the Ubuntu Desktop 64-bit .iso for Ubuntu 14.04 LTS ''('''not''' a more recent version except at your own pioneering risk)''.</li>
+<li>Install Ubuntu onto your physical machine or in a virtual machine. Some special-purpose virtual machine instructions [[Create a KVM guest|here]] may be useful.
+<br />If using a proxy at your location: Launch '''System Settings'''. Open '''Hardware''' - '''Network'''. Click '''Network proxy'''. Set a proxy and click '''Apply system wide'''. Close the '''Network''' window.
+<br />If using Debian, enable the <code>contrib</code> repo so <code>ttf-mscorefonts-installer</code> will install.</li>
+<li>Update your system by launching '''Update Manager''' (or '''Software Updater'''), checking for updates, and installing all available updates. (But do not upgrade to a newer release of Ubuntu.)</li>
+<li>Install some helpful packages:</li>
+ sudo apt-get install git-gui terminator meld kdiff3-qt vim links2 gdb wget synaptic ack-grep geany xchat chromium-browser indicator-multiload dconf-tools git-cola mercurial python-pyinotify
+<li>Core developers: Follow the [https://github.com/sillsdev/FwDocumentation/wiki/Getting-Started-for-Core-Developers instructions for core developers]. You can continue setting up your machine before completing all of these steps, but you may need to return to [https://github.com/sillsdev/FwDocumentation/wiki/Getting-Started-for-Core-Developers#4-rerun-initrepo- re-run initrepo].
+<br />Note: If you already have a private key on another machine that you use to authenticate with gerrit, it is probably in a file called <code>id_rsa</code> or <code>id_dsa</code> in <code>$HOME/.ssh/</code>, and can be copied into the <code>$HOME/.ssh/</code> directory of this new machine being set up. To do that, on the new machine install openssh-server and make the ~/.ssh directory (<code>mkdir ~/.ssh ; sudo apt-get install openssh-server</code>) and use scp on the previous machine to transfer the private key file (<code>scp .ssh/id_rsa new_machine_username@new_machine_hostname:.ssh/</code>)</li>
+<li>Configure public git name and email, and other settings by editing <code>~/.gitconfig</code> and inserting the following, changing name and email.
+<br />To create this file which may not yet exist, launch '''Text Editor''' (aka gedit), choose '''File > New''', '''File > Save As''', in the '''Name''' box paste <code>~/.gitconfig</code> and click '''Save'''.</li>
+ [user]
+ 	name = ''Bob Smith''
+ 	email = ''bob_smith@sil.org''
+ [gui]
+ 	editor = gedit
+ [diff]
+ 	tool = meld
+ [merge]
+ 	conflictstyle = diff3
+ 	tool = kdiff3
+ [color]
+ 	ui = true
+ [rerere]
+ 	enabled = true
+ [rebase]
+ 	autosquash = true
+<li>Launch '''Terminator'''. Add package repositories with these commands. You can paste commands into Terminator by pressing <code>CTRL-SHIFT-V</code>.</li>
+ <nowiki>sudo echo have sudo</nowiki>
+
+ <nowiki>wget -qO - http://linux.lsdev.sil.org/downloads/sil-testing.gpg | sudo apt-key add -
+wget -qO - http://packages.sil.org/sil.gpg | sudo apt-key add -
+DISTRO="$(lsb_release -si)"
+sudo add-apt-repository "deb http://packages.sil.org/${DISTRO,,} $(lsb_release -sc) main"
+sudo add-apt-repository "deb http://packages.sil.org/${DISTRO,,} $(lsb_release -sc)-experimental main"
+sudo add-apt-repository "deb http://linux.lsdev.sil.org/${DISTRO,,} $(lsb_release -sc) main"
+sudo add-apt-repository "deb http://linux.lsdev.sil.org/${DISTRO,,} $(lsb_release -sc)-updates main"
+sudo add-apt-repository "deb http://linux.lsdev.sil.org/${DISTRO,,} $(lsb_release -sc)-proposed main"
+sudo add-apt-repository "deb http://linux.lsdev.sil.org/${DISTRO,,} $(lsb_release -sc)-experimental main"
+sudo apt-get update</nowiki>
+<li>Clone FieldWorks repositories:</li>
+ <nowiki>git clone git://github.com/sillsdev/fwmeta.git ~/fwrepo
+cd ~/fwrepo
+fwmeta/initrepo</nowiki>
+
+<li>Install FieldWorks build dependencies:</li>
+ ~/fwrepo/fw/Build/Agent/install-deps
+When you are prompted to accept an EULA, press Tab to select the &lt;OK&gt; button, then press Enter.
+<li>Build and install our custom mono: (Note that the following assumes that you cloned directly into your user directory.)</li>
+ <nowiki>sudo echo have sudo</nowiki>
+
+ <nowiki>cd ~/fwrepo/mono && mono-calgary/BuildOptMono.sh</nowiki>
+<li>Download root certificates from Mozilla (because Mono is too skeptical about SSL/TLS; see [http://www.mono-project.com/FAQ%3a_Security this Mono FAQ]).</li>
+ mozroots --import --ask-remove
+<li>Install Monodevelop</li>
+Follow the instructions at [[Install_and_use_Monodevelop#Install]].
+<li>Prepare Monodevelop for building, running, and debugging FieldWorks.</li>
+<ol>
+<li>Get the FwSupportTools repo:</li>
+ <nowiki>cd ~/fwrepo
+fwmeta/initrepo -m</nowiki>
+
+For "Repos to clone", paste in the list of existing managed repos (which is in parentheses), as well as: <code>FwSupportTools</code>
+<li>Install RunFieldWorks project to more easily Run and Debug FieldWorks from Monodevelop:</li>
+ <nowiki>cp -a ~/fwrepo/FwSupportTools/building/RunFieldWorks.csproj ~/fwrepo/fw/</nowiki>
+<li>Close Monodevelop if it is open. Add build scripts to the MonoDevelop '''Tools''' menu config file (unless you have already been adding custom menu items):</li>
+ <nowiki>mkdir -p "$HOME/.config/MonoDevelop-5.0"
+FILE="$HOME/.config/MonoDevelop-5.0/MonoDevelop-tools.xml"
+cat > "$FILE" <<ENDOFFILE
+<?xml version="1.0" encoding="utf-8"?>
+<Tools version="2.0">
+  <ExternalTool menuCommand="fw build recent (_t)" command="/home/USERNAME/fwrepo/FwSupportTools/building/fw-build-recent" arguments="" initialDirectory="/home/USERNAME/fwrepo/fw" promptForArguments="False" useOutputPad="True" saveCurrentFile="False" />
+  <ExternalTool menuCommand="fw build all" command="/home/USERNAME/fwrepo/FwSupportTools/building/fw-build-all" arguments="" initialDirectory="/home/USERNAME/fwrepo/fw" promptForArguments="False" useOutputPad="True" saveCurrentFile="False" />
+  <ExternalTool menuCommand="fw build remakefw" command="/home/USERNAME/fwrepo/FwSupportTools/building/fw-build-remakefw" arguments="" initialDirectory="/home/USERNAME/fwrepo/fw" promptForArguments="False" useOutputPad="True" saveCurrentFile="False" />
+  <ExternalTool menuCommand="fw build remakefw with tests" command="/home/USERNAME/fwrepo/fw/agent-build-fw.sh" arguments="" initialDirectory="/home/USERNAME/fwrepo/fw" promptForArguments="False" useOutputPad="True" saveCurrentFile="False" />
+</Tools>
+ENDOFFILE
+sed -i "$FILE" -e "s/USERNAME/$USER/g"</nowiki>
+<li>On the Monodevelop '''Tools''' menu, there will be menu items to build FieldWorks using xbuild. Remember to save your files before building ('''File > Save All''').</li>
+
+The menu items are:
+<ul><li>'''fw build recent''': Builds any projects with files changed in the last 30 minutes. It's fast, but it may not build in the right order, and dependencies won't know to rebuild.</li>
+<li>'''fw build all''': Builds all projects.</li>
+<li>'''fw build remakefw''': Does a clean full build.</li>
+<li>'''fw build remakefw with tests''': Does a clean full build and runs unit tests.</li>
+</ul>
+</ol>
+<li>The FieldWorks code is in <code>~/fwrepo/fw</code> in a git repository. Build FieldWorks by launching Monodevelop and choosing '''Tools > fw build remakefw'''.</li>
+<li>Create launcher for git-gui and gitk:</li>
+ <nowiki>LAUNCHER="$HOME/Desktop/git-fw.desktop"
+cat > "$LAUNCHER" <<ENDOFLAUNCHER
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Version=1.0
+Type=Application
+Terminal=false
+Exec=bash -c 'cd \$HOME/fwrepo/fw && (gitk --branches --remotes --tags&  git gui& )'
+Name=FW Git Tools
+Icon=/usr/share/git-gui/lib/git-gui.ico
+ENDOFLAUNCHER
+chmod +x "$LAUNCHER"</nowiki>
+<li>Create launcher for Xephyr:</li>
+ <nowiki>LAUNCHER="$HOME/Desktop/xephyr.desktop"
+cat > "$LAUNCHER" <<ENDOFLAUNCHER
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Version=1.0
+Type=Application
+Terminal=false
+Exec=bash -c 'Xephyr :2 -screen 1000x700& sleep 2s; DISPLAY=:2 metacity& DISPLAY=:2 xclock& DISPLAY=:2 xterm& DISPLAY=:2 ibus-daemon &'
+Name=Xephyr
+ENDOFLAUNCHER
+chmod +x "$LAUNCHER"</nowiki>
+<li>Configure Monodevelop:
+  <ol>
+    <li>Launch Monodevelop from the desktop icon. (If your desktop environment hides desktop icons, look in <code>~/Desktop</code>)</li>
+    <li>Choose '''File > Open''' and open project ~/fwrepo/fw/RunFieldWorks.csproj</li>
+    <li>Choose '''Edit > Preferences'''. Under '''Projects''', click '''.NET Runtimes'''. Add the runtime from /opt/mono-sil and set it as default. You may need to set the default runtime again later for it to stick.
+    <li>Under '''Projects''' click '''Build'''. Uncheck '''Build solution before running'''.</li>
+    <li>Uncheck '''Build solution before executing unit tests'''.</li>
+    <li>Click '''OK'''.</li>
+  </ol>
+</li>
+<li>In Monodevelop, choose '''Run > Start Without Debugging''' to launch FieldWorks.</li>
+</ol>
+
+More information can be found at [[Build_FieldWorks]], [[Building_mono_from_source]], [[Install_and_use_Monodevelop]], and https://github.com/sillsdev/FwDocumentation/wiki/Getting-Started-with-FieldWorks-Development.
+
+==Xephyr==
+<ul>
+<li>Running FieldWorks in a Xephyr window makes debugging SWF events easier, eases interaction with the monodevelop debugger, and lets you confine and separate UI interaction of FieldWorks to a particular location.</li>
+<li>Because running FW in a Xephyr window will not be using Compiz visual effects like when running on your main desktop (<code>:0</code>), there will be some slight UI behavioural differences.</li>
+<li>To make a Xephyr window, do one of the following:</li>
+<ul>
+<li>Double-click the Xephyr icon on your desktop that was made as part of [[Set up new FieldWorks development workstation#Set up|Set up]]. Or,</li>
+<li>Run in its own terminal the following (to not pollute the current terminal with output messages).</li>
+ <nowiki>$ Xephyr :2 -screen 1000x700& sleep 2s; DISPLAY=:2 metacity& DISPLAY=:2 xclock&</nowiki>
+</ul>
+<li>To configure MonoDevelop to run FieldWorks inside the Xephyr window, do the following:</li>
+  <ol>
+    <li>Launch Monodevelop.</li>
+    <li>Choose '''File > Open''' and open the project RunFieldWorks.csproj in fwrepo/fw</li>
+    <li>In the '''Solution''' pane, right-click the '''RunFieldWorks''' project and choose '''Options'''.
+    <br />The '''Project Options - RunFieldWorks''' dialog appears.</li>
+    <li>Click '''Run - General'''. Change the DISPLAY variable from <code>:0</code> to <code>:2</code>.</li>
+    <li>Click '''OK'''.</li>
+  </ol>
+</ul>
+==FLExBridge==
+<ul>
+<li>FLExBridge allows users to send and receive FLEx data with other users. You can clone it using</li>
+ <nowiki>git clone git://github.com/sillsdev/flexbridge.git ~/fwrepo/flexbridge</nowiki>
+<li>FLEx locates FLExBridge on Linux using an environment variable, which you can set in the '''Project Options - Run - General''' for '''RunFieldWorks'''.</li>
+ FLEXBRIDGEDIR=/home/YOURUSERNAME/fwrepo/flexbridge/output/DebugMono
+</ul>
+
+==Notes==
+<ul>
+<li>Some instructions on the wiki about developing FieldWorks are old, and may not be compatible with your setup. Some instructions may work, but still reference the Calgary/WW branch, in which case you'll need to use fwrepo/fw instead.</li>
+<li>Don't commit RunFieldWorks.csproj into the repository, so that individual developers can configure how their Monodevelop launches FieldWorks.</li>
+<li>To edit code in Monodevelop, add other projects to the solution alongside RunFieldWorks.</li>
+<li>Projects may not compile if their References do not have <code><nowiki><HintPath></nowiki></code> tags in the .csproj.</li>
+<li>You may find helpful some old [[Install_and_use_Monodevelop#Use_Monodevelop_with_FieldWorks|notes]] of tips and overcoming quirks when using Monodevelop.</li>
+<li>To build, do a command such as the following. [[Build_FieldWorks#Build|More information]].</li>
+ <nowiki>fwrepo/fw$ (. environ && cd Build && xbuild /t:refreshTargets && xbuild /v:m)</nowiki>
+<li>It may be useful to review information about running [[Build_FieldWorks#Unit_tests|unit tests]] outside of monodevelop.</li>
+<li>To run FieldWorks outside of monodevelop, run a command such as the following, changing :0 to :2 to run in a Xephyr window, and changing Flex to TE to run TE.</li>
+ <nowiki>$ cd ~/fwrepo/fw/Output/Debug
+ Output/Debug$ cd ../../Output/Debug &&
+   export PROJ="$HOME/fwrepo/fw/DistFiles/ReleaseData/Sena 3/Sena 3.fwdata" &&
+   export FIELDWORKS_ENVIRON="$HOME/fwrepo/fw/environ" &&
+   DISPLAY=:0 mono FieldWorks.exe -app Flex -proj "$PROJ"</nowiki>
+<li>'''Terminator''' is more powerful than '''Terminal''', and can let you split your window into panes.</li>
+<li>Mono simulates a registry for FieldWorks installations at <code>~/.config/fieldworks/registry</code> (<code>~/fwrepo/fw/Output_x86_64/registry</code> for debug builds, so debug registry is wiped on remake).</li>
+<li>To do something similar to attaching a debugger to a process (e.g. for debugging FLExBridge), use http://stackoverflow.com/a/12395786 and in your code change the Process.Start usage from running "foo.exe" with args "a b c" to instead run "mono" with args "--debug --debugger-agent=... a b c". Start one monodevelop listening and then start the main program in another monodevelop. When the main program does Process.Start, the second monodevelop will start debugging it.</li>
+<li>To debug Chorus or Palaso code run from within FieldWorks (not through FLExBridge), copy the dll's and mdb's into the FW output directory (you can use <code>flexbridge/UpdateFLExDependencies.sh</code>), comment out the appropriate section of <code>CopyDlls</code> in <code>~/fwrepo/fw/Build/makeall.targets</code>, and build FW.</li>
+</ul>
+
+==Update==
+To later update the whole range of your dependencies, tools, code, and rebuild:
+<ol>
+<li>Update your system by launching '''Update Manager''' (or '''Software Updater'''), checking for updates, and installing all available updates. (But do not upgrade to a newer release of Ubuntu.)</li>
+<li>Update the mono for building and running FieldWorks with [[Building_mono_from_source#Update_custom_mono|these instructions]].</li>
+<li>Update other tools and dependency code:</li>
+ $ cd ~/fwrepo/libcom && git pull
+<li>Update FieldWorks code:</li>
+ $ cd ~/fwrepo/fw && git pull
+<li>Rebuild by doing one of the following:</li>
+<ul>
+<li>Launch Monodevelop and choose '''Tools > fw build remakefw'''.</li>
+<li>Build from the command line ('''xbuild''' behaves similarly to '''build.bat'''):</li>
+ $ cd ~/fwrepo/fw && . environ && cd Build && Agent/install-deps && xbuild /t:remakefw
+<li>Or build from commandline (this also runs all unit tests, which can take upwards of half an hour):</li>
+ $ cd ~/fwrepo/fw && ./agent-build-fw.sh
+</ul>
+</ol>
