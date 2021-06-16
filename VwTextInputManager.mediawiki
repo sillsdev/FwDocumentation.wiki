@@ -1,6 +1,6 @@
 '''Note: This page contains old documentation from 2008, but may still be of use.'''
 
-{{Class|VwTextInputManager|IVwTextInputManager|VwTextInputManagerGtk}}
+Class VwTextInputManager IVwTextInputManager VwTextInputManagerGtk
 
 '''VwTextInputManager''' controls taking text from an input method (eg. SCIM) and passing it into a document.
 This will replace much of [[VwTextStore]].
