@@ -36,5 +36,8 @@
 * [Adding a new repo](https://github.com/sillsdev/FwDocumentation/wiki/Setting-up-a-new-project-in-Gerrit)
 
 ## Linux
+- Development
+  - [Build FieldWorks](Build-FieldWorks)
 - Testing packages
   - [FieldWorks Nightly](FieldWorks-Nightly)
+
