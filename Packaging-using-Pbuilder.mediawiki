@@ -1,3 +1,5 @@
+'''Note: This page contains old documentation from 2008, but may still be of use.'''
+
 This is a small exercise designed to teach how to do packaging using pbuilder. Most of the information presented here is from Martin with some additional information provided by Sue testing this exercise on a Debian system.
 
 Day1:
