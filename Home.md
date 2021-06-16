@@ -37,26 +37,26 @@
 
 ## Linux
 - Development
-  - [[Build FieldWorks]]
-  - [Advanced Set up new FieldWorks development workstation](Advanced-Set-up-new-FieldWorks-development-workstation)
-  - [Set up new FieldWorks development workstation](Set-up-new-FieldWorks-development-workstation)
-  - [Building mono from source](Building-mono-from-source)
-  - [Using Vagrant](Using-Vagrant)
-  - [Install and use Monodevelop](Install-and-use-Monodevelop)
-  - [Create a KVM guest](Create-a-KVM-guest)
-  - [Integrating an Application into a Gnome Environment](Integrating-an-Application-into-a-Gnome-Environment)
-  - [Packaging using Pbuilder](Packaging-using-Pbuilder)
-  - [Text Services](Text-Services)
-  - [VwTextInputManager](VwTextInputManager)
-  - [VwTextStore](VwTextStore)
-  - [Build FieldWorks for Mac](Build-FieldWorks-for-Mac)
-  - [Packaging using gbp](Packaging-using-gbp)
+  - [[Build FieldWorks]]]
+  - [[Advanced Set up new FieldWorks development workstation]]
+  - [[Set up new FieldWorks development workstation]]
+  - [[Building mono from source]]
+  - [[Using Vagrant]]
+  - [[Install and use Monodevelop]]
+  - [[Create a KVM guest]]
+  - [[Integrating an Application into a Gnome Environment]]
+  - [[Packaging using Pbuilder]]
+  - [[Text Services]]
+  - [[VwTextInputManager]]
+  - [[VwTextStore]]
+  - [[Build FieldWorks for Mac]]
+  - [[Packaging using gbp]]
 - Testing packages
-  - [FieldWorks Nightly](FieldWorks-Nightly)
+  - [[FieldWorks Nightly]]
 - Usage information
-  - [FieldWorks Installation Instructions](FieldWorks-Installation-Instructions)
-  - [Building an XKB Keyboard](Building-an-XKB-Keyboard)
-  - [XKB Limitations](XKB-Limitations)
-  - [Installing KMFL on Ubuntu](Installing-KMFL-on-Ubuntu)
-  - [Example Keyboards](Example-Keyboards)
+  - [[FieldWorks Installation Instructions]]
+  - [[Building an XKB Keyboard]]
+  - [[XKB Limitations]]
+  - [[Installing KMFL on Ubuntu]]
+  - [[Example Keyboards]]
 
