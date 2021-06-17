@@ -56,6 +56,7 @@
   - [[Continous Integration with Hudson Jenkins]]
   - [[Cross Platform Look and Feel]]
   - [[Getting gtkmm and cariomm from GTK and Cairo]]
+  - [[Glade Custom Widgets]]
 - Testing packages
   - [[FieldWorks Nightly]]
 - Usage information
