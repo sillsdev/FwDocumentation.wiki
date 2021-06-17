@@ -60,6 +60,7 @@
   - [[Mono and Gerrit]]
   - [[Multiple makefiles]]
   - [[POSIX Error Handling]]
+  - [[Package version numbers]]
 - Testing packages
   - [[FieldWorks Nightly]]
   - [[Netboot install]]
