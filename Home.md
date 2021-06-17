@@ -67,4 +67,5 @@
   - [[Example Keyboards]]
   - [[Conversion from Microsoft KLC]]
   - [[Configure KMFL under Balsa - Jaunty SCIM version]]
+  - [[Translator's Workplace in Wine]]
 
