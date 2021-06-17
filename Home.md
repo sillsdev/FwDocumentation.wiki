@@ -58,6 +58,7 @@
   - [[Getting gtkmm and cariomm from GTK and Cairo]]
   - [[Glade Custom Widgets]]
   - [[Mono and Gerrit]]
+  - [[Multiple makefiles]]
 - Testing packages
   - [[FieldWorks Nightly]]
 - Usage information
