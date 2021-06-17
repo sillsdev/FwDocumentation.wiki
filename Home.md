@@ -61,6 +61,7 @@
   - [[Multiple makefiles]]
 - Testing packages
   - [[FieldWorks Nightly]]
+  - [[Netboot install]]
 - Usage information
   - [[FieldWorks Installation Instructions]]
   - [[Installing KMFL on Ubuntu]]
