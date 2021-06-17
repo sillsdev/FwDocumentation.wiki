@@ -62,7 +62,7 @@
 - Usage information
   - [[FieldWorks Installation Instructions]]
   - [[Installing KMFL on Ubuntu]]
-  - [[Installing KMFL on debian]]
+  - [[Installing KMFL on Debian]]
   - [[Building an XKB Keyboard]]
   - [[XKB Limitations]]
   - [[Example Keyboards]]
