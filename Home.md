@@ -63,4 +63,5 @@
   - [[XKB Limitations]]
   - [[Example Keyboards]]
   - [[Conversion from Microsoft KLC]]
+  - [[Configure KMFL under Balsa - Jaunty SCIM version]]
 
