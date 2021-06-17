@@ -57,6 +57,7 @@
   - [[Cross Platform Look and Feel]]
   - [[Getting gtkmm and cariomm from GTK and Cairo]]
   - [[Glade Custom Widgets]]
+  - [[Mono and Gerrit]]
 - Testing packages
   - [[FieldWorks Nightly]]
 - Usage information
