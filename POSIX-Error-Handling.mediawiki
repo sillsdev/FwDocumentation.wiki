@@ -1,4 +1,4 @@
-<code>
+<pre>
  #include <string.h>
  // Do something that might set errno
  something();
@@ -28,4 +28,4 @@
        actualErrorMessage);
    }
  }
-</code>
+</pre>
