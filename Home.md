@@ -52,6 +52,7 @@
   - [[Build FieldWorks for Mac]]
   - [[Packaging using gbp]]
   - [[Asserts]]
+  - [[Cairo in GTK]]
 - Testing packages
   - [[FieldWorks Nightly]]
 - Usage information
