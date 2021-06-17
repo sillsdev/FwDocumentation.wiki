@@ -53,6 +53,7 @@
   - [[Packaging using gbp]]
   - [[Asserts]]
   - [[Cairo in GTK]]
+  - [[Continous Integration with Hudson Jenkins]]
 - Testing packages
   - [[FieldWorks Nightly]]
 - Usage information
