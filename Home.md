@@ -54,6 +54,7 @@
   - [[Asserts]]
   - [[Cairo in GTK]]
   - [[Continous Integration with Hudson Jenkins]]
+  - [[Cross Platform Look and Feel]]
 - Testing packages
   - [[FieldWorks Nightly]]
 - Usage information
