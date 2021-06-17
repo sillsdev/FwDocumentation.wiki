@@ -62,10 +62,12 @@
 - Usage information
   - [[FieldWorks Installation Instructions]]
   - [[Installing KMFL on Ubuntu]]
+  - [[Installing KMFL on debian]]
   - [[Building an XKB Keyboard]]
   - [[XKB Limitations]]
   - [[Example Keyboards]]
   - [[Conversion from Microsoft KLC]]
   - [[Configure KMFL under Balsa - Jaunty SCIM version]]
   - [[Translator's Workplace in Wine]]
+
 
