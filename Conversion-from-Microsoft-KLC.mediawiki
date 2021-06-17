@@ -1,7 +1,5 @@
 '''Note: This page contains old documentation from 2011 and 2015, but may still be helpful. And it would still be okay to update, correct, and add to this page.'''
 
-[[Category:XKB Keyboards]]
-
 Here is some help for massaging an MSKLC keyboard into an XKB keyboard...
 
 Except for the basics (A-Z and 0-9), it's easiest to use the Unicode values in Linux, as the names they use can be pretty abstract. As for the Regexes to get you started, the order of characters is the same, but there are columns from MSKLC that you don't need in XKB. You probably want to grab columns 0, 1, 6, and 7.
