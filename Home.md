@@ -51,6 +51,7 @@
   - [[VwTextStore]]
   - [[Build FieldWorks for Mac]]
   - [[Packaging using gbp]]
+  - [[Asserts]]
 - Testing packages
   - [[FieldWorks Nightly]]
 - Usage information
