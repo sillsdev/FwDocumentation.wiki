@@ -61,6 +61,7 @@
   - [[Multiple makefiles]]
   - [[POSIX Error Handling]]
   - [[Package version numbers]]
+  - [[PangoGraphiteWindows]]
 - Testing packages
   - [[FieldWorks Nightly]]
   - [[Netboot install]]
