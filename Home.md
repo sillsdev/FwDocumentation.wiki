@@ -59,6 +59,7 @@
   - [[Glade Custom Widgets]]
   - [[Mono and Gerrit]]
   - [[Multiple makefiles]]
+  - [[POSIX Error Handling]]
 - Testing packages
   - [[FieldWorks Nightly]]
   - [[Netboot install]]
