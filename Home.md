@@ -66,6 +66,7 @@
 - Testing packages
   - [[FieldWorks Nightly]]
   - [[Netboot install]]
+  - [[Previous FieldWorks Alphas]]
 - Usage information
   - [[FieldWorks Installation Instructions]]
   - [[Installing KMFL on Ubuntu]]
