@@ -62,4 +62,5 @@
   - [[Building an XKB Keyboard]]
   - [[XKB Limitations]]
   - [[Example Keyboards]]
+  - [[Conversion from Microsoft KLC]]
 
