@@ -62,6 +62,7 @@
   - [[POSIX Error Handling]]
   - [[Package version numbers]]
   - [[PangoGraphiteWindows]]
+  - [[Preprocessor Macros]]
 - Testing packages
   - [[FieldWorks Nightly]]
   - [[Netboot install]]
