@@ -63,6 +63,7 @@
   - [[Package version numbers]]
   - [[PangoGraphiteWindows]]
   - [[Preprocessor Macros]]
+  - [[Remote Display]]
 - Testing packages
   - [[FieldWorks Nightly]]
   - [[Netboot install]]
