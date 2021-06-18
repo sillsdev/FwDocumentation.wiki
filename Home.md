@@ -68,6 +68,7 @@
   - [[Unicode Reading Recommendations]]
   - [[Using SSH Passphrases]]
   - [[Using gdb]]
+  - [[Using the C preprocessor]]
 - Testing packages
   - [[FieldWorks Nightly]]
   - [[Netboot install]]
