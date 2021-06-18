@@ -64,6 +64,7 @@
   - [[PangoGraphiteWindows]]
   - [[Preprocessor Macros]]
   - [[Remote Display]]
+  - [[Streaming IO tests]]
 - Testing packages
   - [[FieldWorks Nightly]]
   - [[Netboot install]]
