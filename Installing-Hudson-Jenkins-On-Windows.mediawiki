@@ -95,9 +95,10 @@ You might want to restrict where this job can be run so that it doesn't try to r
 
 ====Section Build Triggers:====
 * Poll SCM: checked
-: Schedule: 
-<code># every 5 minutes</code>
-<code>*/5 * * * *</code>
+: Schedule:
+
+ # every 5 minutes
+ */5 * * * *
 
 ====Section Build Environment:====
 * Abort the build if it's stuck: Timeout minutes: 60
@@ -107,20 +108,21 @@ You might want to restrict where this job can be run so that it doesn't try to r
 ====Section Build:====
 * Execute Windows batch command:
 : Command: 
-:: <code>PATH=%WORKSPACE%\Bin;%PATH%</code>
-:: <code>cd Bld</code>
-:: <code>set AssertUiEnabled=false</code>
-:: <code>..\Bin\nant\bin\nant -t:net-3.5 -D:localsys-workaround=True remakefw-hudson</code>
+
+ PATH=%WORKSPACE%\Bin;%PATH%
+ cd Bld
+ set AssertUiEnabled=false
+ ..\Bin\nant\bin\nant -t:net-3.5 -D:localsys-workaround=True remakefw-hudson
 
 ====Section Post-build Actions:====
 * Record fingerprints of files to track usage: checked
-: Files to fingerprint: <code>Output\idhfiles.MD5</code>
+: Files to fingerprint: Output\idhfiles.MD5
 
 * Archive the artifacts: checked
-: Files to archive: <code>Output/Debug/NUnit-report.html</code>
+: Files to archive: Output/Debug/NUnit-report.html
 
 * Publish NUnit test result report: checked
-: Test report XMLs: <code>Output/Debug/*-results.xml</code>
+: Test report XMLs: Output/Debug/*-results.xml
 
 * Publish build: checked
 : Public Hudson instance: Calgary Jenkins
