@@ -76,6 +76,7 @@
   - [[Building an XKB Keyboard]]
   - [[XKB Limitations]]
   - [[Example Keyboards]]
+  - [[Submission to FreeDesktop]]
   - [[Conversion from Microsoft KLC]]
   - [[Configure KMFL under Balsa - Jaunty SCIM version]]
   - [[Translator's Workplace in Wine]]
