@@ -70,7 +70,7 @@
   - [[Using gdb]]
   - [[Using the C preprocessor]]
   - [[XML Scripture Publishing]]
-  - [[C++ projects]]
+  - [[Cpp projects]]
 - Testing packages
   - [[FieldWorks Nightly]]
   - [[Netboot install]]
