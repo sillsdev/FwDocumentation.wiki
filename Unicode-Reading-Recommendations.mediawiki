@@ -1,0 +1,27 @@
+'''Note: This page contains old documentation from 2008, but may still be of use.'''
+
+Here are some recommended articles for learning about Unicode. Feel free to add others, or comment on any of these (eg using the ''discussion'' tab).
+
+== Articles ==
+
+* Introductory
+** Joel on Software: [http://www.joelonsoftware.com/articles/Unicode.html The Absolute Minimum Every Software Developer Absolutely, Positively Must Know About Unicode and Character Sets (No Excuses!)]
+
+* Less technical
+** NRSI: [http://scripts.sil.org/WSI_Guidelines Guidelines for Writing System Support]
+*** [http://scripts.sil.org/WSI_Guidelines_Sec_1 1: Components of a Writing System Implementation]
+*** [http://scripts.sil.org/WSI_Guidelines_Sec_5_1 5: Characters, Codepoints, Glyphs]
+*** [http://scripts.sil.org/WSI_Guidelines_Sec_6_1 6: Encoding and Unicode]
+
+* More technical
+** NRSI: [http://scripts.sil.org/IWS-TOC Implementing Writing Systems]
+*** [http://scripts.sil.org/IWS-Chapter02 2: Understanding characters, keystrokes, codepoints and glyphs]
+*** [http://scripts.sil.org/IWS-Chapter03 3: Character set encoding basics]
+*** [http://scripts.sil.org/IWS-Chapter04a 4: Understanding Unicode]
+** Markus Kuhn: [http://www.cl.cam.ac.uk/~mgk25/unicode.html UTF-8 and Unicode FAQ for Unix/Linux]
+
+== Sources ==
+
+* '''Joel on Software''' is a remarkable column written by Joel Spolsky, a software developer in New York City, about software development, management, business, and the Internet. [http://www.joelonsoftware.com]
+* '''NRSI''' is SIL's Non-Roman Script Initiative. [http://scripts.sil.org/Welcome]
+* '''Markus Kuhn''' is a University Lecturer in Computer Science at the University of Cambridge Computer Laboratory. [http://www.cl.cam.ac.uk/~mgk25/]
