@@ -57,7 +57,7 @@ E.g.:
 ====Section Build publishing:====
 * Public Hudson server:
 : Name: Calgary Jenkins
-: URL: http://hydra.wycliffe.ca:9000/
+: URL: http://
 : Login: <username>
 : Password: <password>
 
