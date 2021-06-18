@@ -96,8 +96,8 @@ You might want to restrict where this job can be run so that it doesn't try to r
 ====Section Build Triggers:====
 * Poll SCM: checked
 : Schedule: 
-:: <code># every 5 minutes</code>
-:: <code>*/5 * * * *</code>
+<code># every 5 minutes</code>
+<code>*/5 * * * *</code>
 
 ====Section Build Environment:====
 * Abort the build if it's stuck: Timeout minutes: 60
