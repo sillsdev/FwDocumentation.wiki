@@ -1,0 +1,40 @@
+'''gdb''' is the GNU debugger and can be invaluble in dissecting C/C++ programs
+
+== Running gdb ==
+To start <code>gdb</code>, use this at the command line:
+ gdb ''program-name''
+To run the program, use this inside <code>gdb</code>:
+ r ''args''
+It's also possible to specify all the arguments on the command line (giving the benefit of tab completion and filename globbing):
+ gdb --args ''program-name arg1 arg2 ...''
+After starting <code>gdb</code> like this, use the <code>r</code> command with no arguments:
+ r
+<code>gdb</code> will then use the arguments passed on the command line.
+
+If you have an existing test command (in a script or <code>Makefile</code>) you can run it under <code>gdb</code> control by prepending <code>gdb --args </code> to it. In a <code>Makefile</code>, you can create an empty variable called <code>GDB</code> and use it in front of the test command:
+
+ GDB =
+ 
+ check:
+     $(GDB) ''program-name arg1 arg2''
+
+Running
+
+ make GDB="gdb --args"
+
+will now test the program under the control of <code>gdb</code>.
+
+== Favorite commands ==
+There are many commands available within gdb. These can be discovered by using <code>help</code> within the program, the manual page in linux, or a reference card.
+The following are my favorites:
+ c Continue running
+ b ''file'':''line'' Set breakpoint
+ catch throw Stop when exception is thrown
+ catch __cxa_throw Same again, can be more reliable
+ clear Clear current breakpoint
+ bt Show stack
+ up ''n'' Go up stack trace
+ info local
+ info args
+ p ''expr''
+ q Quit!
