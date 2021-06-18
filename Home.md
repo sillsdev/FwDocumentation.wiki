@@ -69,6 +69,7 @@
   - [[Using SSH Passphrases]]
   - [[Using gdb]]
   - [[Using the C preprocessor]]
+  - [[XML Scripture Publishing]]
 - Testing packages
   - [[FieldWorks Nightly]]
   - [[Netboot install]]
