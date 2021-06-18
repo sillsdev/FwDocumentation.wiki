@@ -66,6 +66,7 @@
   - [[Remote Display]]
   - [[Streaming IO tests]]
   - [[Unicode Reading Recommendations]]
+  - [[Using SSH Passphrases]]
 - Testing packages
   - [[FieldWorks Nightly]]
   - [[Netboot install]]
