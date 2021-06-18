@@ -1,0 +1,44 @@
+'''Note: This page contains old documentation from 2008, but may still be of use.'''
+
+<p>For security, we ask people to protect their ssh key with a passphrase. However, it is very inconvenient to have to type in the passphrase on every single access to the repository. The solution to this is to use an ssh <em>agent</em>, but finding out the best way to do this isn't all that clear from the documentation.</p>
+<p><!--more--></p>
+<p>On most Linux systems, the <code>ssh-agent</code> program will already be running when you log into a graphical session. However, it won't have any keys cached in it. To add your keys, you can type <code>ssh-add</code> in a terminal window. (You will, of course, be prompted for the passphrase.) From then on, <code>ssh</code> will use your key from the agent and not prompt you for a passphrase. You won't be asked for it again until after you log out (or you explicitly remove the key from the agent).</p>
+<p>However, it's annoying to have to remember to do this before you use ssh. A nicer solution is to have your graphical session prompt you for your ssh passphrase immediately after you log in.</p>
+<p>To enable this, first install an <code>ssh-askpass</code> program. On <em>Debian</em>-based systems, there are four packages that provide <code>ssh-askpass</code>. The one we prefer is <code>ssh-askpass-fullscreen</code>. If you want to play around with the four alternatives before settling on a permanent choice, you can try out each one by running it in a terminal (but don't enter your real password as it will be written to the terminal afterwards). You then use the Debian alternatives mechanism to switch the default between them (with <code>sudo update-alternatives --config ssh-askpass</code> in a terminal).</p>
+<p>However, you also need to arrange for the key-adding operation to take place at login. The simplest option is to create a file <code>~/.Xsession</code> as follows:</p>
+<blockquote>
+<pre>ssh-add
+exec x-session-manager
+</pre>
+</blockquote>
+<p>This will cause <code>ssh-add</code> to be run just before continuing with the normal session process.</p>
+<p>It's also possible to have <code>ssh-agent</code>, and therefore your cached keys, last across logins. For this, you need to use the <code>keychain</code> program (found in the Debian package of the same name). Instead of using <code>ssh-add</code> in your <code>~/.Xsession</code>, you can use the following:</p>
+<blockquote>
+<pre>eval $(keychain --eval --noinherit id_dsa)
+exec x-session-manager
+</pre>
+</blockquote>
+<p><code>keychain</code> will look for a previously-existing agent and attach to it. It will then add the id <code>id_dsa</code> to it. The agent that <code>keychain</code> starts, and the keys added to it, will persist after logout.</p>
+<p>It's also possible to have <code>keychain</code> work in a text login (including a remote login via ssh!). For this, you need to invoke it in your <code>~/.bash_profile</code> (or equivalent, for other shells). Rather than duplicating the code for calling <code>keychain</code>, it's tidier to have your <code>.bash_profile</code> executed as part of your X session startup.</p>
+<p>To do this, I removed <code>~/.Xsession</code> and created a <code>~/.gnomerc</code> as follows:</p>
+<blockquote>
+<pre>. .bash_profile
+</pre>
+</blockquote>
+<p>On my system (Debian Etch) <code>~/.gnomerc</code> is run before the default <code>ssh-agent</code>, which simplifies things slightly. I assume that KDE would be similar.</p>
+<p>I then edited my <code>~/.bash_profile</code> to contain a block like this:</p>
+<blockquote>
+<pre>if [ -z "$SSH_AUTH_SOCK" -a -x "$(which keychain)" ]
+then
+    keychain id_dsa
+    [ -f $HOME/.keychain/$HOSTNAME-sh ] &amp;&amp; \
+       . $HOME/.keychain/$HOSTNAME-sh
+    [ -f $HOME/.keychain/$HOSTNAME-sh-gpg ] &amp;&amp; \
+       . $HOME/.keychain/$HOSTNAME-sh-gpg
+fi
+</pre>
+</blockquote>
+<p>This checks that the session doesn't already have an agent set up (in case you are using <em>agent forwarding</em>), and that you have the <code>keychain</code> program installed, then runs the host-specific scripts that <code>keychain</code> creates (as an alternative to using <code>--eval</code>). So now <code>keychain</code> will search for an existing agent and add my key to it from both text and graphical logins.</p>
+<p>In addition, all the code in my <code>.bash_profile</code> will be executed in a graphical login. This means that I set things like environment variables in <code>.bash_profile</code> rather than <code>.bashrc</code>, which is really how these files are designed to work.</p>
+<p>If you're curious about the details of how <code>ssh-agent</code> works, the short explanation is as follows. The X11 session mechanism already runs your session under the control of <code>ssh-agent</code> (see <code>/etc/X11/Xsession.options</code> and <code>/etc/X11/Xsession.d/*ssh-agent</code>). However, there is no automatic action to add keys to the agent. In other words, <code>ssh-add</code> has to be explicitly invoked. Also, without an <code>ssh-askpass</code> available, <code>ssh-add</code> has no way to prompt you for a passphrase and thus add your key to its cache.</p>
+<p>Once a key is placed in the cache, programs can request them from the agent via a socket. They gather the necessary details for contacting the agent from environment variables that <code>ssh-agent</code> sets up. This is why the whole session is run as a subprocess of the agent, so that all programs will inherit the appropriate environment variables.</p>
