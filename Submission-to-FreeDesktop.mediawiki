@@ -1,0 +1,8 @@
+'''Note: This page contains old documentation from 2011.'''
+
+# Take a look at [http://www.freedesktop.org/wiki/Software/XKeyboardConfig/ XKeyboardConfig]
+# Read the full [http://www.freedesktop.org/wiki/Software/XKeyboardConfig/Rules submission rules] and do not merely listen to the word, do what it says.
+# You will need to get an account on FreeDesktop's [https://bugs.freedesktop.org/ Bugzilla].
+# Submit the files as you would a bug.
+# You will probably need to talk with the moderator about your layout before approval.
+# Once approved, the code freezes twice a year, and after this, your keyboard will be include in future releases of any OS using xDesktop.
