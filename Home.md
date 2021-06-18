@@ -65,6 +65,7 @@
   - [[Preprocessor Macros]]
   - [[Remote Display]]
   - [[Streaming IO tests]]
+  - [[Unicode Reading Recommendations]]
 - Testing packages
   - [[FieldWorks Nightly]]
   - [[Netboot install]]
