@@ -67,6 +67,7 @@
   - [[Streaming IO tests]]
   - [[Unicode Reading Recommendations]]
   - [[Using SSH Passphrases]]
+  - [[Using gdb]]
 - Testing packages
   - [[FieldWorks Nightly]]
   - [[Netboot install]]
