@@ -1,0 +1,12 @@
+'''Note: This page contains old documentation from 2007.'''
+
+'''TestFileIO''' is a program to test FileStrm, DataStrm and MakeDir
+
+To compile on Windows, run:
+ > nmake /f TestFileIO.mak
+
+==Needed==
+* Eliminate platform differences
+** OLECHAR
+** Unimplemented functions
+* Instatiate streams as COM objects
