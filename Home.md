@@ -71,6 +71,7 @@
   - [[Using the C preprocessor]]
   - [[XML Scripture Publishing]]
   - [[Cpp projects]]
+  - [[Installing Hudson Jenkins On Windows]]
 - Testing packages
   - [[FieldWorks Nightly]]
   - [[Netboot install]]
