@@ -9,7 +9,7 @@ __TOC__
 '''Note:''' When using FieldWorks in a team using both Linux and Windows, please keep in mind that newer versions of FieldWorks can use data (open a project or restore a backup) from an older version, but the reverse is not true. If you plan to use data from an existing FieldWorks installation (whether on Windows or a different Linux machine),
 <ul>
 <li>you can open it ''only'' if the data is from a version that is the same as or older than the Linux version you are using.</li>"
-<li>Often, version numbers that differ only in the third digit (e.g., 8.0.5 and 8.0.6) are considered "the same", if there has been no "model change".  Watch for discussion of this on the main [http://fieldworks.sil.org FieldWorks] web page.
+<li>Often, version numbers that differ only in the third digit (e.g., 8.0.5 and 8.0.6) are considered "the same", if there has been no "model change".  Watch for discussion of this on the main [https://software.sil.org/fieldworks/ FieldWorks] web page.
 <li>If you want to then open the data again in the other installation, both versions have to be the same.</li>
 </ul>
 
@@ -59,8 +59,8 @@ Sample data has been provided for testing. Sometimes it is helpful to check that
 
 To download a sample project, do the following.
 <ol>
-<li>Go to http://fieldworks.sil.org/download/</li>
-<li>In the Download area, click the link for the latest release.</li>
+<li>Go to https://software.sil.org/fieldworks/download/</li>
+<li>In the Current Windows area, click the link for the latest Stable release.</li>
 <li>Scroll down and click the link for '''Sample Projects''' and follow the instructions.</li>
 </ol>
 
