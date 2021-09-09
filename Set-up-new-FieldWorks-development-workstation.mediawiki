@@ -56,6 +56,12 @@ Force NuGet.exe to be updated:
 
     guest$ cd ~/fwrepo/fw/Build && rm NuGet.exe
 
+==== Needed machine fixes in current fwdev-u2004 image ====
+
+For FLEx Bridge to work, install dependencies:
+
+    guest$ cd ~fwrepo/fw/Build/Agent && ./install-deps
+
 === FieldWorks test vagrant machine ===
 
 You can also set up a FieldWorks test machine, to test the FieldWorks packages as a user would experience them.
