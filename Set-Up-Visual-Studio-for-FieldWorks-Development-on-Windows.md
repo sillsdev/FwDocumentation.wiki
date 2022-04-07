@@ -12,7 +12,11 @@
       * 'Windows Universal CRT SDK'
       * 'Windows 8.1 SDK'
       * 'Windows Universal C Runtime' options. 
-   * Note: If installing VS 2019, you will instead install the Windows 10 SDK and you will also need to install MSVC v141 - VS 2017 C++ x64/x86 build tools (v14.16).
+   * Note: If installing VS 2019, you will also install
+      * Windows 10 SDK instead of Windows 8.1 SDK
+      * MSVC v141 - VS 2017 C++ x64/x86 build tools (v14.16)
+      * .NET Framework 4.6.1 SDK
+      * Unfortunately, Unit++.vcxproj can support only one version of Visual Studio at a time.
 
 ## Using shared settings for ReSharper ##
 If you have ReSharper installed this description assumes that it is version 6.1. You can download ReSharper from the Visual Studio Gallery: Open Visual Studio and choose Tools > Extensions and Updates...; then, click Online in the left navigation pane and search for ReSharper. ReSharper requires a license.
