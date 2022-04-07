@@ -58,6 +58,10 @@ It is also helpful to increase the rename limits for Git, so that it can properl
     git config diff.renameLimit 10000
     git config merge.renameLimit 10000
 
+#### Set up fonts needed for Non-Roman test data
+
+Install the piglatin font (by right-clicking on `$FWROOT/DistFiles/Graphite/pl/piglatin.ttf` and selecting _Install_).
+
 ### 3. Set Environment Variables
 
 To prevent sending usage statistics, add the following environment variable:
