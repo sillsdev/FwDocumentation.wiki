@@ -1,0 +1,1 @@
+For information on Flatpak packaging, see https://github.com/sillsdev/FieldWorks flatpak/README.md.
