@@ -29,10 +29,6 @@ Or you can import the settings (select "Resharper/Manage Options", Import/Export
 
 However, the first option has the advantage that ReSharper will pick up any changes that might be made to the shared settings file.
 
-## Set up fonts needed for Non-Roman test data
-
-Install the piglatin font (by right-clicking on `$FWROOT/DistFiles/Graphite/pl/piglatin.ttf` and selecting _Install_).
-
 ## Set "Keep tabs" in Visual Studio Text Editor
 `Tools->Options`
 `Text Editor->All Languages->Tabs`
