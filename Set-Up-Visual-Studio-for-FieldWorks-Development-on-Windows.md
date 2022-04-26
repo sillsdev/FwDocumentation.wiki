@@ -17,6 +17,9 @@
       * MSVC v141 - VS 2017 C++ x64/x86 build tools (v14.16)
       * .NET Framework 4.6.1 SDK
       * Unfortunately, Unit++.vcxproj can support only one version of Visual Studio at a time.
+1. If you plan to build the installer, you will also need Visual Studio 2019 with at least the following individual components
+   * .NET Framework 4.8 SDK
+   * .NET Framework 4.8 targeting pack
 
 ## Using shared settings for ReSharper ##
 If you have ReSharper installed this description assumes that it is version 6.1. You can download ReSharper from the Visual Studio Gallery: Open Visual Studio and choose Tools > Extensions and Updates...; then, click Online in the left navigation pane and search for ReSharper. ReSharper requires a license.
