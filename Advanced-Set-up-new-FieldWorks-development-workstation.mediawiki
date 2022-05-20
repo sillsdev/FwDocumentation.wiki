@@ -114,7 +114,7 @@ sudo add-apt-repository "deb http://linux.lsdev.sil.org/${DISTRO,,} $(lsb_releas
 sudo add-apt-repository "deb http://linux.lsdev.sil.org/${DISTRO,,} $(lsb_release -sc)-experimental main"
 sudo apt-get update</nowiki>
 <li>Clone FieldWorks repositories:</li>
- <nowiki>git clone git://github.com/sillsdev/fwmeta.git ~/fwrepo
+ <nowiki>git clone https://github.com/sillsdev/fwmeta.git ~/fwrepo
 cd ~/fwrepo
 fwmeta/initrepo</nowiki>
 
@@ -226,7 +226,7 @@ More information can be found at [[Build_FieldWorks]], [[Building_mono_from_sour
 ==FLExBridge==
 <ul>
 <li>FLExBridge allows users to send and receive FLEx data with other users. You can clone it using</li>
- <nowiki>git clone git://github.com/sillsdev/flexbridge.git ~/fwrepo/flexbridge</nowiki>
+ <nowiki>git clone https://github.com/sillsdev/flexbridge.git ~/fwrepo/flexbridge</nowiki>
 <li>FLEx locates FLExBridge on Linux using an environment variable, which you can set in the '''Project Options - Run - General''' for '''RunFieldWorks'''.</li>
  FLEXBRIDGEDIR=/home/YOURUSERNAME/fwrepo/flexbridge/output/DebugMono
 </ul>

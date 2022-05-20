@@ -41,7 +41,7 @@ Visual Studio 2017 (You may use the Visual Studio Community Edition). See [Set U
 Start by cloning the `fwmeta.git` repo and running the `fwmeta/initrepo` script. Open a Git Bash window. Then run the following commands. It is assumed that you will install the FieldWorks source code in subdirectories of `c:\fwrepo`. If you want to put it somewhere else you will have to adjust the commands accordingly:
 
     cd /c/
-    git clone git://github.com/sillsdev/fwmeta.git fwrepo
+    git clone https://github.com/sillsdev/fwmeta.git fwrepo
     cd fwrepo
     fwmeta/initrepo
 

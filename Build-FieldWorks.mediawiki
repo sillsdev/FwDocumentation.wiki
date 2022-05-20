@@ -46,7 +46,7 @@ Follow instructions to [https://github.com/sillsdev/FwDocumentation/wiki/Getting
 ==Check out from VCS==
 See further explanation at [https://github.com/sillsdev/FwDocumentation/wiki/Getting-Started-with-FieldWorks-Development#wiki-clone Getting the git repos]. You need the following repos: <code>FieldWorks FwSampleProjects mono mono-basic gtk-sharp libgdiplus libcom</code>
  $ cd ~
- $ git clone git://github.com/sillsdev/fwmeta.git fwrepo
+ $ git clone https://github.com/sillsdev/fwmeta.git fwrepo
  $ cd fwrepo
  fwrepo$ fwmeta/initrepo
  fwrepo$ cd fw

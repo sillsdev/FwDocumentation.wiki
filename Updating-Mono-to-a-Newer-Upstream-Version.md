@@ -13,7 +13,7 @@ More in detail this involves the following commands in a git-bash (on Windows) o
 ### Fetch upstream mono
 
     cd fwrepo/mono
-    git remote add upstream git://github.com/mono/mono.git
+    git remote add upstream https://github.com/mono/mono.git
     git fetch upstream
     git checkout develop
     git pull origin

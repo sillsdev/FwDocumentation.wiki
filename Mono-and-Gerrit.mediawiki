@@ -31,7 +31,7 @@ When the change is reviewed either the reviewer or you can submit the patch on t
 
 If we want to update our branch to newer changes in the official mono repo, it's easiest to add an "upstream" remote to our local git configuration:
 
- libgdiplus $ git remote add upstream git://github.com/mono/libgdiplus.git
+ libgdiplus $ git remote add upstream https://github.com/mono/libgdiplus.git
 
 There are two options to do this:
 
