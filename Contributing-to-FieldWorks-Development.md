@@ -30,6 +30,10 @@ On the dialog "Adjusting your PATH environment" you can select any option you wa
 
 On the dialog "Configuring the line ending conversions" select **"Checkout Windows-style, commit Unix-style line endings"**.
 
+##### Installation of dotnet
+
+Download and install the latest .NET SDK (presently 6.0.401) from https://dotnet.microsoft.com/en-us/download/dotnet/6.0
+
 ##### Installation of Visual Studio
 
 Download and install Visual Studio 2017.
