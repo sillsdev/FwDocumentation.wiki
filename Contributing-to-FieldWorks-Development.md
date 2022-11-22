@@ -32,7 +32,7 @@ On the dialog "Configuring the line ending conversions" select **"Checkout Windo
 
 ##### Installation of dotnet
 
-Download and install the latest .NET SDK (presently 6.0.401) from https://dotnet.microsoft.com/en-us/download/dotnet/6.0
+Download and install the latest .NET SDK (presently 6.0.401) from https://dotnet.microsoft.com/en-us/download/dotnet/6.0 as well as [dotnet-runtime-5.0](https://download.visualstudio.microsoft.com/download/pr/a0832b5a-6900-442b-af79-6ffddddd6ba4/e2df0b25dd851ee0b38a86947dd0e42e/dotnet-runtime-5.0.17-win-x64.exe) (required for I forget which build task) and [dotnet-runtime-2.1](https://download.visualstudio.microsoft.com/download/pr/b009808d-e1cc-4d88-b48d-7f465c361d22/8546c452b57896f6ebbdfac1d047f8b6/dotnet-runtime-2.1.30-win-x64.exe) (if you plan to build localizations).
 
 ##### Installation of Visual Studio
 
