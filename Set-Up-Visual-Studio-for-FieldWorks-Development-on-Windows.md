@@ -2,7 +2,13 @@
 
 ## Install Visual Studio ##
 
-1. Download and install Visual Studio 2017 Community from https://my.visualstudio.com/Downloads?q=visual+studio+2017+community. 
+1. Download and install Visual Studio 2017 Community
+   * Go to https://visualstudio.microsoft.com/vs/older-downloads/
+   * Expand 2017 and click Download (you will need to create an account and agree to receive junk mail)
+   * Download the Build Tools installer (any might work)
+   * Run the installer
+   * Close the inner window (Installing — Visual Studio Build Tools 2017)
+   * From the Available tab, install Visual Studio Community 2017
 1. During installation select
    * Workloads:
       * '.NET desktop development'
