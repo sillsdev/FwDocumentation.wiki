@@ -50,7 +50,7 @@ Start by cloning the `fwmeta.git` repo and running the `fwmeta/initrepo` script.
     fwmeta/initrepo
 
 Note: in May 2023 I needed to use the develop branch of fwmeta to run initrepo. Trying to run it from the master branch resulted in the following error:
-`C:/fwrepo/fwmeta/getopt.exe: error while loading shared libraries: ?: cannot open shared object file: No such file or directory`
+> `C:/fwrepo/fwmeta/getopt.exe: error while loading shared libraries: ?: cannot open shared object file: No such file or directory`
 
 (Note that you must run `fwmeta/initrepo` from `fwrepo`, not `fwrepo/fwmeta`.) The initrepo script will ask several questions and give the opportunity to specify the repos that you want to clone, as well as the branches you want to clone.
 
