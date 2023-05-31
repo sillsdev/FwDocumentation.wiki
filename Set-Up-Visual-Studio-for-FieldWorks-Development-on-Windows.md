@@ -2,30 +2,21 @@
 
 ## Install Visual Studio ##
 
-1. Download and install Visual Studio 2017 Community
+1. Download and install Visual Studio 2022 Community
    * Go to https://visualstudio.microsoft.com/vs/older-downloads/
-   * Expand 2017 and click Download (you will need to create an account and agree to receive junk mail)
-   * Download the Build Tools installer (any might work)
+   * If 2022 is the latest then click Download and select Community 2022. If 2022 is not the latest then expand 2022 and click Download. (you will need to create an account and agree to receive junk mail)
    * Run the installer
-   * Close the inner window (Installing — Visual Studio Build Tools 2017)
-   * From the Available tab, install Visual Studio Community 2017
+   * If you see an ‘Installed’ and ‘Available’ Tab then on the Available tab, install Visual Studio Community 2022
+(If you do not have other versions of Visual Studio installed then this step does not appear to be needed.)
 1. During installation select
    * Workloads:
       * '.NET desktop development'
       * 'Desktop development with C++'
-      * '.NET Core cross-platform development'
    * Individual Components:
       * 'Windows Universal CRT SDK'
-      * 'Windows 8.1 SDK'
       * 'Windows Universal C Runtime' options. 
-   * Note: If installing VS 2019, you will also install
-      * Windows 10 SDK instead of Windows 8.1 SDK
-      * MSVC v141 - VS 2017 C++ x64/x86 build tools (v14.16)
       * .NET Framework 4.6.1 SDK
-      * Unfortunately, Unit++.vcxproj can support only one version of Visual Studio at a time.
-1. If you plan to build the installer, you will also need Visual Studio 2019 with at least the following individual components
-   * .NET Framework 4.8 SDK
-   * .NET Framework 4.8 targeting pack
+      * .NET Framework 4.6.1 targeting pack
 
 ## Using shared settings for ReSharper ##
 If you have ReSharper installed this description assumes that it is version 6.1. You can download ReSharper from the Visual Studio Gallery: Open Visual Studio and choose Tools > Extensions and Updates...; then, click Online in the left navigation pane and search for ReSharper. ReSharper requires a license.
