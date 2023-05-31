@@ -36,9 +36,9 @@ Download and install the latest .NET SDK (presently 6.0.401) from https://dotnet
 
 ##### Installation of Visual Studio
 
-Download and install Visual Studio 2017.
+Download and install Visual Studio 2022.
 
-Visual Studio 2017 (You may use the Visual Studio Community Edition). See [Set Up Visual Studio for FieldWorks Development on Windows](Set-Up-Visual-Studio-for-FieldWorks-Development-on-Windows).
+Visual Studio 2022 (You may use the Visual Studio Community Edition). See [Set Up Visual Studio for FieldWorks Development on Windows](Set-Up-Visual-Studio-for-FieldWorks-Development-on-Windows).
 
 ### 2. Clone the git repos
 
