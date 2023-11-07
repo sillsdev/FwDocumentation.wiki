@@ -46,6 +46,85 @@ Clone all dependency libraries. It doesn't matter where you put them.
 * https://github.com/sillsdev/libpalaso branch master
 * https://github.com/sillsdev/chorus
 
+### Setup to use local Nuget packages
+
+1. Setup local Nuget repo
+    * Create a folder <local_nuget_path> (for example `C:\localnugetpackages`) where locally-built nuget packages will be published
+    * In Visual Studio click Tools > Options > Nuget Package Manager > Package Sources and add the folder created above as another source. (https://learn.microsoft.com/en-us/nuget/consume-packages/install-use-packages-visual-studio#package-sources)
+
+2. Create an environment variable `LOCAL_NUGET_REPO` and set it equal to your <local_nuget_path> 
+
+3. In each of the dependency libraries (palaso, chorus, lcm), check for the following target in the file Directory.Build.Targets. If it is not already there, add it:
+   
+ ```
+    <Target Name="CopyPackage" AfterTargets="Pack" Condition="'$(LOCAL_NUGET_REPO)'!='' AND '$(IsPackable)'=='true'">
+      <Copy SourceFiles="$(PackageOutputPath)/$(PackageId).$(PackageVersion).nupkg"
+        DestinationFolder="$(LOCAL_NUGET_REPO)"/>
+    </Target>
+```
+
+4. Create an external tool in Visual Studio (Tools > External Tools…) to pack and publish nuget packages:
+    * Title: `Pack NuGet Packages`
+    * Command: Path to MSBuild.exe inside Microsoft Visual Studio (The path is likely to be: `C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Current\Bin\MSBuild.exe`)
+    * Arguments: `/t:pack`
+    * Initial directory: `$(SolutionDir)`
+
+### Build using local Nuget packages
+
+After the initial local nuget packages setup, the following steps are needed each time you build. Note that is is important to handle palaso, chorus, lcm in the order listed:
+
+1. Begin with clearing the cache.
+    * Delete palaso, chorus, lcmodel files from:
+      * C:\Users\<username>\.nuget\packages
+      * <fieldworks_root>\packages
+      * <local_nuget_path> – the folder you created for local nuget packages to be published
+
+2. Handle libpalaso.
+    * Pull latest libpalaso
+    * Create a local branch called ‘localcommit’
+    * Edit Readme.md and commit it locally (this ensures the version number increases)
+    * Build palaso
+    * Run Pack Nuget Packages tool
+    * Confirm that libpalaso packages are published to <local_nuget_path>
+      * e.g. SIL.Core.13.0.0-localcommit0070.nupkg
+      * Should be 25 packages added
+
+3. Handle chorus and lcm.
+    * Pull latest chorus and lcm
+    * Create local branches called ‘localcommit’
+    * For both chorus and lcm, edit Readme.md and commit it locally (this ensures the version number increases)
+    * Do a ‘Replace in Files’ for the libpalaso files (needed if the major version number has changed)
+      * Replace e.g. 12.0.0-* (whatever the major version number for libpalaso is in chorus/lcm)
+      * With e.g. 13.0.0-* (whatever the major version number for libpalaso is in the new palaso version)
+      * Look in `<chorusroot>\src` and `<lcmroot>\src`
+      * File type `*.csproj`
+    * Build chorus; build lcm
+    * Confirm that the version number of palaso package SIL.Core[...] in `c:\Users\<username>\.nuget\packages\` matches the version number of the palaso nuget packages published in <local_nuget_path>.
+    * Run Pack Nuget Packages tool for chorus and for lcm
+    * Confirm that chorus and lcm packages are published to <local_nuget_path>
+      * e.g. SIL.Chorus.App.6.0.0-localcommit0040.nupkg
+      * Should be 6 packages added for chorus
+      * e.g. SIL.LCModel[...].nupkg
+      * Should be 9 packages added for lcm
+
+4. Handle FieldWorks
+    * Pull latest fieldworks
+    * In mkall.targets change from: 
+      * `<ChorusNugetVersion>OLD_VERSION_NUMBER</ChorusNugetVersion>`
+      * `<PalasoNugetVersion>OLD_VERSION_NUMBER</PalasoNugetVersion>`
+      * `<LcmNugetVersion>OLD_VERSION_NUMBER</LcmNugetVersion>`
+    * To:
+      * `<ChorusNugetVersion>NEW_VERSION_NUMBER</ChorusNugetVersion>`
+      * `<PalasoNugetVersion>NEW_VERSION_NUMBER</PalasoNugetVersion>`
+      * `<LcmNugetVersion>NEW_VERSION_NUMBER</LcmNugetVersion>`
+    * In packages.config do an Edit -> Find and Replace -> Quick Replace to update the old version numbers with the new version numbers.
+    * Build Fieldworks.
+
+_NOTE: For subsequent builds, when clearing the cache, if you delete ALL files related to palaso, chorus, lcmodel from the folders listed in Step 1, you should be able to build without needing to make new commits to change the version numbers_
+
+***
+## Previous local build process 
+
 ### Specify locations
 
 The first time you build FieldWorks, the build will ask whether you would like to use local artifacts and, if so, where to find them (e.g. `C:\fwrepo\liblcm\artifacts\Debug`). You can always change your mind by running `build /t:UpdateDevelopmentPropertiesFile` or by editing or deleting `$(fwrt)/Build/LibraryDevelopment.properties`. See the [FLExBridge ReadMe](https://github.com/sillsdev/flexbridge#readme) also.
@@ -55,6 +134,8 @@ Paths to specify will be something like
 * C:\fwrepo\liblcm\artifacts\Debug
 * C:\fwrepo\libpalaso\output\Debug (or DebugMono)
 * C:\fwrepo\chorus\output\Debug (or DebugMono)
+
+
 
 ### Built-in Local Dependency Build Process
 Building and using dependencies can be mostly automated and used for building FieldWorks.
@@ -129,3 +210,5 @@ Dependent libraries can also be built, and have their artifacts copied over to F
           cp output/DebugMonoStrongName/${projectName}* "${target}"
         done
       done
+
+***
