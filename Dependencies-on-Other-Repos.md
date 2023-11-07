@@ -48,7 +48,7 @@ Clone all dependency libraries. It doesn't matter where you put them.
 
 ### Setup to use local Nuget packages
 
-1. Setup local Nuget repo
+1. Set up local Nuget repo
     * Create a folder <local_nuget_path> (for example `C:\localnugetpackages`) where locally-built nuget packages will be published
     * In Visual Studio click Tools > Options > Nuget Package Manager > Package Sources and add the folder created above as another source. (https://learn.microsoft.com/en-us/nuget/consume-packages/install-use-packages-visual-studio#package-sources)
 
@@ -75,8 +75,8 @@ After the initial local nuget packages setup, the following steps are needed eac
 
 1. Begin with clearing the cache.
     * Delete palaso, chorus, lcmodel files from:
-      * `C:\Users\<username>\.nuget\packages`
-      * `<fieldworks_root>\packages`
+      * `C:\Users\<username>\.nuget\packages\`
+      * `<fieldworks_root>\packages\`
       * `<local_nuget_path>` – the folder you created for local nuget packages to be published
 
 2. Handle libpalaso.
@@ -86,28 +86,28 @@ After the initial local nuget packages setup, the following steps are needed eac
     * Build palaso
     * Run Pack Nuget Packages tool
     * Confirm that libpalaso packages are published to <local_nuget_path>
-      * e.g. SIL.Core.13.0.0-localcommit0070.nupkg
-      * Should be 25 packages added
+      * e.g., SIL.Core.13.0.0-localcommit0070.nupkg
+      * There should be 25 packages added
 
 3. Handle chorus and lcm.
     * Pull latest chorus and lcm
     * Create local branches called ‘localcommit’
     * For both chorus and lcm, edit Readme.md and commit it locally (this ensures the version number increases)
     * Do a ‘Replace in Files’ for the libpalaso files (needed if the major version number has changed)
-      * Replace e.g. 12.0.0-* (whatever the major version number for libpalaso is in chorus/lcm)
-      * With e.g. 13.0.0-* (whatever the major version number for libpalaso is in the new palaso version)
-      * Look in `<chorusroot>\src` and `<lcmroot>\src`
-      * File type `*.csproj`
+      * Replace: `12.0.0-*` (or whatever the major version number for libpalaso is in chorus/lcm)
+      * With: `13.0.0-*` (or whatever the major version number for libpalaso is in the new palaso version; the * tells it to use the newest minor version associated with that major version number)
+      * Look in: `<chorusroot>\src\` and `<lcmroot>\src\`
+      * File type: `*.csproj`
     * Build chorus; build lcm
     * Confirm that the version number of palaso package SIL.Core[...] in `c:\Users\<username>\.nuget\packages\` matches the version number of the palaso nuget packages published in <local_nuget_path>.
     * Run Pack Nuget Packages tool for chorus and for lcm
     * Confirm that chorus and lcm packages are published to <local_nuget_path>
-      * e.g. SIL.Chorus.App.6.0.0-localcommit0040.nupkg
-      * Should be 6 packages added for chorus
-      * e.g. SIL.LCModel[...].nupkg
-      * Should be 9 packages added for lcm
+      * e.g., SIL.Chorus.App.6.0.0-localcommit0040.nupkg
+      * There should be 6 packages added for chorus
+      * e.g., SIL.LCModel[...].nupkg
+      * There should be 9 packages added for lcm
 
-4. Handle FieldWorks
+4. Handle FieldWorks.
     * Pull latest fieldworks
     * In mkall.targets change from: 
       * `<ChorusNugetVersion>OLD_VERSION_NUMBER</ChorusNugetVersion>`
@@ -117,8 +117,8 @@ After the initial local nuget packages setup, the following steps are needed eac
       * `<ChorusNugetVersion>NEW_VERSION_NUMBER</ChorusNugetVersion>`
       * `<PalasoNugetVersion>NEW_VERSION_NUMBER</PalasoNugetVersion>`
       * `<LcmNugetVersion>NEW_VERSION_NUMBER</LcmNugetVersion>`
-    * In packages.config do an Edit -> Find and Replace -> Quick Replace to update the old version numbers with the new version numbers.
-    * Build Fieldworks.
+    * In packages.config do an Edit -> Find and Replace -> Quick Replace to update the old version numbers with the new version numbers
+    * Build Fieldworks
 
 _NOTE: For subsequent builds, when clearing the cache, if you delete ALL files related to palaso, chorus, lcmodel from the folders listed in Step 1, you should be able to build without needing to make new commits to change the version numbers_
 
