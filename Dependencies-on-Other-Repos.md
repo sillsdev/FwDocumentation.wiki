@@ -75,9 +75,9 @@ After the initial local nuget packages setup, the following steps are needed eac
 
 1. Begin with clearing the cache.
     * Delete palaso, chorus, lcmodel files from:
-      * C:\Users\<username>\.nuget\packages
-      * <fieldworks_root>\packages
-      * <local_nuget_path> – the folder you created for local nuget packages to be published
+      * `C:\Users\<username>\.nuget\packages`
+      * `<fieldworks_root>\packages`
+      * `<local_nuget_path>` – the folder you created for local nuget packages to be published
 
 2. Handle libpalaso.
     * Pull latest libpalaso
