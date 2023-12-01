@@ -29,7 +29,7 @@ In order to be able to modify the documentation on the [wiki on GitHub](https://
 
 In order to be able to restart or kill stuck builds, you need to create an account on our Jenkins continuous integration server. Again, your username should be **firstname_lastname** in all lowercase characters. Further instructions will be sent on request by sending an email to _gerrit at sil.org_.
 
-Alternatively, you can just contact a Jenkins administrator for help when the need arises. Build results can be viewed on our [public Jenkins server](https://jenkins.lsdev.sil.org) without being logged in.
+Alternatively, you can just contact a Jenkins administrator for help when the need arises. Build results can be viewed on our [public Jenkins server](https://jenkins.lsdev.sil.org) without being logged in. (JM 12/2023: This link just takes you to a login screen, and after logging in you get an Access Denied page if you don't have permissions.)
 
 # 2. Request Permissions
 
