@@ -42,9 +42,9 @@ Normally, these libraries are downloaded as part of the FieldWorks build process
 
 Clone all dependency libraries. It doesn't matter where you put them.
 
-* https://github.com/sillsdev/liblcm
+* https://github.com/sillsdev/liblcm branch master
 * https://github.com/sillsdev/libpalaso branch master
-* https://github.com/sillsdev/chorus
+* https://github.com/sillsdev/chorus branch master
 
 ### Setup to use local Nuget packages
 
