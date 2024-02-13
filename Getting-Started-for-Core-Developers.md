@@ -80,7 +80,7 @@ This will ask several questions and give the opportunity to specify the repos th
 
 The following two repos are essential if you make any changes to the FW source code: `FieldWorks` and `FwSampleProjects`.
 
-You need at least the branches `master` and `develop`. "Currently"(currently keeps changing) you will also need `release/8.0`. 
+You need at least the branches `master` and `develop`. "Currently"(currently keeps changing) you will also need `release/9.1`. 
 
 (If you get an immediate "permission denied" message you may not have uploaded your SSH key successfully. Another possibility is that the GitHub server has gone down, or your internet connection. Apparently "permission denied" is a generic message covering all cases where the server does not respond. If you get it at the "Installing Hooks" stage this may be because you failed to upload your public key to Gerrit. Installing hooks should ask for your SSH passphrase.)
 
