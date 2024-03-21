@@ -11,7 +11,7 @@ The instructions below are for setting up a FieldWorks development environment o
 
 ## Getting started with contributing changes
 
-The FieldWorks project consists of several git repos. To make setup easier we created several scripts in the `fwmeta.git` repo.
+The FieldWorks project consists of several git repos. You may need more then one depending on the area you wish to contribute to.
 
 The following steps are required for setting up for FieldWorks development:
 
@@ -42,23 +42,13 @@ Visual Studio 2022 (You may use the Visual Studio Community Edition). See [Set U
 
 ### 2. Clone the git repos
 
-Start by cloning the `fwmeta.git` repo and running the `fwmeta/initrepo` script. Open a Git Bash window. Then run the following commands. It is assumed that you will install the FieldWorks source code in subdirectories of `c:\fwrepo`. If you want to put it somewhere else you will have to adjust the commands accordingly:
+For the minimum development setup you will need to clone the FieldWorks repository (https://github.com/sillsdev/FieldWorks)
 
-    cd /c/
-    git clone https://github.com/sillsdev/fwmeta.git fwrepo
-    cd fwrepo
-    fwmeta/initrepo
+You may also want to clone the FwSampleProjects and the Helps projects. To have Helps available in your development environment clone https://github.com/sillsdev/Helps into the DistFiles\Helps folder under your FieldWorks folder.
 
-Note: in May 2023 I needed to use the develop branch of fwmeta to run initrepo. Trying to run it from the master branch resulted in the following error:
-> `C:/fwrepo/fwmeta/getopt.exe: error while loading shared libraries: ?: cannot open shared object file: No such file or directory`
+You can clone FwSampleProjects (https://github.com/sillsdev/FwSampleProjects) to any convenient location so that you can have good sample data for testing and developing FLEx.
 
-(Note that you must run `fwmeta/initrepo` from `fwrepo`, not `fwrepo/fwmeta`.) The initrepo script will ask several questions and give the opportunity to specify the repos that you want to clone, as well as the branches you want to clone.
-
-The following two repos are essential if you make any changes to the FW source code: `FieldWorks` and `FwSampleProjects`.
-
-You need at least the branches `master` and `develop`.
-
-If you later need to get more projects or branches, you can execute `fwmeta/initrepo --modify` to make it give you a chance to change your answers. `fwmeta/initrepo --help` gives full details.
+If you are going to build localizations you will also need to clone the FwLocalizations repository (https://github.com/sillsdev/FwLocalizations) into a Localizations folder under the FieldWorks.
 
 It is also helpful to increase the rename limits for Git, so that it can properly detect renames for large commits. You can increase the limits to something like 10,000 files by executing the following commands:
 
@@ -67,7 +57,7 @@ It is also helpful to increase the rename limits for Git, so that it can properl
 
 #### Set up fonts needed for Non-Roman test data
 
-Install the piglatin font (by right-clicking on `$FWROOT/DistFiles/Graphite/pl/piglatin.ttf` and selecting _Install_).
+Install the piglatin font (by right-clicking on `path-to-flex-repo/DistFiles/Graphite/pl/piglatin.ttf` and selecting _Install_).
 
 ### 3. Set Environment Variables
 
@@ -100,14 +90,6 @@ Please also have a look at our [Coding Standard](Coding-Standard). Note that our
 
 ### Contributing changes
 
-We welcome any contribution. For new people we ask that you send your patch by email to _gerrit at sil dot org_ (patch should be prepared by running `git format-patch`), or by cloning the FieldWorks repo and submitting a pull request. This is so that we get to know you.
+We welcome any contribution. To get started fork the FieldWorks repo in Github, clone it, make your changes and submit a pull request. This is so that we get to know you.
 
-People we know well might be asked to join the core development team. They have to follow [some additional setup steps](Getting-Started-for-Core-Developers) and follow our [Git/Gerrit/Jenkins workflow](Workflow-Overview).
-
-#### Workflow for sending patch by email
-
-* make code changes and test locally
-* do a full `remakefw` and make sure all tests pass (`build /t:remakefw /p:action=test`)
-* commit the change locally
-* format the patch (`git format-patch -1`)
-* send email with the patch to _gerrit at sil dot org_
+People we know well might be asked to join the core development team. They will get the additional privilege of being able to make branches and PRs from the main repository and contribute in additional ways.
