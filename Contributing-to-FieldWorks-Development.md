@@ -7,7 +7,7 @@ There are several ways you can contribute to the development of FieldWorks:
 * Contributing code
 * Testing alpha and beta versions
 
-The instructions below are for setting up a FieldWorks development environment on Windows.  If you prefer to develop on Linux, please see [this wiki](http://linux.lsdev.sil.org/wiki/index.php/Set_up_new_FieldWorks_development_workstation).  If you want a single script to handle the setup for you (and uninstall Windows bloatware), [click here](https://github.com/makerling/flexdevsetup).  Do return here for our [general guidelines for contributing code](#contributing-code)
+The instructions below are for setting up a FieldWorks development environment on Windows.  Other platforms are not currently supported.  If you want a single script to handle the setup for you (and uninstall Windows bloatware), [adapt this project](https://github.com/makerling/flexdevsetup) (not maintained by sillsdev).  Do return here for our [general guidelines for contributing code](#contributing-code)
 
 ## Getting started with contributing changes
 
@@ -36,17 +36,17 @@ Download and install the latest .NET SDK (presently 6.0.401) from https://dotnet
 
 ##### Installation of Visual Studio
 
-Download and install Visual Studio 2022.
-
-Visual Studio 2022 (You may use the Visual Studio Community Edition). See [Set Up Visual Studio for FieldWorks Development on Windows](Set-Up-Visual-Studio-for-FieldWorks-Development-on-Windows).
+Download and install Visual Studio 2022 or 2026 (You may use the Visual Studio Community Edition). See [Set Up Visual Studio for FieldWorks Development on Windows](Set-Up-Visual-Studio-for-FieldWorks-Development-on-Windows).
 
 ### 2. Clone the git repos
 
-For the minimum development setup you will need to clone the FieldWorks repository (https://github.com/sillsdev/FieldWorks)
+For the minimum development setup you will need to clone the FieldWorks repository (https://github.com/sillsdev/FieldWorks).
 
-You may also want to clone the FwSampleProjects and the Helps projects. To have Helps available in your development environment clone https://github.com/sillsdev/Helps into the DistFiles\Helps folder under your FieldWorks folder.
+Once you have cloned FieldWorks, you can run `.\Setup-Developer-Machine.ps1 -InstallerDeps` to clone some other repos you may want, presently [FwHelps](https://github.com/sillsdev/FwHelps.git), [FwLocalizations](https://github.com/sillsdev/FwLocalizations.git), [shared installer components](https://github.com/sillsdev/genericinstaller.git), and [LCModel](https://github.com/sillsdev/liblcm.git).
 
-You can clone FwSampleProjects (https://github.com/sillsdev/FwSampleProjects) to any convenient location so that you can have good sample data for testing and developing FLEx.
+You may also want to clone the FwSampleProjects and the Helps projects. To have Helps available in your development environment clone https://github.com/sillsdev/FwHelps into the DistFiles\Helps folder under your FieldWorks folder.
+
+You can clone FwSampleProjects (https://github.com/sillsdev/FwSampleProjects) to any convenient location so that you can have good sample data for testing and developing FLEx, or you can download them [here](https://software.sil.org/fieldworks/download/sample-projects/).
 
 If you are going to build localizations you will also need to clone the FwLocalizations repository (https://github.com/sillsdev/FwLocalizations) into a Localizations folder under the FieldWorks.
 
