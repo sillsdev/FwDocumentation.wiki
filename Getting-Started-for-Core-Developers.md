@@ -11,9 +11,7 @@ The FieldWorks project consists of several git repos. To make setup easier we cr
 Any core developer should follow the steps in [Contributing to FieldWorks Development](https://github.com/sillsdev/FwDocumentation/wiki/Contributing-to-FieldWorks-Development) first and then perform the following steps:
 
 1. [Register with services](#1-register-with-services)
-2. [Request Permissions](#2-request-permissions)
-3. [Upload ssh key](#3-upload-ssh-key)
-4. [Rerun initrepo](#4-rerun-initrepo)
+2. [Rerun initrepo](#2-rerun-initrepo)
 
 # 1. Register with services
 
