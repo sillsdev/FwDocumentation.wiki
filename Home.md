@@ -1,4 +1,8 @@
-## FieldWorks Developer Documentation
+## This wiki is being retired
+
+Updated developer documentation can be found in the [ReadMe](https://github.com/sillsdev/FieldWorks/blob/main/ReadMe.md) in https://github.com/sillsdev/FieldWorks/.
+
+## FieldWorks Developer Legacy Documentation
 
 [NB: For those who are upgrading to new machines, you can expect these temporary issues:
 1. The Graphite lib file needs to be deleted by hand, if you copy your old FW repo from the old computer to the new. We expect to modify the build so it does remove all built artifacts on a 'remakefw' to deal with this.]
