@@ -1,4 +1,4 @@
-Thanks for your interest in contributing to the FieldWorks development!
+Thanks for your interest in contributing to the FieldWorks development! Please see the [ReadMe](https://github.com/sillsdev/FieldWorks/blob/main/ReadMe.md) in https://github.com/sillsdev/FieldWorks/. Documentation below is likely outdated.
 
 ## Ways to Contribute
  
